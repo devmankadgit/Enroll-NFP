@@ -9,7 +9,7 @@ Use this file to continue work in a new Cursor chat. Paste or `@` this file at t
 | Branch | `NFP-Design` |
 | Remote | `origin` → `https://github.com/devmankadgit/Enroll-NFP.git` |
 | Tracking | `origin/NFP-Design` |
-| Latest commit | (see `git log -1` after push) - SSO flow, portal landing switcher, sidebar switcher |
+| Latest commit | `6544b8d` - Landing polish, Gold Kidney rename, Portal Switcher across onboarding/member |
 | Repo root | `E:\Projects\EnrollAxis-onboarding-design` |
 | Local preview | `http://127.0.0.1:8787/` |
 
