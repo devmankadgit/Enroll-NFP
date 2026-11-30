@@ -4,16 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Agent Onboarding | EnrollAxis Agent Portal</title>
-<link rel="stylesheet" href="../assets/shadcn-ui.css?v=75">
+<link rel="stylesheet" href="../assets/shadcn-ui.css?v=77">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap">
 <script src="../assets/minimal-icons.js"></script>
 <style>
-  /* Portal Switcher in onboarding sidebar */
-  .nfp-switcher-ui {
-    padding: 0 0 0.85rem;
-    margin: 0 0 0.75rem;
+  /* Portal Switcher in onboarding sidebar (outside scrolling nav) */
+  .ui-sidebar > .nfp-switcher-ui {
+    padding: 0.35rem 0.9rem 0.85rem;
+    margin: 0;
     border-bottom: 1px solid var(--border, #e8eaed);
+    background: var(--white, #fff);
+    flex-shrink: 0;
+    position: relative;
+    z-index: 5;
   }
   .nfp-switcher-link {
     display: flex !important;
@@ -2271,13 +2275,13 @@
       <img class="ob-customer-logo" src="../assets/brand/aaneel-ensure.png?v=2" alt="AaNeel Ensure">
       <button type="button" class="ui-btn ui-btn-ghost ui-btn-icon ui-sidebar-close" id="sidebarClose" aria-label="Close menu"><i class="fas fa-times"></i></button>
     </div>
+    <div class="nfp-switcher nfp-switcher-ui" data-nfp-switcher-static="1">
+      <a class="nfp-switcher-link" href="../portal/landing.html">
+        <i class="fas fa-th-large" aria-hidden="true"></i>
+        <span>Portal Switcher</span>
+      </a>
+    </div>
     <nav class="ui-sidebar-nav">
-      <div class="nfp-switcher nfp-switcher-ui" data-nfp-switcher-static="1">
-        <a class="nfp-switcher-link" href="../portal/landing.html">
-          <i class="fas fa-th-large" aria-hidden="true"></i>
-          <span>Portal Switcher</span>
-        </a>
-      </div>
       <div class="progress-box">
         <div class="label">Onboarding Progress</div>
         <div class="value" id="sb-step-label">Get started</div>
@@ -2385,7 +2389,7 @@
                   <span data-icon="ticket-bold-duotone"></span>EA-INV-2026-0847<span data-icon="copy-bold"></span>
                 </button>
                 <span class="ob-hero-chip"><span data-icon="buildings-2-bold-duotone"></span>Agency-driven (FMO)</span>
-                <span class="ob-hero-chip"><span data-icon="alarm-bold-duotone"></span>Invite valid until Nov 12, 2026</span>
+                <span class="ob-hero-chip"><span data-icon="alarm-bold-duotone"></span>Invite valid until 11/12/2026</span>
               </div>
             </div>
             <svg class="ob-hero-art" viewBox="0 0 260 190" aria-hidden="true">
@@ -2927,7 +2931,7 @@
     </main>
 
     <footer class="ui-page-footer">
-      Last Updated: 05.28.2026 &nbsp;|&nbsp; Copyright © 2026 EnrollAxis
+      Last Updated: 05/28/2026 &nbsp;|&nbsp; Copyright © 2026 EnrollAxis
     </footer>
   </div>
 </div>
@@ -2935,7 +2939,7 @@
 <script src="../assets/ui-select.js"></script>
 <script src="../assets/ui-calendar.js?v=2"></script>
 <script src="../assets/ui-label.js"></script>
-<script src="../assets/nfp-actions.js?v=nfp-switcher-3"></script>
+<script src="../assets/nfp-actions.js?v=nfp-switcher-bg-1"></script>
 <script>
 (function () {
   var STORE_KEY = 'ea.agentOnboarding.design.v1';
@@ -3495,9 +3499,7 @@
     var dateEl = document.getElementById('submitDate');
     var caseEl = document.getElementById('caseID');
     if (dateEl) {
-      dateEl.textContent = new Date().toLocaleDateString('en-US', {
-        year: 'numeric', month: 'short', day: 'numeric'
-      });
+      dateEl.textContent = new Date().toLocaleDateString('en-US',{month:'2-digit',day:'2-digit',year:'numeric'});
     }
     if (caseEl) {
       caseEl.textContent = 'OB-2026-' + String(Math.floor(1000 + Math.random() * 9000));
@@ -3606,7 +3608,7 @@
     preview.classList.toggle('is-empty', !v);
     if (meta) {
       meta.textContent = v
-        ? 'Signed ' + new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+        ? 'Signed ' + new Date().toLocaleDateString('en-US',{month:'2-digit',day:'2-digit',year:'numeric'})
         : '';
     }
   }

@@ -6,7 +6,7 @@
 <title>SLA Tracker | Broker Support</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-<link rel="stylesheet" href="../assets/nfp.css?v=nfp-switcher-1">
+<link rel="stylesheet" href="../assets/nfp.css?v=nfp-switcher-bg-1">
 <style>
 .sla-gauge{display:inline-flex;align-items:center;justify-content:center;width:80px;height:80px;border-radius:50%;font-size:20px;font-weight:700;border:4px solid}
 .sla-green{border-color:#2e7d32;color:#2e7d32;background:#e8f5e9}
@@ -148,7 +148,7 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-<script src="../assets/nfp-actions.js?v=nfp-switcher-1"></script>
+<script src="../assets/nfp-actions.js?v=nfp-switcher-bg-1"></script>
 
 <!-- SLA Case Detail Modal -->
 <div id="slaModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9999;align-items:center;justify-content:center">
@@ -184,11 +184,11 @@
 <script>
 var slaData={
   'ENR-2026-0445':{id:'ENR-2026-0445',cat:'Enrollment Support',assigned:'Maria Johnson',age:'18 hrs',sla:'4 hrs remaining',priority:'High',detail:'CSNP enrollment for Martha Johnson — physician verification letter missing. Agent Lisa Wang has been waiting since Jun 5. Physician office claims fax sent but not received in system. SLA breach imminent.',action:'Case is being actively worked. Physician office contacted again — re-fax requested with case ID reference. If not received in 2 hrs, manual verification process will be initiated to avoid SLA breach.'},
-  'COM-2026-0112':{id:'COM-2026-0112',cat:'Commission Inquiry',assigned:'Maria Johnson',age:'36 hrs',sla:'12 hrs remaining',priority:'Medium',detail:'James Martinez (NPN: 8823441) — May cycle payment of $4,200 not received. Payment batch #PB-2026-052 failed ACH validation. Finance team reprocessing.',action:'Payment batch reprocessing in progress by Finance. Expected completion Jun 10. Agent has been notified of the delay. SLA target is 48 hrs — currently within range.'},
-  'CASE-2026-0891':{id:'CASE-2026-0891',cat:'Agent Onboarding',assigned:'Maria Johnson',age:'16 hrs',sla:'8 hrs remaining',priority:'Medium',detail:'New agent Mark Thompson — onboarding documents submitted but W-9 requires re-upload due to poor scan quality. Agent notified Jun 9. Waiting for re-submission.',action:'Agent was notified via email and portal notification. If no response by 20-hr mark, phone call follow-up will be made. Document quality check is automated — once re-uploaded, processing continues immediately.'},
+  'COM-2026-0112':{id:'COM-2026-0112',cat:'Commission Inquiry',assigned:'Maria Johnson',age:'36 hrs',sla:'12 hrs remaining',priority:'Medium',detail:'James Martinez (NPN: 8823441) — May cycle payment of $4,200 not received. Payment batch #PB-2026-052 failed ACH validation. Finance team reprocessing.',action:'Payment batch reprocessing in progress by Finance. Expected completion 06/10/2026. Agent has been notified of the delay. SLA target is 48 hrs — currently within range.'},
+  'CASE-2026-0891':{id:'CASE-2026-0891',cat:'Agent Onboarding',assigned:'Maria Johnson',age:'16 hrs',sla:'8 hrs remaining',priority:'Medium',detail:'New agent Mark Thompson — onboarding documents submitted but W-9 requires re-upload due to poor scan quality. Agent notified 06/09/2026. Waiting for re-submission.',action:'Agent was notified via email and portal notification. If no response by 20-hr mark, phone call follow-up will be made. Document quality check is automated — once re-uploaded, processing continues immediately.'},
   'TKT-2026-0355':{id:'TKT-2026-0355',cat:'Support Ticket',assigned:'Carlos Rivera',age:'5 hrs',sla:'3 hrs remaining',priority:'High',detail:'Agent portal login issue — agent Karen Davis reports password reset not working. Email not being received. Checked spam folder. Account not locked. Likely email delivery issue.',action:'IT team investigating email delivery for agent\'s domain (@davisinsurance.com). Possible SPF/DKIM issue. Workaround: manual password reset via admin panel. Carlos processing now — should resolve within 1 hr.'},
-  'LCY-2026-0018':{id:'LCY-2026-0018',cat:'Agent Lifecycle',assigned:'Sarah Park',age:'14 hrs',sla:'10 hrs remaining',priority:'Low',detail:'Agent reinstatement request — Lisa Park (suspended May 15 for AHIP lapse) completed AHIP renewal on Jun 6. Reinstatement processing requires compliance review and hierarchy confirmation.',action:'AHIP renewal verified. Compliance review completed — no other issues found. Hierarchy confirmation pending from FMO (Pacific Benefits Group). Expected to clear within 4-6 hrs. Low risk of SLA breach.'},
-  'COM-2026-0115':{id:'COM-2026-0115',cat:'Commission Inquiry',assigned:'Finance Team',age:'72 hrs',sla:'Escalated — Awaiting Finance',priority:'Escalated',detail:'David Chen (NPN: 4478122) — override commission not showing for downline agent Lisa Park. $320 missing from May statement. Hierarchy mapping issue identified — sync timing problem.',action:'Escalated to Finance (ticket FIN-0892). Finance confirmed this requires manual adjustment for May cycle. Processing expected by Jun 12. Original SLA (48 hrs) was breached due to complexity of hierarchy sync issue. Root cause fix scheduled for Jul release.'}
+  'LCY-2026-0018':{id:'LCY-2026-0018',cat:'Agent Lifecycle',assigned:'Sarah Park',age:'14 hrs',sla:'10 hrs remaining',priority:'Low',detail:'Agent reinstatement request — Lisa Park (suspended May 15 for AHIP lapse) completed AHIP renewal on 06/06/2026. Reinstatement processing requires compliance review and hierarchy confirmation.',action:'AHIP renewal verified. Compliance review completed — no other issues found. Hierarchy confirmation pending from FMO (Pacific Benefits Group). Expected to clear within 4-6 hrs. Low risk of SLA breach.'},
+  'COM-2026-0115':{id:'COM-2026-0115',cat:'Commission Inquiry',assigned:'Finance Team',age:'72 hrs',sla:'Escalated — Awaiting Finance',priority:'Escalated',detail:'David Chen (NPN: 4478122) — override commission not showing for downline agent Lisa Park. $320 missing from May statement. Hierarchy mapping issue identified — sync timing problem.',action:'Escalated to Finance (ticket FIN-0892). Finance confirmed this requires manual adjustment for May cycle. Processing expected by 06/12/2026. Original SLA (48 hrs) was breached due to complexity of hierarchy sync issue. Root cause fix scheduled for Jul release.'}
 };
 
 function showSlaCase(caseId){

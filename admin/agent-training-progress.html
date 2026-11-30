@@ -6,13 +6,97 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<link rel="stylesheet" href="../assets/nfp.css?v=nfp-switcher-1">
-<style>} .att-input{width:52px;padding:2px 6px;border:1px solid #a6dace;border-radius:4px;font-size:13px;text-align:center}
-.overdue-tag{background:#fce4ec;color:#c62828;font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;display:inline-block;margin-left:4px}
-.rts-badge{font-size:11px;font-weight:600;padding:3px 8px;border-radius:4px;display:inline-flex;align-items:center;gap:4px}
+<link rel="stylesheet" href="../assets/nfp.css?v=nfp-switcher-bg-1">
+<style>
+.att-input{width:52px;padding:2px 6px;border:1px solid #a6dace;border-radius:4px;font-size:13px;text-align:center}
+.overdue-tag{background:#fce4ec;color:#c62828;font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;display:inline-block;margin-left:4px;white-space:nowrap}
+.rts-badge{font-size:11px;font-weight:600;padding:3px 8px;border-radius:4px;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
 .rts-ready{background:#e8f5e9;color:#2e7d32}
 .rts-pending{background:#fff3e0;color:#e65100}
 .rts-blocked{background:#fce4ec;color:#c62828}
+.progress-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:0 0 10px 10px;max-width:100%}
+#tblExport1{width:100%;min-width:0;border-collapse:separate;border-spacing:0}
+#tblExport1 thead th{
+  position:sticky;top:0;z-index:3;
+  background:var(--neutral-50,#f8f9fa);
+  white-space:nowrap;
+}
+#tblExport1 td{white-space:nowrap;vertical-align:middle}
+#tblExport1 td.td-wrap{white-space:normal}
+#tblExport1 .col-actions,
+#tblExport1 .col-agent{
+  position:sticky;z-index:4;
+  background:#fff;
+}
+#tblExport1 thead .col-actions,
+#tblExport1 thead .col-agent{
+  z-index:5;
+  background:var(--neutral-50,#f8f9fa);
+}
+#tblExport1 .col-actions{left:0;min-width:96px;width:96px}
+#tblExport1 .col-agent{left:96px;min-width:150px}
+#tblExport1 tbody tr:hover .col-actions,
+#tblExport1 tbody tr:hover .col-agent{background:var(--neutral-50,#f8f9fa)}
+#tblExport1 tbody tr.is-overdue .col-actions,
+#tblExport1 tbody tr.is-overdue .col-agent{background:#fff5f5}
+#tblExport1 tbody tr.is-overdue:hover .col-actions,
+#tblExport1 tbody tr.is-overdue:hover .col-agent{background:#ffecec}
+#tblExport1 .mod-cell{text-align:center;min-width:72px}
+#tblExport1 .action-btns{display:inline-flex;align-items:center;gap:6px;flex-wrap:nowrap}
+#tblExport1 .action-btns .btn-ol{padding:5px 8px;min-width:32px;justify-content:center}
+#tblExport1 th.is-col-hidden,
+#tblExport1 td.is-col-hidden{display:none !important}
+.agent-name{font-weight:600;color:var(--brand-ink,#0d0e0e)}
+.agent-npn{font-size:11px;color:#5f6368;font-family:ui-monospace,Menlo,Consolas,monospace}
+.filter-bar.atp-filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.filter-bar.atp-filters label{font-size:12px;font-weight:600;color:#5f6368;margin:0}
+.filter-bar.atp-filters select{min-width:160px}
+.card-hdr.atp-hdr{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.card-hdr.atp-hdr .atp-hdr-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.atp-card{overflow:visible}
+.col-picker{position:relative;z-index:30}
+.col-picker-btn{display:inline-flex;align-items:center;gap:6px}
+.col-picker-panel{
+  display:none;position:fixed;z-index:4000;
+  width:min(320px,calc(100vw - 24px));
+  max-height:min(420px,calc(100vh - 24px));
+  background:#fff;border:1px solid #e8eaed;border-radius:10px;
+  box-shadow:0 14px 34px rgba(15,23,42,.18);
+  padding:0;overflow:hidden;
+  flex-direction:column;
+}
+.col-picker.open .col-picker-panel,
+.col-picker-panel.is-open{display:flex}
+.col-picker-title{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  font-size:12px;font-weight:700;color:#0d0e0e;
+  padding:10px 12px 8px;flex-shrink:0;background:#fff;
+}
+.col-picker-list{
+  display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;
+  padding:0 12px 8px;overflow:auto;min-height:0;flex:1;
+  -webkit-overflow-scrolling:touch;
+}
+.col-picker-item{
+  display:flex;align-items:center;gap:7px;font-size:12px;color:#3c4043;
+  padding:4px 2px;cursor:pointer;user-select:none;
+}
+.col-picker-item input{accent-color:#177e71;margin:0}
+.col-picker-item.is-locked{opacity:.72;cursor:default}
+.col-picker-foot{
+  display:flex;justify-content:space-between;gap:8px;flex-shrink:0;
+  padding:8px 12px 10px;border-top:1px solid #f1f3f4;background:#fff;
+}
+@media (max-width:900px){
+  #tblExport1 .col-actions{min-width:84px;width:84px}
+  #tblExport1 .col-agent{left:84px;min-width:132px}
+  .col-picker-list{grid-template-columns:1fr}
+  .row-grid .col-1{min-width:calc(50% - 8px)}
+}
+@media (max-width:640px){
+  .row-grid .col-1{min-width:100%}
+  .filter-bar.atp-filters select,.filter-bar.atp-filters .tb-search{min-width:100%;flex:1 1 100%}
+}
 </style>
 </head>
 <body>
@@ -66,7 +150,6 @@
   </div>
 
   <div class="page">
-    <!-- Summary Stats -->
     <div class="row-grid" style="margin-bottom:16px">
       <div class="col-1"><div class="stat-card"><div class="stat-icon" style="background:#e8f5e9;color:#1b5e20"><i class="fas fa-check-circle"></i></div><div><div class="stat-label">Completed</div><div class="stat-val">2</div><div class="stat-sub">agents</div></div></div></div>
       <div class="col-1"><div class="stat-card"><div class="stat-icon" style="background:#fff8e1;color:#e65100"><i class="fas fa-spinner"></i></div><div><div class="stat-label">In Progress</div><div class="stat-val">1</div><div class="stat-sub">agents</div></div></div></div>
@@ -76,23 +159,22 @@
       <div class="col-1"><div class="stat-card"><div class="stat-icon" style="background:#e8f5f2;color:#0f6a62"><i class="fas fa-percentage"></i></div><div><div class="stat-label">Overall Completion</div><div class="stat-val">50%</div><div class="stat-sub">4 total agents</div></div></div></div>
     </div>
 
-    <!-- Filter Bar -->
-    <div class="filter-bar" style="margin-bottom:16px">
-      <label>Package:</label>
+    <div class="filter-bar atp-filters" style="margin-bottom:12px">
+      <label for="filterPkg">Package</label>
       <select id="filterPkg" onchange="filterProgress()">
         <option value="">All Packages</option>
         <option selected>AaNeel Ensure 2026 Product Training</option>
         <option>AEP 2027 Certification</option>
         <option>Compliance &amp; CMS Guidelines</option>
       </select>
-      <label>Status:</label>
+      <label for="filterStatus">Status</label>
       <select id="filterStatus" onchange="filterProgress()">
         <option value="">All</option>
         <option>Complete</option>
         <option>In Progress</option>
         <option>Not Started</option>
       </select>
-      <label>Agency:</label>
+      <label for="filterAgency">Agency</label>
       <select id="filterAgency" onchange="filterProgress()">
         <option value="">All Agencies</option>
         <option>Acme Insurance</option>
@@ -100,65 +182,151 @@
         <option>Southeast Benefits</option>
       </select>
       <span style="flex:1"></span>
-      <button class="btn-ol btn-sm" onclick="exportProgress()"><i class="fas fa-download"></i> Export CSV</button>
+      <button type="button" class="btn-ol btn-sm" onclick="exportProgress()"><i class="fas fa-download"></i> Export CSV</button>
     </div>
 
-    <!-- Completion Dashboard -->
-    <div class="card mb16">
-      <div class="card-hdr"><h5><i class="fas fa-chart-bar" style="margin-right:8px;color:#1b5e20"></i>Completion Dashboard: AaNeel Ensure 2026 Product Training</h5><button class="btn-ol btn-sm" onclick="exportTableToExcel('tblExport1','agent-training-progress_Table1')"><i class="fas fa-file-excel" style="margin-right:4px;color:#1b5e20"></i>Export to Excel</button></div>
-      <div class="table-wrap">
+    <div class="card mb16 atp-card">
+      <div class="card-hdr atp-hdr">
+        <h5><i class="fas fa-chart-bar" style="margin-right:8px;color:#1b5e20"></i>Completion Dashboard: AaNeel Ensure 2026 Product Training</h5>
+        <div class="atp-hdr-actions">
+          <div class="col-picker" id="colPicker">
+            <button type="button" class="btn-ol btn-sm col-picker-btn" id="colPickerBtn" aria-expanded="false" aria-controls="colPickerPanel">
+              <i class="fas fa-columns"></i> Columns
+            </button>
+            <div class="col-picker-panel" id="colPickerPanel" role="dialog" aria-label="Show or hide columns">
+              <div class="col-picker-title">
+                <span>Show columns</span>
+                <button type="button" class="btn-ol btn-sm" id="colPickerReset" style="padding:2px 8px;font-size:11px">Reset</button>
+              </div>
+              <div class="col-picker-list" id="colPickerList"></div>
+              <div class="col-picker-foot">
+                <button type="button" class="btn-ol btn-sm" id="colPickerShowAll">Show all</button>
+                <button type="button" class="btn-pr btn-sm" id="colPickerDone">Done</button>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="btn-ol btn-sm" onclick="exportTableToExcel('tblExport1','agent-training-progress_Table1')"><i class="fas fa-file-excel" style="margin-right:4px;color:#1b5e20"></i>Export to Excel</button>
+        </div>
+      </div>
+      <div class="table-wrap progress-table-wrap">
         <table class="tbl" id="tblExport1">
-          <thead><tr><th>Agent</th><th>NPN</th><th>Agency</th><th>Assigned Date</th><th>Start Date</th><th>Due Date</th><th>End Date</th><th>Module 1</th><th>Module 2</th><th>Module 3</th><th>Quiz</th><th>Attempts</th><th>Pass/Fail</th><th>Status</th><th>Ready to Sell</th><th>Actions</th></tr></thead>
+          <thead>
+            <tr>
+              <th class="col-actions" data-col="actions">Actions</th>
+              <th class="col-agent" data-col="agent">Agent</th>
+              <th data-col="npn">NPN</th>
+              <th data-col="agency">Agency</th>
+              <th data-col="assigned">Assigned</th>
+              <th data-col="start">Start</th>
+              <th data-col="due">Due</th>
+              <th data-col="end">End</th>
+              <th class="mod-cell" data-col="mod1">Mod 1</th>
+              <th class="mod-cell" data-col="mod2">Mod 2</th>
+              <th class="mod-cell" data-col="mod3">Mod 3</th>
+              <th data-col="quiz">Quiz</th>
+              <th data-col="attempts">Attempts</th>
+              <th data-col="passfail">Pass/Fail</th>
+              <th data-col="status">Status</th>
+              <th data-col="rts">Ready to Sell</th>
+            </tr>
+          </thead>
           <tbody id="progressTbody">
-            <tr>
-              <td>James Martinez</td><td>8823441</td><td>Acme Insurance</td>
-              <td>04 28,2026</td>
-              <td>05 04,2026</td>
-              <td>06 01,2026</td>
-              <td style="color:#1b5e20;font-weight:600">05 28,2026</td>
-              <td><span style="color:#1b5e20"><i class="fas fa-check-circle"></i></span></td><td><span style="color:#1b5e20"><i class="fas fa-check-circle"></i></span></td><td><span style="color:#1b5e20"><i class="fas fa-check-circle"></i></span></td><td><span style="color:#1b5e20"><i class="fas fa-check-circle"></i> 92%</span></td>
-              <td class="att-cell"><span class="att-val">1</span><input type="number" class="att-input" min="0" max="10" value="1" style="display:none"></td><td><span class="bdg b-green">Pass</span></td><td><span class="bdg b-green">Complete</span></td>
-              <td><span class="rts-badge rts-ready"><i class="fas fa-check-circle"></i>Ready to Sell</span></td>
-              <td><div class="dflex g6"><button class="btn-ol btn-sm" onclick="editAttempts(this)"><i class="fas fa-edit"></i></button><button class="btn-ol btn-sm" onclick="downloadCert('James Martinez','8823441','92%','05 28,2026')" title="Download Certification PDF"><i class="fas fa-download" style="color:#1b5e20"></i></button></div></td>
+            <tr data-agent="James Martinez" data-status="complete" data-agency="acme insurance">
+              <td class="col-actions" data-col="actions">
+                <div class="action-btns">
+                  <button type="button" class="btn-ol btn-sm" onclick="editAttempts(this)" title="Edit attempts"><i class="fas fa-edit"></i></button>
+                  <button type="button" class="btn-ol btn-sm" onclick="downloadCert('James Martinez','8823441','92%','05/28/2026')" title="Download Certification PDF"><i class="fas fa-download" style="color:#1b5e20"></i></button>
+                </div>
+              </td>
+              <td class="col-agent" data-col="agent"><div class="agent-name">James Martinez</div></td>
+              <td data-col="npn"><span class="agent-npn">8823441</span></td>
+              <td data-col="agency">Acme Insurance</td>
+              <td class="date-nowrap" data-col="assigned">04/28/2026</td>
+              <td class="date-nowrap" data-col="start">05/04/2026</td>
+              <td class="date-nowrap" data-col="due">06/01/2026</td>
+              <td class="date-nowrap" data-col="end" style="color:#1b5e20;font-weight:600">05/28/2026</td>
+              <td class="mod-cell" data-col="mod1"><span style="color:#1b5e20"><i class="fas fa-check-circle"></i></span></td>
+              <td class="mod-cell" data-col="mod2"><span style="color:#1b5e20"><i class="fas fa-check-circle"></i></span></td>
+              <td class="mod-cell" data-col="mod3"><span style="color:#1b5e20"><i class="fas fa-check-circle"></i></span></td>
+              <td data-col="quiz"><span style="color:#1b5e20"><i class="fas fa-check-circle"></i> 92%</span></td>
+              <td class="att-cell" data-col="attempts"><span class="att-val">1</span><input type="number" class="att-input" min="0" max="10" value="1" style="display:none"></td>
+              <td data-col="passfail"><span class="bdg b-green">Pass</span></td>
+              <td data-col="status"><span class="bdg b-green">Complete</span></td>
+              <td data-col="rts"><span class="rts-badge rts-ready"><i class="fas fa-check-circle"></i>Ready to Sell</span></td>
             </tr>
-            <tr>
-              <td>Sarah Chen</td><td>7719022</td><td>Acme Insurance</td>
-              <td>04 30,2026</td>
-              <td>05 06,2026</td>
-              <td>06 15,2026</td>
-              <td style="color:#1b5e20;font-weight:600">06 10,2026</td>
-              <td><span style="color:#1b5e20"><i class="fas fa-check-circle"></i></span></td><td><span style="color:#1b5e20"><i class="fas fa-check-circle"></i></span></td><td><span style="color:#1b5e20"><i class="fas fa-check-circle"></i></span></td><td><span style="color:#1b5e20"><i class="fas fa-check-circle"></i> 88%</span></td>
-              <td class="att-cell"><span class="att-val">2</span><input type="number" class="att-input" min="0" max="10" value="2" style="display:none"></td><td><span class="bdg b-green">Pass</span></td><td><span class="bdg b-green">Complete</span></td>
-              <td><span class="rts-badge rts-ready"><i class="fas fa-check-circle"></i>Ready to Sell</span></td>
-              <td><div class="dflex g6"><button class="btn-ol btn-sm" onclick="editAttempts(this)"><i class="fas fa-edit"></i></button><button class="btn-ol btn-sm" onclick="downloadCert('Sarah Chen','7719022','88%','06 10,2026')" title="Download Certification PDF"><i class="fas fa-download" style="color:#1b5e20"></i></button></div></td>
+            <tr data-agent="Sarah Chen" data-status="complete" data-agency="acme insurance">
+              <td class="col-actions" data-col="actions">
+                <div class="action-btns">
+                  <button type="button" class="btn-ol btn-sm" onclick="editAttempts(this)" title="Edit attempts"><i class="fas fa-edit"></i></button>
+                  <button type="button" class="btn-ol btn-sm" onclick="downloadCert('Sarah Chen','7719022','88%','06/10/2026')" title="Download Certification PDF"><i class="fas fa-download" style="color:#1b5e20"></i></button>
+                </div>
+              </td>
+              <td class="col-agent" data-col="agent"><div class="agent-name">Sarah Chen</div></td>
+              <td data-col="npn"><span class="agent-npn">7719022</span></td>
+              <td data-col="agency">Acme Insurance</td>
+              <td class="date-nowrap" data-col="assigned">04/30/2026</td>
+              <td class="date-nowrap" data-col="start">05/06/2026</td>
+              <td class="date-nowrap" data-col="due">06/15/2026</td>
+              <td class="date-nowrap" data-col="end" style="color:#1b5e20;font-weight:600">06/10/2026</td>
+              <td class="mod-cell" data-col="mod1"><span style="color:#1b5e20"><i class="fas fa-check-circle"></i></span></td>
+              <td class="mod-cell" data-col="mod2"><span style="color:#1b5e20"><i class="fas fa-check-circle"></i></span></td>
+              <td class="mod-cell" data-col="mod3"><span style="color:#1b5e20"><i class="fas fa-check-circle"></i></span></td>
+              <td data-col="quiz"><span style="color:#1b5e20"><i class="fas fa-check-circle"></i> 88%</span></td>
+              <td class="att-cell" data-col="attempts"><span class="att-val">2</span><input type="number" class="att-input" min="0" max="10" value="2" style="display:none"></td>
+              <td data-col="passfail"><span class="bdg b-green">Pass</span></td>
+              <td data-col="status"><span class="bdg b-green">Complete</span></td>
+              <td data-col="rts"><span class="rts-badge rts-ready"><i class="fas fa-check-circle"></i>Ready to Sell</span></td>
             </tr>
-            <tr style="background:#fff5f5">
-              <td>Kevin Nguyen</td><td>9912345</td><td>FL Health Partners</td>
-              <td>04 28,2026</td>
-              <td>05 08,2026</td>
-              <td>06 01,2026 <span class="overdue-tag"><i class="fas fa-exclamation-triangle" style="margin-right:2px"></i>58 days overdue</span></td>
-              <td><span class="text-muted">—</span></td>
-              <td><span style="color:#1b5e20"><i class="fas fa-check-circle"></i></span></td><td><span style="color:#e65100">In Progress</span></td><td></td><td></td>
-              <td class="att-cell"><span class="att-val">0</span><input type="number" class="att-input" min="0" max="10" value="0" style="display:none"></td><td><span class="bdg b-grey">&mdash;</span></td><td><span class="bdg b-amber">In Progress</span></td>
-              <td><span class="rts-badge rts-pending"><i class="fas fa-clock"></i>Pending Training</span></td>
-              <td><div class="dflex g6"><button class="btn-ol btn-sm" onclick="editAttempts(this)"><i class="fas fa-edit"></i></button><button class="btn-ol btn-sm" onclick="remindAgent('Kevin Nguyen','9912345')" title="Send Reminder"><i class="fas fa-bell" style="color:#e65100"></i></button></div></td>
+            <tr class="is-overdue" data-agent="Kevin Nguyen" data-status="in progress" data-agency="fl health partners" style="background:#fff5f5">
+              <td class="col-actions" data-col="actions">
+                <div class="action-btns">
+                  <button type="button" class="btn-ol btn-sm" onclick="editAttempts(this)" title="Edit attempts"><i class="fas fa-edit"></i></button>
+                  <button type="button" class="btn-ol btn-sm" onclick="remindAgent('Kevin Nguyen','9912345')" title="Send Reminder"><i class="fas fa-bell" style="color:#e65100"></i></button>
+                </div>
+              </td>
+              <td class="col-agent" data-col="agent"><div class="agent-name">Kevin Nguyen</div></td>
+              <td data-col="npn"><span class="agent-npn">9912345</span></td>
+              <td data-col="agency">FL Health Partners</td>
+              <td class="date-nowrap" data-col="assigned">04/28/2026</td>
+              <td class="date-nowrap" data-col="start">05/08/2026</td>
+              <td class="td-wrap" data-col="due"><span class="date-nowrap">06/01/2026</span> <span class="overdue-tag"><i class="fas fa-exclamation-triangle" style="margin-right:2px"></i>58 days overdue</span></td>
+              <td data-col="end"><span class="text-muted">-</span></td>
+              <td class="mod-cell" data-col="mod1"><span style="color:#1b5e20"><i class="fas fa-check-circle"></i></span></td>
+              <td class="mod-cell" data-col="mod2"><span style="color:#e65100;font-size:11px;font-weight:600">In Progress</span></td>
+              <td class="mod-cell" data-col="mod3"><span class="text-muted">-</span></td>
+              <td data-col="quiz"><span class="text-muted">-</span></td>
+              <td class="att-cell" data-col="attempts"><span class="att-val">0</span><input type="number" class="att-input" min="0" max="10" value="0" style="display:none"></td>
+              <td data-col="passfail"><span class="bdg b-grey">-</span></td>
+              <td data-col="status"><span class="bdg b-amber">In Progress</span></td>
+              <td data-col="rts"><span class="rts-badge rts-pending"><i class="fas fa-clock"></i>Pending Training</span></td>
             </tr>
-            <tr style="background:#fff5f5">
-              <td>Mark Brown</td><td>5521833</td><td>Southeast Benefits</td>
-              <td>05 01,2026</td>
-              <td>—</td>
-              <td>06 15,2026 <span class="overdue-tag"><i class="fas fa-exclamation-triangle" style="margin-right:2px"></i>44 days overdue</span></td>
-              <td><span class="text-muted">—</span></td>
-              <td></td><td></td><td></td><td></td>
-              <td class="att-cell"><span class="att-val">0</span><input type="number" class="att-input" min="0" max="10" value="0" style="display:none"></td><td><span class="bdg b-grey">&mdash;</span></td><td><span class="bdg b-red">Not Started</span></td>
-              <td><span class="rts-badge rts-blocked"><i class="fas fa-ban"></i>Blocked — Not Trained</span></td>
-              <td><div class="dflex g6"><button class="btn-ol btn-sm" onclick="editAttempts(this)"><i class="fas fa-edit"></i></button><button class="btn-ol btn-sm" onclick="remindAgent('Mark Brown','5521833')" title="Send Reminder"><i class="fas fa-bell" style="color:#c62828"></i></button></div></td>
+            <tr class="is-overdue" data-agent="Mark Brown" data-status="not started" data-agency="southeast benefits" style="background:#fff5f5">
+              <td class="col-actions" data-col="actions">
+                <div class="action-btns">
+                  <button type="button" class="btn-ol btn-sm" onclick="editAttempts(this)" title="Edit attempts"><i class="fas fa-edit"></i></button>
+                  <button type="button" class="btn-ol btn-sm" onclick="remindAgent('Mark Brown','5521833')" title="Send Reminder"><i class="fas fa-bell" style="color:#c62828"></i></button>
+                </div>
+              </td>
+              <td class="col-agent" data-col="agent"><div class="agent-name">Mark Brown</div></td>
+              <td data-col="npn"><span class="agent-npn">5521833</span></td>
+              <td data-col="agency">Southeast Benefits</td>
+              <td class="date-nowrap" data-col="assigned">05/01/2026</td>
+              <td data-col="start"><span class="text-muted">-</span></td>
+              <td class="td-wrap" data-col="due"><span class="date-nowrap">06/15/2026</span> <span class="overdue-tag"><i class="fas fa-exclamation-triangle" style="margin-right:2px"></i>44 days overdue</span></td>
+              <td data-col="end"><span class="text-muted">-</span></td>
+              <td class="mod-cell" data-col="mod1"><span class="text-muted">-</span></td>
+              <td class="mod-cell" data-col="mod2"><span class="text-muted">-</span></td>
+              <td class="mod-cell" data-col="mod3"><span class="text-muted">-</span></td>
+              <td data-col="quiz"><span class="text-muted">-</span></td>
+              <td class="att-cell" data-col="attempts"><span class="att-val">0</span><input type="number" class="att-input" min="0" max="10" value="0" style="display:none"></td>
+              <td data-col="passfail"><span class="bdg b-grey">-</span></td>
+              <td data-col="status"><span class="bdg b-red">Not Started</span></td>
+              <td data-col="rts"><span class="rts-badge rts-blocked"><i class="fas fa-ban"></i>Blocked - Not Trained</span></td>
             </tr>
           </tbody>
         </table>
       </div>
     </div>
-
 
   </div>
 </div>
@@ -167,9 +335,9 @@
 <footer style="background:#002624;color:#fff;text-align:center;padding:16px 24px;font-size:12px;margin-top:32px">
   <div style="font-weight:700;margin-bottom:4px">EnrollAxis, Inc.&reg;</div>
   <div style="opacity:.85;margin-bottom:4px">Enrollment in EnrollAxis depends on contract renewal.</div>
-  <div style="opacity:.7">Last Updated: 06 12,2026 &nbsp;|&nbsp; Copyright &copy; 2026 EnrollAxis</div>
+  <div style="opacity:.7">Last Updated: 06/12/2026 &nbsp;|&nbsp; Copyright &copy; 2026 EnrollAxis</div>
 </footer>
-<script src="../assets/nfp-actions.js?v=nfp-switcher-1"></script>
+<script src="../assets/nfp-actions.js?v=nfp-switcher-bg-1"></script>
 <script>
 function remindAgent(name, npn) {
   showToast('Reminder sent to ' + name + ' (NPN ' + npn + ') via email and portal notification.', 'success');
@@ -180,31 +348,33 @@ function editAttempts(btn) {
   var cell = row.querySelector('.att-cell');
   var span = cell.querySelector('.att-val');
   var input = cell.querySelector('.att-input');
+  var agent = row.getAttribute('data-agent') || (row.querySelector('.agent-name') || {}).textContent || 'agent';
   if (input.style.display === 'none') {
     span.style.display = 'none';
     input.style.display = 'inline-block';
     input.focus();
-    btn.innerHTML = '<i class="fas fa-save"></i> Save';
+    btn.innerHTML = '<i class="fas fa-save"></i>';
+    btn.title = 'Save attempts';
   } else {
     span.textContent = input.value;
     span.style.display = '';
     input.style.display = 'none';
-    btn.innerHTML = '<i class="fas fa-edit"></i> Edit';
-    showToast('Attempts updated to ' + input.value + ' for ' + row.cells[0].textContent + '.', 'success');
+    btn.innerHTML = '<i class="fas fa-edit"></i>';
+    btn.title = 'Edit attempts';
+    showToast('Attempts updated to ' + input.value + ' for ' + agent + '.', 'success');
   }
 }
-
-
 
 function filterProgress(){
   var status = document.getElementById('filterStatus').value.toLowerCase();
   var agency = document.getElementById('filterAgency').value.toLowerCase();
   var cnt=0;
   document.querySelectorAll('#progressTbody tr').forEach(function(tr){
-    var text=tr.textContent.toLowerCase();
+    var rowStatus = (tr.getAttribute('data-status') || '').toLowerCase();
+    var rowAgency = (tr.getAttribute('data-agency') || '').toLowerCase();
     var show=true;
-    if(status && !text.includes(status)) show=false;
-    if(agency && !text.includes(agency)) show=false;
+    if(status && rowStatus.indexOf(status) === -1) show=false;
+    if(agency && rowAgency.indexOf(agency) === -1) show=false;
     tr.style.display=show?'':'none';
     if(show) cnt++;
   });
@@ -218,13 +388,11 @@ function exportProgress(){
 function downloadCert(name, npn, score, completedDate){
   var jsPDF=window.jspdf.jsPDF;
   var doc=new jsPDF({orientation:'landscape',unit:'mm',format:'a4'});
-  // Border
   doc.setDrawColor(26,35,126);
   doc.setLineWidth(2);
   doc.rect(10,10,277,190);
   doc.setLineWidth(0.5);
   doc.rect(14,14,269,182);
-  // Header
   doc.setFont('helvetica','bold');
   doc.setFontSize(14);
   doc.setTextColor(198,40,40);
@@ -232,15 +400,12 @@ function downloadCert(name, npn, score, completedDate){
   doc.setFontSize(10);
   doc.setTextColor(100);
   doc.text('Product Training Certification',148.5,39,{align:'center'});
-  // Title
   doc.setFontSize(28);
   doc.setTextColor(26,35,126);
   doc.text('Certificate of Completion',148.5,58,{align:'center'});
-  // Divider
   doc.setDrawColor(26,35,126);
   doc.setLineWidth(0.8);
   doc.line(60,63,237,63);
-  // Body
   doc.setFontSize(12);
   doc.setTextColor(80);
   doc.setFont('helvetica','normal');
@@ -262,14 +427,12 @@ function downloadCert(name, npn, score, completedDate){
   doc.setFont('helvetica','normal');
   doc.setTextColor(80);
   doc.text('Quiz Score: '+score+'  |  Completed: '+completedDate,148.5,134,{align:'center'});
-  // Ready to Sell
   doc.setFillColor(232,245,233);
   doc.roundedRect(95,142,107,14,3,3,'F');
   doc.setFontSize(13);
   doc.setFont('helvetica','bold');
   doc.setTextColor(46,125,50);
-  doc.text('READY TO SELL — Plan Year 2026',148.5,152,{align:'center'});
-  // Footer
+  doc.text('READY TO SELL - Plan Year 2026',148.5,152,{align:'center'});
   doc.setDrawColor(200);
   doc.line(40,172,130,172);
   doc.line(167,172,257,172);
@@ -277,15 +440,219 @@ function downloadCert(name, npn, score, completedDate){
   doc.setFont('helvetica','normal');
   doc.setTextColor(100);
   doc.text('Sandra Adams, Carrier Admin',85,179,{align:'center'});
-  doc.text('Date: '+new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'}),212,179,{align:'center'});
+  doc.text('Date: '+new Date().toLocaleDateString('en-US',{month:'2-digit',day:'2-digit',year:'numeric'}),212,179,{align:'center'});
   doc.setFontSize(8);
   doc.setTextColor(150);
   doc.text('EnrollAxis, Inc. | This certificate is electronically generated and valid without a physical signature.',148.5,192,{align:'center'});
-  // Save
   doc.save('Certificate_'+name.replace(/\s/g,'_')+'_NPN_'+npn+'.pdf');
   showToast('Certificate PDF downloaded for '+name+' (NPN '+npn+')','success');
+}
+
+/* ---- Column visibility ---- */
+var ATP_COL_STORAGE = 'enrollaxis.atp.visibleCols.v1';
+var ATP_COLUMNS = [
+  { key: 'actions', label: 'Actions', locked: true },
+  { key: 'agent', label: 'Agent', locked: true },
+  { key: 'npn', label: 'NPN' },
+  { key: 'agency', label: 'Agency' },
+  { key: 'assigned', label: 'Assigned' },
+  { key: 'start', label: 'Start' },
+  { key: 'due', label: 'Due' },
+  { key: 'end', label: 'End' },
+  { key: 'mod1', label: 'Mod 1' },
+  { key: 'mod2', label: 'Mod 2' },
+  { key: 'mod3', label: 'Mod 3' },
+  { key: 'quiz', label: 'Quiz' },
+  { key: 'attempts', label: 'Attempts' },
+  { key: 'passfail', label: 'Pass/Fail' },
+  { key: 'status', label: 'Status' },
+  { key: 'rts', label: 'Ready to Sell' }
+];
+var ATP_DEFAULT_VISIBLE = ATP_COLUMNS.map(function (c) { return c.key; });
+var ATP_COL_WIDTHS = {
+  actions: 96, agent: 150, npn: 90, agency: 140, assigned: 110, start: 110,
+  due: 150, end: 110, mod1: 72, mod2: 88, mod3: 72, quiz: 90, attempts: 88,
+  passfail: 90, status: 110, rts: 150
+};
+
+function getVisibleCols() {
+  try {
+    var raw = localStorage.getItem(ATP_COL_STORAGE);
+    if (!raw) return ATP_DEFAULT_VISIBLE.slice();
+    var parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed) || !parsed.length) return ATP_DEFAULT_VISIBLE.slice();
+    var allowed = {};
+    ATP_COLUMNS.forEach(function (c) { allowed[c.key] = true; });
+    var next = parsed.filter(function (k) { return allowed[k]; });
+    ATP_COLUMNS.forEach(function (c) {
+      if (c.locked && next.indexOf(c.key) === -1) next.unshift(c.key);
+    });
+    return next.length ? next : ATP_DEFAULT_VISIBLE.slice();
+  } catch (e) {
+    return ATP_DEFAULT_VISIBLE.slice();
+  }
+}
+
+function saveVisibleCols(cols) {
+  try { localStorage.setItem(ATP_COL_STORAGE, JSON.stringify(cols)); } catch (e) {}
+}
+
+function applyColumnVisibility(cols) {
+  var visible = {};
+  (cols || []).forEach(function (k) { visible[k] = true; });
+  ATP_COLUMNS.forEach(function (c) {
+    if (c.locked) visible[c.key] = true;
+  });
+
+  document.querySelectorAll('#tblExport1 [data-col]').forEach(function (el) {
+    var key = el.getAttribute('data-col');
+    if (visible[key]) el.classList.remove('is-col-hidden');
+    else el.classList.add('is-col-hidden');
+  });
+
+  var minWidth = 0;
+  ATP_COLUMNS.forEach(function (c) {
+    if (visible[c.key]) minWidth += (ATP_COL_WIDTHS[c.key] || 100);
+  });
+  var table = document.getElementById('tblExport1');
+  if (table) table.style.minWidth = Math.max(minWidth, 320) + 'px';
+
+  document.querySelectorAll('#colPickerList input[data-col-key]').forEach(function (input) {
+    input.checked = !!visible[input.getAttribute('data-col-key')];
+  });
+}
+
+function buildColumnPicker() {
+  var list = document.getElementById('colPickerList');
+  if (!list) return;
+  list.innerHTML = '';
+  ATP_COLUMNS.forEach(function (c) {
+    var label = document.createElement('label');
+    label.className = 'col-picker-item' + (c.locked ? ' is-locked' : '');
+    var input = document.createElement('input');
+    input.type = 'checkbox';
+    input.setAttribute('data-col-key', c.key);
+    input.checked = true;
+    if (c.locked) input.disabled = true;
+    input.addEventListener('change', function () {
+      var selected = [];
+      document.querySelectorAll('#colPickerList input[data-col-key]').forEach(function (cb) {
+        if (cb.checked) selected.push(cb.getAttribute('data-col-key'));
+      });
+      ATP_COLUMNS.forEach(function (col) {
+        if (col.locked && selected.indexOf(col.key) === -1) selected.unshift(col.key);
+      });
+      saveVisibleCols(selected);
+      applyColumnVisibility(selected);
+    });
+    label.appendChild(input);
+    label.appendChild(document.createTextNode(c.label));
+    list.appendChild(label);
+  });
+}
+
+function positionColPickerPanel() {
+  var btn = document.getElementById('colPickerBtn');
+  var panel = document.getElementById('colPickerPanel');
+  if (!btn || !panel) return;
+  var rect = btn.getBoundingClientRect();
+  var gap = 8;
+  var margin = 16;
+  var width = Math.min(300, Math.max(240, window.innerWidth - margin * 2));
+  var left = rect.right - width;
+  if (left < margin) left = margin;
+  if (left + width > window.innerWidth - margin) left = window.innerWidth - width - margin;
+  panel.style.width = width + 'px';
+  panel.style.left = left + 'px';
+  panel.style.right = 'auto';
+
+  // Prefer opening below; flip above if not enough room
+  var spaceBelow = window.innerHeight - rect.bottom - margin;
+  var spaceAbove = rect.top - margin;
+  var preferBelow = spaceBelow >= 240 || spaceBelow >= spaceAbove;
+  if (preferBelow) {
+    var maxH = Math.max(200, Math.min(440, spaceBelow));
+    panel.style.top = (rect.bottom + gap) + 'px';
+    panel.style.bottom = 'auto';
+    panel.style.maxHeight = maxH + 'px';
+  } else {
+    var maxHUp = Math.max(200, Math.min(440, spaceAbove));
+    panel.style.bottom = (window.innerHeight - rect.top + gap) + 'px';
+    panel.style.top = 'auto';
+    panel.style.maxHeight = maxHUp + 'px';
+  }
+}
+
+function setColPickerOpen(open) {
+  var picker = document.getElementById('colPicker');
+  var btn = document.getElementById('colPickerBtn');
+  var panel = document.getElementById('colPickerPanel');
+  if (!picker || !btn) return;
+  picker.classList.toggle('open', !!open);
+  if (panel) panel.classList.toggle('is-open', !!open);
+  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  if (open) positionColPickerPanel();
+}
+
+function initColumnPicker() {
+  buildColumnPicker();
+  applyColumnVisibility(getVisibleCols());
+
+  var btn = document.getElementById('colPickerBtn');
+  var picker = document.getElementById('colPicker');
+  var panel = document.getElementById('colPickerPanel');
+  var done = document.getElementById('colPickerDone');
+  var showAll = document.getElementById('colPickerShowAll');
+  var reset = document.getElementById('colPickerReset');
+
+  // Keep panel outside overflow:hidden card so it never gets clipped
+  if (panel && panel.parentElement !== document.body) {
+    document.body.appendChild(panel);
+  }
+
+  if (btn) {
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      setColPickerOpen(!(picker && picker.classList.contains('open')));
+    });
+  }
+  if (done) done.addEventListener('click', function () { setColPickerOpen(false); });
+  if (showAll) {
+    showAll.addEventListener('click', function () {
+      saveVisibleCols(ATP_DEFAULT_VISIBLE.slice());
+      applyColumnVisibility(ATP_DEFAULT_VISIBLE.slice());
+    });
+  }
+  if (reset) {
+    reset.addEventListener('click', function () {
+      try { localStorage.removeItem(ATP_COL_STORAGE); } catch (e) {}
+      saveVisibleCols(ATP_DEFAULT_VISIBLE.slice());
+      applyColumnVisibility(ATP_DEFAULT_VISIBLE.slice());
+    });
+  }
+
+  document.addEventListener('click', function (e) {
+    if (!picker || !picker.classList.contains('open')) return;
+    var panel = document.getElementById('colPickerPanel');
+    if (picker.contains(e.target) || (panel && panel.contains(e.target))) return;
+    setColPickerOpen(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') setColPickerOpen(false);
+  });
+  window.addEventListener('resize', function () {
+    if (picker && picker.classList.contains('open')) positionColPickerPanel();
+  });
+  window.addEventListener('scroll', function () {
+    if (picker && picker.classList.contains('open')) positionColPickerPanel();
+  }, true);
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initColumnPicker);
+} else {
+  initColumnPicker();
 }
 </script>
 </body>
 </html>
-

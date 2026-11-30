@@ -6,7 +6,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-<link rel="stylesheet" href="../assets/nfp.css?v=nfp-switcher-1">
+<link rel="stylesheet" href="../assets/nfp.css?v=nfp-switcher-bg-1">
 <style>
 }
 .ag-status{padding:3px 10px;border-radius:10px;font-size:11px;font-weight:600;display:inline-flex;align-items:center;gap:4px}
@@ -431,7 +431,7 @@ function certQuick(certs, name){
   var c = certs.find(function(x){ return x.name.indexOf(name)>=0; });
   if(!c) return '<span style="color:#bdbdbd;font-size:11px">—</span>';
   var clr = c.status==='Active'?'#1b5e20':c.status==='Expired'?'#b71c1c':'#e65100';
-  return '<span style="font-size:11px;font-weight:600;color:'+clr+'">'+c.status+'</span><br><span style="font-size:10px;color:#9e9e9e">Exp: '+c.expires+'</span>';
+  return '<span style="font-size:11px;font-weight:600;color:'+clr+'">'+c.status+'</span><br><span style="font-size:10px;color:#9e9e9e">Exp: '+formatDisplayDate(c.expires)+'</span>';
 }
 
 /* ── Action buttons per status ── */
@@ -544,7 +544,7 @@ function openProfile(id){
   /* Personal */
   var p='<div class="pm-sec-hdr"><i class="fas fa-user"></i>Personal Information</div>';
   p+='<div class="pm-grid three">'+f('First Name',a.name.split(' ')[0])+f('Last Name',a.name.split(' ').slice(1).join(' '))+f('NPN','<span style="font-family:monospace">'+a.npn+'</span>')+'</div>';
-  p+='<div class="pm-grid three">'+f('Date of Birth',a.dob)+f('SSN / EIN',a.ssn)+f('Phone',a.phone)+'</div>';
+  p+='<div class="pm-grid three">'+f('Date of Birth',formatDisplayDate(a.dob))+f('SSN / EIN',a.ssn)+f('Phone',a.phone)+'</div>';
   p+='<div class="pm-grid">'+f('Email',a.email)+f('Status',statusBadge(a.status))+'</div>';
   p+='<div class="pm-sec-hdr"><i class="fas fa-building"></i>Business Address</div>';
   p+='<div class="pm-grid three">'+f('Street',(a.business.street+(a.business.suite?' '+a.business.suite:''))||'—')+f('City',a.business.city)+f('State / ZIP',a.business.state+' '+a.business.zip)+'</div>';
@@ -557,7 +557,7 @@ function openProfile(id){
       l+='<div style="background:#f0f8f6;border:1px solid #cdebe4;border-radius:8px;padding:12px 14px;margin-bottom:10px">';
       l+='<div style="font-weight:700;font-size:12px;color:#0f6a62;margin-bottom:8px"><i class="fas fa-map-marker-alt" style="margin-right:5px"></i>'+lic.state+'</div>';
       l+='<div class="pm-grid three">'+f('License Number',lic.num)+f('License Type',lic.type)+f('Status','<span style="color:'+lclr+';font-weight:700">'+lic.status+'</span>')+'</div>';
-      l+='<div class="pm-grid">'+f('Effective Date',lic.eff)+f('Expiry Date',lic.exp)+'</div>';
+      l+='<div class="pm-grid">'+f('Effective Date',formatDisplayDate(lic.eff))+f('Expiry Date',formatDisplayDate(lic.exp))+'</div>';
       l+='<div style="font-size:11px;color:#5f6368;margin-top:4px">Lines of Business: <strong>'+lic.lobs.join(', ')+'</strong></div></div>';
     });
   } else { l+='<div style="color:#9e9e9e;font-size:12px;padding:8px">No state licenses on file.</div>'; }
@@ -565,7 +565,7 @@ function openProfile(id){
   /* Contract */
   var ct='<div class="pm-sec-hdr"><i class="fas fa-file-signature"></i>Contract Details</div>';
   ct+='<div class="pm-grid">'+f('Contract Type',a.contract.type)+f('Version',a.contract.version)+'</div>';
-  ct+='<div class="pm-grid">'+f('Signed',a.contract.signed?'<span style="color:#1b5e20;font-weight:700"><i class="fas fa-check-circle" style="margin-right:4px"></i>Signed on '+a.contract.sigDate+'</span>':'<span style="color:#e65100">Not signed</span>')+f('Signatory Name',a.contract.sigName||'—')+'</div>';
+  ct+='<div class="pm-grid">'+f('Signed',a.contract.signed?'<span style="color:#1b5e20;font-weight:700"><i class="fas fa-check-circle" style="margin-right:4px"></i>Signed on '+formatDisplayDate(a.contract.sigDate)+'</span>':'<span style="color:#e65100">Not signed</span>')+f('Signatory Name',a.contract.sigName||'—')+'</div>';
   ct+='<div class="pm-grid">'+f('Selling States',a.contract.states||'—')+'</div>';
 
   /* Certs */
@@ -575,8 +575,8 @@ function openProfile(id){
       var cclr=c.status==='Active'?'#1b5e20':c.status==='Expired'?'#b71c1c':'#e65100';
       var cbg=c.status==='Active'?'#e8f5e9':c.status==='Expired'?'#fce4ec':'#fff3e0';
       ce+='<div class="cert-row"><div style="flex:1"><div style="font-weight:700;font-size:12px">'+c.name+'</div><div style="font-size:11px;color:#5f6368;margin-top:2px">Cert #: '+c.num+'</div></div>';
-      ce+='<div style="font-size:11px;color:#5f6368">Issued: '+c.issued+'</div>';
-      ce+='<div style="font-size:11px;color:#5f6368">Expires: '+c.expires+'</div>';
+      ce+='<div style="font-size:11px;color:#5f6368">Issued: '+formatDisplayDate(c.issued)+'</div>';
+      ce+='<div style="font-size:11px;color:#5f6368">Expires: '+formatDisplayDate(c.expires)+'</div>';
       ce+='<span style="background:'+cbg+';color:'+cclr+';padding:3px 10px;border-radius:10px;font-size:10px;font-weight:700">'+c.status+'</span></div>';
     });
   } else { ce+='<div style="color:#9e9e9e;font-size:12px;padding:8px">No certifications on file.</div>'; }
@@ -681,6 +681,6 @@ renderAgents();
   <div style="font-weight:700;margin-bottom:4px">EnrollAxis, Inc.&reg;</div>
   <div style="opacity:.7">Copyright &copy; 2026 EnrollAxis</div>
 </footer>
-<script src="../assets/nfp-actions.js?v=nfp-switcher-1"></script>
+<script src="../assets/nfp-actions.js?v=nfp-switcher-bg-1"></script>
 </body>
 </html>

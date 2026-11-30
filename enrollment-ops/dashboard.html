@@ -5,7 +5,7 @@
 <title>Enrollment Ops Dashboard | EnrollAxis</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-<link rel="stylesheet" href="../assets/nfp.css?v=nfp-switcher-1">
+<link rel="stylesheet" href="../assets/nfp.css?v=nfp-switcher-bg-1">
 </head>
 <body>
 <nav class="sidebar">
@@ -116,7 +116,7 @@
                   <td class="text-bold">Frank Johnson</td>
                   <td><span class="bdg b-purple">ESRD SNP</span></td>
                   <td>J. Martinez</td>
-                  <td>May 23</td><td>Jun 1</td>
+                  <td>05/23/2026</td><td>06/01/2026</td>
                   <td><span class="bdg b-amber">Processing</span></td>
                   <td><span class="bdg b-amber">Day 1</span></td>
                   <td style="font-size:11px;color:#5f6368">CMS submission received. Awaiting initial acknowledgment.</td>
@@ -127,7 +127,7 @@
                   <td class="text-bold">Alice Cooper</td>
                   <td><span class="bdg b-blue">CKD SNP</span></td>
                   <td>S. Chen</td>
-                  <td>May 22</td><td>Jun 1</td>
+                  <td>05/22/2026</td><td>06/01/2026</td>
                   <td><span class="bdg b-amber">Processing</span></td>
                   <td><span class="bdg b-amber">Day 2</span></td>
                   <td style="font-size:11px;color:#5f6368">CMS acknowledged receipt. Pending eligibility verification.</td>
@@ -138,7 +138,7 @@
                   <td class="text-bold">George Harris</td>
                   <td><span class="bdg b-grey">HMO</span></td>
                   <td>M. Torres</td>
-                  <td>May 20</td><td>Jun 1</td>
+                  <td>05/20/2026</td><td>06/01/2026</td>
                   <td><span class="bdg b-green">Accepted</span></td>
                   <td><span class="bdg b-green">Safe</span></td>
                   <td style="font-size:11px;color:#5f6368">CMS accepted. Welcome packet sent. ID card generated.</td>
@@ -149,7 +149,7 @@
                   <td class="text-bold">Betty Moore</td>
                   <td><span class="bdg b-teal">H&amp;D SNP</span></td>
                   <td>J. Martinez</td>
-                  <td>May 17</td><td>Jun 1</td>
+                  <td>05/17/2026</td><td>06/01/2026</td>
                   <td><span class="bdg b-red">CMS Error — Code R17</span></td>
                   <td><span class="bdg b-red">Day 6 &#9888;</span></td>
                   <td style="font-size:11px;color:#c62828">URGENT: Error R17 — Resubmit before Day 7.</td>
@@ -317,9 +317,9 @@ new Chart(document.getElementById('rejectionAnalysisChart'), {
 <footer style="background:#002624;color:#fff;text-align:center;padding:16px 24px;font-size:12px;margin-top:32px">
   <div style="font-weight:700;margin-bottom:4px">EnrollAxis, Inc.&reg;</div>
   <div style="opacity:.85;margin-bottom:4px">Enrollment in EnrollAxis depends on contract renewal.</div>
-  <div style="opacity:.7">Last Updated: 03 31,2026 &nbsp;|&nbsp; Copyright &copy; 2026 EnrollAxis</div>
+  <div style="opacity:.7">Last Updated: 03/31/2026 &nbsp;|&nbsp; Copyright &copy; 2026 EnrollAxis</div>
 </footer>
-<script src="../assets/nfp-actions.js?v=nfp-switcher-1"></script>
+<script src="../assets/nfp-actions.js?v=nfp-switcher-bg-1"></script>
 
 <!-- Enrollment Detail Modal -->
 <div id="enrollModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9999;align-items:center;justify-content:center">
@@ -421,7 +421,7 @@ function submitComment() {
   var refId = document.getElementById('commentRefId').textContent;
   if (!commentStore[refId]) commentStore[refId] = [];
   var now = new Date();
-  var timeStr = now.toLocaleDateString('en-US', {month:'short',day:'numeric',year:'numeric'}) + ' ' + now.toLocaleTimeString('en-US', {hour:'2-digit',minute:'2-digit'});
+  var timeStr = now.toLocaleDateString('en-US',{month:'2-digit',day:'2-digit',year:'numeric'}) + ' ' + now.toLocaleTimeString('en-US', {hour:'2-digit',minute:'2-digit'});
   commentStore[refId].push({ user: 'Current User', time: timeStr, text: text });
   document.getElementById('commentText').value = '';
   renderCommentHistory(refId);

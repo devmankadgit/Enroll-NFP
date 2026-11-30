@@ -41,7 +41,7 @@ Layout:
 - **Payer Admin** full-width top card, 6 portals in a 2-column inner grid
 - Bottom row: **Agent Portal** | **Agency Admin** | **Member** (equal outer card heights; inner rows stay content-sized)
 - Powered by AaNeel (right, above footer)
-- Footer: `Last Updated: 05.28.2026 | Copyright © 2026 EnrollAxis`
+- Footer: `Last Updated: 05/28/2026 | Copyright © 2026 EnrollAxis`
 
 ### Portal links (current)
 

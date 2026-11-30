@@ -5,7 +5,7 @@
 <title>Accept Contracting Invitation | EnrollAxis</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-<link rel="stylesheet" href="../assets/nfp.css?v=nfp-switcher-1">
+<link rel="stylesheet" href="../assets/nfp.css?v=nfp-switcher-bg-1">
 <style>
 body{background:linear-gradient(135deg,#002624 0%,#04403D 50%,#147966 100%);min-height:100vh;display:flex;align-items:flex-start;justify-content:center;padding:40px 16px}
 .inv-card{background:#fff;border-radius:16px;padding:0;max-width:640px;width:100%;box-shadow:0 8px 48px rgba(0,0,0,.22)}
@@ -126,7 +126,7 @@ body{background:linear-gradient(135deg,#002624 0%,#04403D 50%,#147966 100%);min-
 
         <!-- Invitation expiry -->
         <div id="invExpiryInfo" style="font-size:12px;color:#e65100;background:#fff8e1;border:1px solid #ffe082;border-radius:6px;padding:8px 12px;margin-bottom:20px">
-          <i class="fas fa-clock" style="margin-right:4px"></i>This invitation link expires on <strong id="invExpiryDate">05 30,2026 at 12:00 PM</strong>. Complete your registration before it expires.
+          <i class="fas fa-clock" style="margin-right:4px"></i>This invitation link expires on <strong id="invExpiryDate">05/30/2026 at 12:00 PM</strong>. Complete your registration before it expires.
         </div>
       </div>
 
@@ -240,7 +240,7 @@ body{background:linear-gradient(135deg,#002624 0%,#04403D 50%,#147966 100%);min-
   </div><!-- /invFormState -->
 </div><!-- /inv-card -->
 
-<script src="../assets/nfp-actions.js?v=nfp-switcher-1"></script>
+<script src="../assets/nfp-actions.js?v=nfp-switcher-bg-1"></script>
 <script>
 /* =========================================================
    US-1.15: INVITATION TOKEN VALIDATION & PRE-FILL
@@ -319,7 +319,7 @@ window.addEventListener('DOMContentLoaded', function(){
   document.getElementById('confirmOrg').textContent = invite.uplineOrg.split(' (')[0];
 
   // Set expiry display
-  var expiryStr = expiry.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})+' at '+expiry.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'});
+  var expiryStr = expiry.toLocaleDateString('en-US',{month:'2-digit',day:'2-digit',year:'numeric'})+' at '+expiry.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'});
   document.getElementById('invExpiryDate').textContent = expiryStr;
 
   // Pre-fill email if known

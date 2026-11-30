@@ -5,7 +5,7 @@
 <title>HRA Management | EnrollAxis Agent Portal</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-<link rel="stylesheet" href="../assets/nfp.css?v=nfp-switcher-1">
+<link rel="stylesheet" href="../assets/nfp.css?v=nfp-switcher-bg-1">
 <style>.window-bar{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:6px;font-size:12px;font-weight:600;margin-bottom:12px}.window-ok{background:#e8f5e9;color:#1b5e20}.window-warn{background:#fff8e1;color:#e65100}.window-danger{background:#fce4ec;color:#c62828}</style>
 </head>
 <body>
@@ -61,7 +61,7 @@
     <!-- 14-Day Window Indicator -->
     <div class="window-bar window-warn">
       <i class="fas fa-clock"></i>
-      <span>14-Day Window: 11 days remaining for Susan Walsh (signed 05 14,2026 ? deadline 05 28,2026). Submit before deadline to earn $25.00 HRA incentive.</span>
+      <span>14-Day Window: 11 days remaining for Susan Walsh (signed 05/14/2026 ? deadline 05/28/2026). Submit before deadline to earn $25.00 HRA incentive.</span>
     </div>
 
     <!-- My HRA Queue -->
@@ -73,8 +73,8 @@
           <tbody>
             <tr style="background:#fff5f5">
               <td><strong>Susan Walsh</strong></td>
-              <td>05 14,2026</td>
-              <td>05 28,2026</td>
+              <td>05/14/2026</td>
+              <td>05/28/2026</td>
               <td style="color:#e65100;font-weight:700">3 days</td>
               <td><span class="bdg b-red">Not Started</span></td>
               <td>$25.00</td>
@@ -82,8 +82,8 @@
             </tr>
             <tr>
               <td><strong>Earl Thompson</strong></td>
-              <td>05 12,2026</td>
-              <td>05 26,2026</td>
+              <td>05/12/2026</td>
+              <td>05/26/2026</td>
               <td style="color:#e65100;font-weight:700">1 day</td>
               <td><span class="bdg b-amber">In Progress (60%)</span></td>
               <td>$25.00</td>
@@ -91,8 +91,8 @@
             </tr>
             <tr>
               <td><strong>Thomas Rivera</strong></td>
-              <td>03 28,2026</td>
-              <td>04 11,2026</td>
+              <td>03/28/2026</td>
+              <td>04/11/2026</td>
               <td></td>
               <td><span class="bdg b-green">Submitted Apr 2</span></td>
               <td><span style="color:#1b5e20;font-weight:600">$25.00 ? Earned</span></td>
@@ -100,8 +100,8 @@
             </tr>
             <tr>
               <td><strong>Dorothy Henderson</strong></td>
-              <td>03 01,2026</td>
-              <td>03 15,2026</td>
+              <td>03/01/2026</td>
+              <td>03/15/2026</td>
               <td></td>
               <td><span class="bdg b-green">Submitted Mar 8</span></td>
               <td><span style="color:#1b5e20;font-weight:600">$25.00 ? Earned</span></td>
@@ -468,9 +468,9 @@
 <footer style="background:#002624;color:#fff;text-align:center;padding:16px 24px;font-size:12px;margin-top:32px">
   <div style="font-weight:700;margin-bottom:4px">EnrollAxis, Inc.&reg;</div>
   <div style="opacity:.85;margin-bottom:4px">Enrollment in EnrollAxis depends on contract renewal.</div>
-  <div style="opacity:.7">Last Updated: 05 25,2026 &nbsp;|&nbsp; Copyright &copy; 2026 EnrollAxis</div>
+  <div style="opacity:.7">Last Updated: 05/25/2026 &nbsp;|&nbsp; Copyright &copy; 2026 EnrollAxis</div>
 </footer>
-<script src="../assets/nfp-actions.js?v=nfp-switcher-1"></script>
+<script src="../assets/nfp-actions.js?v=nfp-switcher-bg-1"></script>
 <script>
 var currentHraMember='Susan Walsh';
 
@@ -606,7 +606,7 @@ function submitHRA(){
   document.getElementById('hraThankYou').style.display='block';
   document.getElementById('tyMemberName').textContent=currentHraMember;
   document.getElementById('tySubId').textContent='HRA-2026-'+Math.floor(1000+Math.random()*9000);
-  document.getElementById('tySubDate').textContent=new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  document.getElementById('tySubDate').textContent=new Date().toLocaleDateString('en-US',{month:'2-digit',day:'2-digit',year:'numeric'}) + ' ' + new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'});
   document.getElementById('hraThankYou').scrollIntoView({behavior:'smooth',block:'start'});
   if(typeof showToast==='function') showToast('HRA submitted successfully for '+currentHraMember+'. $25.00 incentive queued.','success');
 }
@@ -684,7 +684,7 @@ function startHRA(key){
 function viewHRA(key){
   var data={
     thomas:{
-      name:'Thomas Rivera',id:'EA-2026-003847',dob:'09/15/1958',phone:'(603) 555-9102',date:'04 02,2026',assessType:'Initial',
+      name:'Thomas Rivera',id:'EA-2026-003847',dob:'09/15/1958',phone:'(603) 555-9102',date:'04/02/2026',assessType:'Initial',
       q1:'No',q1Lang:'',q2:'No',q2Belief:'',
       q3:'White',q4:'Not of Hispanic, Latino/a or Spanish origin',q5:'High School Graduate or GED',
       q6:'Good',q6Reason:'Feeling better since starting dialysis regularly',
@@ -702,10 +702,10 @@ function viewHRA(key){
       q32:'No',q32Detail:'',q33:'Yes',q33Detail:'',
       q34:'None',q34Detail:'',
       q35:'Yes',q35Info:'',
-      q36:'Completed',q36Date:'04 02,2026',q36Who:'Member'
+      q36:'Completed',q36Date:'04/02/2026',q36Who:'Member'
     },
     dorothy:{
-      name:'Dorothy Henderson',id:'EA-2025-002341',dob:'03/22/1952',phone:'(603) 555-6744',date:'03 08,2026',assessType:'Initial',
+      name:'Dorothy Henderson',id:'EA-2025-002341',dob:'03/22/1952',phone:'(603) 555-6744',date:'03/08/2026',assessType:'Initial',
       q1:'No',q1Lang:'',q2:'Yes',q2Belief:'Christianity',
       q3:'Black or African American',q4:'Not of Hispanic, Latino/a or Spanish origin',q5:'Some College',
       q6:'Fair',q6Reason:'Back pain limits activity; fatigued most afternoons',
@@ -723,7 +723,7 @@ function viewHRA(key){
       q32:'No',q32Detail:'',q33:'Yes',q33Detail:'',
       q34:'Some',q34Detail:'Lower back, arthritis',
       q35:'No',q35Info:'Yes',
-      q36:'Completed',q36Date:'03 08,2026',q36Who:'Member'
+      q36:'Completed',q36Date:'03/08/2026',q36Who:'Member'
     }
   };
   var d=data[key];if(!d)return;

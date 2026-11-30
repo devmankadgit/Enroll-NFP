@@ -4,6 +4,26 @@
  */
 
 // ═══════════════════════════════════════════════════════
+// DATE DISPLAY (MM/DD/YYYY)
+// Keep ISO YYYY-MM-DD in data / type=date values; format only for UI text.
+// ═══════════════════════════════════════════════════════
+function formatDisplayDate(value) {
+  if (value == null || value === '') return value == null ? '' : value;
+  var s = String(value).trim();
+  if (s === '-' || s === '—' || s === '&mdash;' || /^n\/?a$/i.test(s)) return s === '—' || s === '&mdash;' ? '-' : s;
+  // Word joiners after "/" keep MM/DD/YYYY from wrapping across lines on narrow grids.
+  var wj = '\u2060';
+  if (/^\d{1,2}\/\d{1,2}\/\d{4}/.test(s)) {
+    var slash = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(.*)$/);
+    if (!slash) return s;
+    return ('0' + slash[1]).slice(-2) + '/' + wj + ('0' + slash[2]).slice(-2) + '/' + wj + slash[3] + slash[4];
+  }
+  var iso = s.match(/^(\d{4})-(\d{2})-(\d{2})(.*)$/);
+  if (iso) return iso[2] + '/' + wj + iso[3] + '/' + wj + iso[1] + iso[4];
+  return s;
+}
+
+// ═══════════════════════════════════════════════════════
 // TOAST NOTIFICATION SYSTEM
 // ═══════════════════════════════════════════════════════
 (function() {
@@ -462,47 +482,81 @@ function exportTableToExcel(tableId, filename) {
     var style = document.createElement('style');
     style.id = 'nfp-switcher-style';
     style.textContent =
-      '.nfp-switcher{padding:4px 8px 10px;margin:0 0 4px;border-bottom:1px solid #e8eaed;position:sticky;top:0;z-index:2;background:#fff}' +
-      '.nfp-switcher-ui{padding:8px 12px 12px;margin:0 0 8px;border-bottom:1px solid #e8eaed;position:relative;background:transparent}' +
-      '.nfp-switcher-link{display:flex!important;align-items:center;gap:10px;padding:10px 12px!important;margin:0!important;border-radius:10px!important;border:1px solid rgba(23,126,113,.22)!important;background:linear-gradient(135deg,#f2faf7,#e8f2f1)!important;color:#0e4c44!important;font-size:13px!important;font-weight:700!important;text-decoration:none!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}' +
+      '.nfp-switcher{flex-shrink:0;position:relative;z-index:5;padding:10px 8px 12px;margin:0;border-bottom:1px solid #e8eaed;background:#fff;isolation:isolate}' +
+      '.nfp-switcher::before{content:"";position:absolute;inset:0;background:#fff;z-index:-1}' +
+      '.nfp-switcher-ui{padding:8px 12px 12px;margin:0;border-bottom:1px solid #e8eaed;background:#fff}' +
+      '.nfp-switcher-link{display:flex!important;align-items:center;gap:10px;padding:10px 12px!important;margin:0!important;border-radius:10px!important;border:1px solid rgba(23,126,113,.22)!important;background:linear-gradient(135deg,#f2faf7,#e8f2f1)!important;color:#0e4c44!important;font-size:13px!important;font-weight:700!important;text-decoration:none!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.8);position:relative;z-index:1}' +
       '.nfp-switcher-link:hover{background:linear-gradient(135deg,#e8f2f1,#dceeea)!important;border-color:rgba(23,126,113,.4)!important;color:#051917!important}' +
       '.nfp-switcher-link i{width:20px;margin-right:0!important;font-size:14px;color:#12655a;opacity:1!important}' +
-      '.nfp-switcher-top{display:inline-flex!important}';
+      '.nfp-switcher-top{display:inline-flex!important}' +
+      /* If an older sticky switcher is still inside a scrolling nav, keep content from showing through */
+      '.sb-nav>.nfp-switcher,.ui-sidebar-nav>.nfp-switcher{position:sticky;top:0;z-index:6;background:#fff}' +
+      '.ui-sidebar{overflow:hidden}' +
+      '.ui-sidebar-nav{overflow-y:auto;min-height:0}';
     document.head.appendChild(style);
+  }
+
+  function buildSwitcher(extraClass) {
+    var wrap = document.createElement('div');
+    wrap.className = extraClass ? ('nfp-switcher ' + extraClass) : 'nfp-switcher';
+    wrap.innerHTML =
+      '<a class="nfp-switcher-link" href="' + asset('portal/landing.html') + '">' +
+        '<i class="fas fa-th-large" aria-hidden="true"></i>' +
+        '<span>Portal Switcher</span>' +
+      '</a>';
+    return wrap;
+  }
+
+  function hasDirectSwitcher(sidebar) {
+    if (sidebar.querySelector('.nfp-switcher[data-nfp-switcher-static]')) return true;
+    var kids = sidebar.children || [];
+    for (var i = 0; i < kids.length; i++) {
+      if (kids[i].classList && kids[i].classList.contains('nfp-switcher')) return true;
+    }
+    return false;
+  }
+
+  function placeOutsideScroll(sidebar, navSelector, extraClass) {
+    if (!sidebar || sidebar.getAttribute('data-nfp-switcher') === '1') return;
+    sidebar.setAttribute('data-nfp-switcher', '1');
+    if (hasDirectSwitcher(sidebar)) return;
+
+    var nav = sidebar.querySelector(navSelector);
+    // Remove any switcher previously injected inside the scrolling nav
+    if (nav) {
+      var nested = nav.querySelectorAll('.nfp-switcher');
+      for (var i = 0; i < nested.length; i++) {
+        if (!nested[i].hasAttribute('data-nfp-switcher-static')) nested[i].parentNode.removeChild(nested[i]);
+      }
+    }
+
+    var wrap = buildSwitcher(extraClass || '');
+    if (nav && nav.parentNode === sidebar) {
+      sidebar.insertBefore(wrap, nav);
+    } else if (nav) {
+      nav.insertBefore(wrap, nav.firstChild);
+    } else {
+      sidebar.appendChild(wrap);
+    }
   }
 
   function run() {
     ensureSwitcherStyles();
-    var landingHref = asset('portal/landing.html');
-    var linkHtml =
-      '<a class="nfp-switcher-link" href="' + landingHref + '">' +
-        '<i class="fas fa-th-large" aria-hidden="true"></i>' +
-        '<span>Portal Switcher</span>' +
-      '</a>';
 
-    // Classic portal shell: nav.sidebar > .sb-nav
-    var sidebar = document.querySelector('nav.sidebar, .sidebar');
-    if (sidebar && sidebar.getAttribute('data-nfp-switcher') !== '1') {
-      sidebar.setAttribute('data-nfp-switcher', '1');
-      var nav = sidebar.querySelector('.sb-nav');
-      if (nav && !nav.querySelector('.nfp-switcher, .nfp-switcher-link')) {
-        var wrap = document.createElement('div');
-        wrap.className = 'nfp-switcher';
-        wrap.innerHTML = linkHtml;
-        nav.insertBefore(wrap, nav.firstChild);
-      }
-    }
+    // Classic portal shell: keep switcher between brand and scrolling .sb-nav
+    placeOutsideScroll(document.querySelector('nav.sidebar, .sidebar'), '.sb-nav');
 
-    // Agent onboarding shell: aside.ui-sidebar > .ui-sidebar-nav
+    // Agent onboarding shell: between brand and .ui-sidebar-nav
     var uiSidebar = document.querySelector('aside.ui-sidebar, .ui-sidebar');
-    if (uiSidebar && uiSidebar.getAttribute('data-nfp-switcher') !== '1') {
-      uiSidebar.setAttribute('data-nfp-switcher', '1');
-      var uiNav = uiSidebar.querySelector('.ui-sidebar-nav');
-      if (uiNav && !uiNav.querySelector('[data-nfp-switcher-static], .nfp-switcher')) {
-        var uiWrap = document.createElement('div');
-        uiWrap.className = 'nfp-switcher nfp-switcher-ui';
-        uiWrap.innerHTML = linkHtml;
-        uiNav.insertBefore(uiWrap, uiNav.firstChild);
+    if (uiSidebar) {
+      var staticSwitcher = uiSidebar.querySelector('[data-nfp-switcher-static]');
+      if (staticSwitcher && staticSwitcher.parentElement && staticSwitcher.parentElement.classList.contains('ui-sidebar-nav')) {
+        // Move static switcher out of the scrolling nav so steps never bleed under it
+        uiSidebar.setAttribute('data-nfp-switcher', '1');
+        var uiNav = uiSidebar.querySelector('.ui-sidebar-nav');
+        if (uiNav) uiSidebar.insertBefore(staticSwitcher, uiNav);
+      } else {
+        placeOutsideScroll(uiSidebar, '.ui-sidebar-nav', 'nfp-switcher-ui');
       }
     }
 
@@ -513,7 +567,7 @@ function exportTableToExcel(tableId, filename) {
       if (!memberTop.querySelector('.nfp-switcher-link')) {
         var topLink = document.createElement('a');
         topLink.className = 'nfp-switcher-link nfp-switcher-top';
-        topLink.href = landingHref;
+        topLink.href = asset('portal/landing.html');
         topLink.innerHTML =
           '<i class="fas fa-th-large" aria-hidden="true"></i>' +
           '<span>Portal Switcher</span>';
@@ -673,12 +727,12 @@ function exportTableToExcel(tableId, filename) {
   }
 
   function formatUpdated(raw) {
-    if (!raw) return '05.28.2026';
+    if (!raw) return '05/28/2026';
     var m = String(raw).match(/(\d{1,2})\D+(\d{1,2})\D+(\d{4})/);
-    if (!m) return '05.28.2026';
+    if (!m) return '05/28/2026';
     var mm = ('0' + m[1]).slice(-2);
     var dd = ('0' + m[2]).slice(-2);
-    return mm + '.' + dd + '.' + m[3];
+    return mm + '/' + dd + '/' + m[3];
   }
 
   function run() {
@@ -701,6 +755,102 @@ function exportTableToExcel(tableId, filename) {
         main.appendChild(footer);
       }
     });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', run);
+  } else {
+    run();
+  }
+})();
+
+// ═══════════════════════════════════════════════════════
+// GRID DATE NOWRAP (responsive)
+// Mark table/grid cells whose visible text is a date so
+// MM/DD/YYYY stays on one line on small screens.
+// ═══════════════════════════════════════════════════════
+(function applyNfpDateNowrap() {
+  var DATE_TEXT_RE = /^\d{1,2}\/\d{1,2}\/\d{4}(?:\s+\d{1,2}:\d{2}(?::\d{2})?(?:\s*[AP]M)?)?$/i;
+  var STYLE_ID = 'nfp-date-nowrap-style';
+
+  function ensureStyle() {
+    if (document.getElementById(STYLE_ID)) return;
+    var style = document.createElement('style');
+    style.id = STYLE_ID;
+    style.textContent =
+      '.date-nowrap,td.date-nowrap,th.date-nowrap{white-space:nowrap!important}' +
+      '.table-wrap,.table-responsive,.ui-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}';
+    document.head.appendChild(style);
+  }
+
+  function cellText(el) {
+    return String(el.textContent || '')
+      .replace(/\u2060/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function shouldNowrap(el) {
+    if (!el || el.nodeType !== 1) return false;
+    var tag = el.tagName;
+    if (tag !== 'TD' && tag !== 'TH') {
+      if (!(el.closest && el.closest('table, .tbl, .table, [role="grid"], .data-grid'))) return false;
+      if (tag !== 'DIV' && tag !== 'SPAN' && tag !== 'TIME') return false;
+    }
+    var text = cellText(el);
+    if (!text || text.length > 28) return false;
+    return DATE_TEXT_RE.test(text);
+  }
+
+  function ensureScrollParent(el) {
+    var table = el.closest && el.closest('table');
+    if (!table) return;
+    var parent = table.parentElement;
+    if (!parent) return;
+    if (parent.classList.contains('table-wrap') || parent.classList.contains('table-responsive') || parent.classList.contains('ui-table-wrap')) return;
+    var style = window.getComputedStyle ? window.getComputedStyle(parent) : null;
+    var overflowX = style ? style.overflowX : parent.style.overflowX;
+    if (overflowX === 'auto' || overflowX === 'scroll') return;
+    parent.classList.add('table-wrap');
+    if (!parent.style.overflowX) parent.style.overflowX = 'auto';
+  }
+
+  function mark(el) {
+    if (!shouldNowrap(el)) return;
+    if (!el.classList.contains('date-nowrap')) el.classList.add('date-nowrap');
+    if (el.style && el.style.whiteSpace !== 'nowrap') el.style.whiteSpace = 'nowrap';
+    ensureScrollParent(el);
+  }
+
+  function scan(root) {
+    var scope = root && root.querySelectorAll ? root : document;
+    var nodes = scope.querySelectorAll('td, th, table div, table span, table time, [role="grid"] div, [role="grid"] span');
+    for (var i = 0; i < nodes.length; i++) mark(nodes[i]);
+    if (root && root.nodeType === 1 && (root.matches && root.matches('td, th, div, span, time'))) mark(root);
+  }
+
+  function run() {
+    ensureStyle();
+    scan(document);
+
+    if (typeof MutationObserver === 'undefined') return;
+    var obs = new MutationObserver(function (mutations) {
+      for (var i = 0; i < mutations.length; i++) {
+        var m = mutations[i];
+        if (m.type === 'characterData' && m.target && m.target.parentElement) {
+          mark(m.target.parentElement.closest('td, th, div, span, time') || m.target.parentElement);
+          continue;
+        }
+        if (!m.addedNodes) continue;
+        for (var j = 0; j < m.addedNodes.length; j++) {
+          var n = m.addedNodes[j];
+          if (n.nodeType !== 1) continue;
+          scan(n);
+          mark(n);
+        }
+      }
+    });
+    obs.observe(document.body, { childList: true, subtree: true, characterData: true });
   }
 
   if (document.readyState === 'loading') {

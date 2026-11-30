@@ -5,8 +5,60 @@
 <title>Plan Catalog | Carrier Admin</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-<link rel="stylesheet" href="../assets/nfp.css?v=nfp-switcher-1">
-<style> .modal-overlay.open{display:flex}</style>
+<link rel="stylesheet" href="../assets/nfp.css?v=nfp-switcher-bg-1">
+<style>
+.modal-overlay.open{display:flex}
+.pc-filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-bottom:14px}
+.pc-filters label{font-size:12px;font-weight:600;color:#5f6368;margin:0}
+.pc-filters select,.pc-filters .tb-search{min-width:150px}
+.pc-legend{
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;
+  padding:10px 16px;background:#fafafa;border-bottom:1px solid #f1f3f4;
+  font-size:11px;color:#5f6368;
+}
+.pc-legend .lg-label{font-weight:700;color:#37474f}
+.pc-legend .lg-item{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.pc-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+#tblExport1{min-width:1100px;border-collapse:separate;border-spacing:0;width:100%}
+#tblExport1 thead th{
+  position:sticky;top:0;z-index:3;
+  background:var(--neutral-50,#f8f9fa);
+  white-space:nowrap;font-size:11px;
+}
+#tblExport1 td{white-space:nowrap;vertical-align:middle;font-size:13px}
+#tblExport1 .col-actions,
+#tblExport1 .col-plan{
+  position:sticky;z-index:4;background:#fff;
+}
+#tblExport1 thead .col-actions,
+#tblExport1 thead .col-plan{
+  z-index:5;background:var(--neutral-50,#f8f9fa);
+}
+#tblExport1 .col-actions{left:0;min-width:92px;width:92px}
+#tblExport1 .col-plan{left:92px;min-width:220px}
+#tblExport1 tbody tr:hover .col-actions,
+#tblExport1 tbody tr:hover .col-plan{background:var(--neutral-50,#f8f9fa)}
+#tblExport1 tbody tr.is-draft{opacity:1;background:#fbfbfb}
+#tblExport1 tbody tr.is-draft .col-actions,
+#tblExport1 tbody tr.is-draft .col-plan{background:#fbfbfb}
+#tblExport1 tbody tr.is-draft:hover .col-actions,
+#tblExport1 tbody tr.is-draft:hover .col-plan{background:#f3f4f6}
+#tblExport1 .plan-name{font-weight:600;color:var(--brand-ink,#0d0e0e);line-height:1.3}
+#tblExport1 .plan-id{
+  font-family:ui-monospace,Menlo,Consolas,monospace;
+  font-size:12px;font-weight:600;color:#0f6a62;
+  background:#e8f5f2;border-radius:4px;padding:2px 6px;
+}
+#tblExport1 .plan-year{font-weight:700;color:#002624}
+#tblExport1 .num-cell{text-align:right;font-variant-numeric:tabular-nums}
+#tblExport1 .action-btns{display:inline-flex;align-items:center;gap:6px}
+#tblExport1 .action-btns .btn-ol{padding:5px 8px;min-width:32px;justify-content:center}
+#tblExport1 .muted-dash{color:#9aa0a6}
+@media (max-width:900px){
+  #tblExport1 .col-actions{min-width:84px;width:84px}
+  #tblExport1 .col-plan{left:84px;min-width:180px}
+}
+</style>
 </head>
 <body>
 <nav class="sidebar">
@@ -55,141 +107,149 @@
 <div class="main">
   <div class="topbar">
     <div class="topbar-left"><div class="brand-top-left" style="font-size:11px;font-weight:700;color:#002624;letter-spacing:.5px;margin-bottom:2px"><img src="../assets/brand/enrollaxis-icon.png" alt="" width="13" height="13" style="margin-right:5px;vertical-align:-2px">ENROLLAXIS</div><h4>Plan Catalog Management</h4></div>
-    <button class="btn-pr btn-sm" onclick="openPlanModal()"><i class="fas fa-plus"></i>Add Plan</button>
-
     <a href="../auth-carrier/login.html" class="tb-btn" title="Logout" style="color:#c62828"><i class="fas fa-sign-out-alt"></i></a>
-    </div>
+  </div>
 
   <div class="page">
-    <div class="filter-bar" style="margin-bottom:14px">
-      <label>Plan Name:</label>
-      <input type="text" id="fPlanName" class="tb-search" placeholder="Search plan name..." oninput="filterPlansTable()" style="min-width:180px">
-      <label>Plan Type:</label>
+    <div class="filter-bar pc-filters">
+      <label for="fPlanName">Plan Name</label>
+      <input type="text" id="fPlanName" class="tb-search" placeholder="Search plan name..." oninput="filterPlansTable()">
+      <label for="fPlanType">Plan Type</label>
       <select id="fPlanType" onchange="filterPlansTable()">
         <option value="">All Types</option>
         <option value="HMO">HMO</option>
         <option value="PPO">PPO</option>
         <option value="PFFS">PFFS</option>
       </select>
-      <label>Plan Year:</label>
+      <label for="fPlanYear">Plan Year</label>
       <select id="fPlanYear" onchange="filterPlansTable()">
         <option value="">All Years</option>
         <option value="2026" selected>2026</option>
         <option value="2027">2027</option>
         <option value="2025">2025</option>
       </select>
-      <button class="btn-ol btn-sm" onclick="resetPlanFilters()"><i class="fas fa-times"></i>Reset</button>
+      <button type="button" class="btn-ol btn-sm" onclick="resetPlanFilters()"><i class="fas fa-times"></i>Reset</button>
+      <span style="flex:1"></span>
+      <button type="button" class="btn-pr btn-sm" onclick="openPlanModal()"><i class="fas fa-plus"></i>Add Plan</button>
     </div>
     <div class="card">
-      <div class="card-hdr"><h5>Active Plans  EnrollAxis  CY2026</h5><button class="btn-ol btn-sm" onclick="exportTableToExcel('','plan-catalog_Table')"><i class="fas fa-file-excel" style="margin-right:4px;color:#1b5e20"></i>Export to Excel</button></div>
-      <!-- Legends -->
-      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:10px 16px;background:#fafafa;border-bottom:1px solid #f1f3f4;font-size:11px;color:#5f6368">
-        <span style="font-weight:700;color:#37474f;margin-right:4px">Status:</span>
-        <span style="display:flex;align-items:center;gap:5px"><span class="bdg b-green">Active</span> Live and enrollable in current plan year</span>
-        <span style="display:flex;align-items:center;gap:5px"><span class="bdg b-amber">Draft</span> Configuration in progress — not yet published</span>
-        <span style="display:flex;align-items:center;gap:5px"><span class="bdg b-grey">Terminated</span> Closed — no new enrollments</span>
-        <span style="margin-left:auto;display:flex;align-items:center;gap:14px">
-          <span style="font-weight:700;color:#37474f;margin-right:2px">Plan Type:</span>
-          <span><span class="bdg b-purple">C-SNP (ESRD)</span> End-Stage Renal Disease</span>
-          <span><span class="bdg b-blue">C-SNP (CKD)</span> Chronic Kidney Disease</span>
-          <span><span class="bdg b-teal">C-SNP (CHF/DM)</span> Heart / Diabetes</span>
-          <span><span class="bdg b-grey">HMO</span> Standard Medicare Advantage</span>
-        </span>
+      <div class="card-hdr">
+        <h5>Active Plans - EnrollAxis CY2026</h5>
+        <button type="button" class="btn-ol btn-sm" onclick="exportTableToExcel('tblExport1','plan-catalog_Table')"><i class="fas fa-file-excel" style="margin-right:4px;color:#1b5e20"></i>Export to Excel</button>
       </div>
-      <div class="table-wrap">
+      <div class="pc-legend">
+        <span class="lg-label">Status</span>
+        <span class="lg-item"><span class="bdg b-green">Active</span> Live and enrollable</span>
+        <span class="lg-item"><span class="bdg b-amber">Draft</span> Config in progress</span>
+        <span class="lg-item"><span class="bdg b-grey">Terminated</span> Closed - no new enrollments</span>
+        <span class="lg-label" style="margin-left:8px">SNP Type</span>
+        <span class="lg-item"><span class="bdg b-purple">C-SNP (ESRD)</span> ESRD</span>
+        <span class="lg-item"><span class="bdg b-blue">C-SNP (CKD)</span> CKD</span>
+        <span class="lg-item"><span class="bdg b-teal">C-SNP (CHF/DM)</span> Heart / Diabetes</span>
+        <span class="lg-item"><span class="bdg b-grey">HMO</span> Standard MA</span>
+      </div>
+      <div class="table-wrap pc-table-wrap">
         <table class="tbl" id="tblExport1">
           <thead>
-            <tr><th>Plan Name</th><th>Plan ID</th><th>Plan Year</th><th>Effective Date</th><th>Term Date</th><th>Type</th><th>SNP Type</th><th>Premium</th><th>States</th><th>Members</th><th>Status</th><th></th></tr>
+            <tr>
+              <th class="col-actions">Actions</th>
+              <th class="col-plan">Plan Name</th>
+              <th>Plan ID</th>
+              <th>Year</th>
+              <th>Effective</th>
+              <th>Term</th>
+              <th>Type</th>
+              <th>SNP Type</th>
+              <th class="num-cell">Premium</th>
+              <th>States</th>
+              <th class="num-cell">Members</th>
+              <th>Status</th>
+            </tr>
           </thead>
           <tbody>
-            <tr>
-              <td class="text-bold">StarPlus ESRD SNP 2026</td>
-              <td><code>EA-ESRD-2026</code></td>
-              <td style="font-weight:700;color:#002624">2026</td>
-              <td style="font-size:11px">2026-01-01</td>
-              <td style="font-size:11px">2026-12-31</td>
+            <tr data-name="starplus esrd snp 2026" data-type="HMO" data-year="2026">
+              <td class="col-actions"><div class="action-btns"><button type="button" class="btn-ol btn-sm" onclick="openPlanModal('EA-ESRD-2026')" title="Edit plan"><i class="fas fa-edit"></i></button></div></td>
+              <td class="col-plan"><div class="plan-name">StarPlus ESRD SNP 2026</div></td>
+              <td><span class="plan-id">EA-ESRD-2026</span></td>
+              <td class="plan-year">2026</td>
+              <td class="date-nowrap">01/01/2026</td>
+              <td class="date-nowrap">12/31/2026</td>
               <td>HMO</td>
               <td><span class="bdg b-purple">C-SNP (ESRD)</span></td>
-              <td>$0.00</td>
+              <td class="num-cell">$0.00</td>
               <td>FL, GA</td>
-              <td>412</td>
+              <td class="num-cell">412</td>
               <td><span class="bdg b-green">Active</span></td>
-              <td>
-                <div class="dflex g6">
-                  
-                  <button class="btn-ol btn-sm" onclick="openPlanModal('EA-ESRD-2026')"><i class="fas fa-edit"></i>Edit</button>
-                </div>
-              </td>
             </tr>
-            <tr>
-              <td class="text-bold">KidneyCare CKD SNP 2026</td>
-              <td><code>EA-CKD-2026</code></td>
-              <td style="font-weight:700;color:#002624">2026</td>
-              <td style="font-size:11px">2026-01-01</td>
-              <td style="font-size:11px">2026-12-31</td>
+            <tr data-name="kidneycare ckd snp 2026" data-type="HMO" data-year="2026">
+              <td class="col-actions"><div class="action-btns"><button type="button" class="btn-ol btn-sm" onclick="openPlanModal('EA-CKD-2026')" title="Edit plan"><i class="fas fa-edit"></i></button></div></td>
+              <td class="col-plan"><div class="plan-name">KidneyCare CKD SNP 2026</div></td>
+              <td><span class="plan-id">EA-CKD-2026</span></td>
+              <td class="plan-year">2026</td>
+              <td class="date-nowrap">01/01/2026</td>
+              <td class="date-nowrap">12/31/2026</td>
               <td>HMO</td>
               <td><span class="bdg b-blue">C-SNP (CKD)</span></td>
-              <td>$0.00</td>
+              <td class="num-cell">$0.00</td>
               <td>FL, GA</td>
-              <td>331</td>
+              <td class="num-cell">331</td>
               <td><span class="bdg b-green">Active</span></td>
-              <td><div class="dflex g6"><button class="btn-ol btn-sm" onclick="openPlanModal('EA-CKD-2026')"><i class="fas fa-edit"></i>Edit</button></div></td>
             </tr>
-            <tr>
-              <td class="text-bold">HeartCare Heart &amp; Diabetes SNP 2026</td>
-              <td><code>EA-HD-2026</code></td>
-              <td style="font-weight:700;color:#002624">2026</td>
-              <td style="font-size:11px">2026-01-01</td>
-              <td style="font-size:11px">2026-12-31</td>
+            <tr data-name="heartcare heart & diabetes snp 2026" data-type="HMO" data-year="2026">
+              <td class="col-actions"><div class="action-btns"><button type="button" class="btn-ol btn-sm" onclick="openPlanModal('EA-HD-2026')" title="Edit plan"><i class="fas fa-edit"></i></button></div></td>
+              <td class="col-plan"><div class="plan-name">HeartCare Heart &amp; Diabetes SNP 2026</div></td>
+              <td><span class="plan-id">EA-HD-2026</span></td>
+              <td class="plan-year">2026</td>
+              <td class="date-nowrap">01/01/2026</td>
+              <td class="date-nowrap">12/31/2026</td>
               <td>HMO</td>
               <td><span class="bdg b-teal">C-SNP (CHF/CVD)</span></td>
-              <td>$14.50</td>
+              <td class="num-cell">$14.50</td>
               <td>FL, GA</td>
-              <td>298</td>
+              <td class="num-cell">298</td>
               <td><span class="bdg b-green">Active</span></td>
-              <td><div class="dflex g6"><button class="btn-ol btn-sm" onclick="openPlanModal('EA-HD-2026')"><i class="fas fa-edit"></i>Edit</button></div></td>
             </tr>
-            <tr>
-              <td class="text-bold">BrightChoice HMO 2026</td>
-              <td><code>EA-HMO-2026</code></td>
-              <td style="font-weight:700;color:#002624">2026</td>
-              <td style="font-size:11px">2026-01-01</td>
-              <td style="font-size:11px">2026-12-31</td>
+            <tr data-name="brightchoice hmo 2026" data-type="HMO" data-year="2026">
+              <td class="col-actions"><div class="action-btns"><button type="button" class="btn-ol btn-sm" onclick="openPlanModal('EA-HMO-2026')" title="Edit plan"><i class="fas fa-edit"></i></button></div></td>
+              <td class="col-plan"><div class="plan-name">BrightChoice HMO 2026</div></td>
+              <td><span class="plan-id">EA-HMO-2026</span></td>
+              <td class="plan-year">2026</td>
+              <td class="date-nowrap">01/01/2026</td>
+              <td class="date-nowrap">12/31/2026</td>
               <td>HMO</td>
-              <td></td>
-              <td>$24.00</td>
+              <td><span class="muted-dash">-</span></td>
+              <td class="num-cell">$24.00</td>
               <td>FL, GA, TX</td>
-              <td>524</td>
+              <td class="num-cell">524</td>
               <td><span class="bdg b-green">Active</span></td>
-              <td><div class="dflex g6"><button class="btn-ol btn-sm" onclick="openPlanModal('EA-HMO-2026')"><i class="fas fa-edit"></i>Edit</button></div></td>
             </tr>
-            <tr>
-              <td class="text-bold">DiabetesCare SNP 2026</td>
-              <td><code>EA-DM-2026</code></td>
-              <td style="font-weight:700;color:#002624">2026</td>
-              <td style="font-size:11px">2026-01-01</td>
-              <td style="font-size:11px">2026-12-31</td>
+            <tr data-name="diabetescare snp 2026" data-type="HMO" data-year="2026">
+              <td class="col-actions"><div class="action-btns"><button type="button" class="btn-ol btn-sm" onclick="openPlanModal('EA-DM-2026')" title="Edit plan"><i class="fas fa-edit"></i></button></div></td>
+              <td class="col-plan"><div class="plan-name">DiabetesCare SNP 2026</div></td>
+              <td><span class="plan-id">EA-DM-2026</span></td>
+              <td class="plan-year">2026</td>
+              <td class="date-nowrap">01/01/2026</td>
+              <td class="date-nowrap">12/31/2026</td>
               <td>HMO</td>
               <td><span class="bdg b-teal">C-SNP (DM)</span></td>
-              <td>$0.00</td>
+              <td class="num-cell">$0.00</td>
               <td>TX</td>
-              <td>282</td>
+              <td class="num-cell">282</td>
               <td><span class="bdg b-green">Active</span></td>
-              <td><div class="dflex g6"><button class="btn-ol btn-sm" onclick="openPlanModal('EA-DM-2026')"><i class="fas fa-edit"></i>Edit</button></div></td>
             </tr>
-            <tr style="opacity:.5">
-              <td class="text-bold">StarPlus ESRD SNP 2027 <span class="bdg b-amber" style="font-size:10px">DRAFT</span></td>
-              <td><code>EA-ESRD-2027</code></td>
-              <td style="font-weight:700;color:#002624">2027</td>
-              <td style="font-size:11px">2027-01-01</td>
-              <td style="font-size:11px">2027-12-31</td>
+            <tr class="is-draft" data-name="starplus esrd snp 2027" data-type="HMO" data-year="2027">
+              <td class="col-actions"><div class="action-btns"><button type="button" class="btn-ol btn-sm" onclick="openPlanModal('EA-ESRD-2027')" title="Configure draft plan"><i class="fas fa-cog"></i></button></div></td>
+              <td class="col-plan"><div class="plan-name">StarPlus ESRD SNP 2027 <span class="bdg b-amber" style="font-size:10px;margin-left:4px">DRAFT</span></div></td>
+              <td><span class="plan-id">EA-ESRD-2027</span></td>
+              <td class="plan-year">2027</td>
+              <td class="date-nowrap">01/01/2027</td>
+              <td class="date-nowrap">12/31/2027</td>
               <td>HMO</td>
               <td><span class="bdg b-purple">C-SNP (ESRD)</span></td>
-              <td>TBD</td>
+              <td class="num-cell">TBD</td>
               <td>FL, GA</td>
-              <td></td>
+              <td class="num-cell"><span class="muted-dash">-</span></td>
               <td><span class="bdg b-grey">Draft</span></td>
-              <td><button class="btn-ol btn-sm" onclick="openPlanModal('EA-ESRD-2027')"><i class="fas fa-edit"></i>Configure</button></td>
             </tr>
           </tbody>
         </table>
@@ -203,7 +263,7 @@
   <div class="modal-dialog modal-lg">
     <div class="modal-content" style="border-radius:12px">
       <div class="modal-header" style="border-bottom:1px solid #e8eaed;padding:18px 20px">
-        <h5 style="margin:0;font-size:15px;font-weight:600">StarPlus ESRD SNP 2026 ? Plan Details</h5>
+        <h5 style="margin:0;font-size:15px;font-weight:600">StarPlus ESRD SNP 2026 - Plan Details</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
       </div>
       <div class="modal-body" style="padding:20px">
@@ -400,11 +460,11 @@ function filterPlansTable() {
   var name = document.getElementById('fPlanName').value.toLowerCase();
   var type = document.getElementById('fPlanType').value;
   var year = document.getElementById('fPlanYear').value;
-  var rows = document.querySelectorAll('.tbl tbody tr');
+  var rows = document.querySelectorAll('#tblExport1 tbody tr');
   rows.forEach(function(row) {
-    var planName = (row.cells[0] && row.cells[0].textContent || '').toLowerCase();
-    var planType = (row.cells[5] && row.cells[5].textContent || '').trim();
-    var planYear = (row.cells[2] && row.cells[2].textContent || '').trim();
+    var planName = (row.getAttribute('data-name') || '').toLowerCase();
+    var planType = (row.getAttribute('data-type') || '').trim();
+    var planYear = (row.getAttribute('data-year') || '').trim();
     var show = true;
     if (name && planName.indexOf(name) === -1) show = false;
     if (type && planType !== type) show = false;
@@ -423,9 +483,9 @@ function resetPlanFilters() {
 <footer style="background:#002624;color:#fff;text-align:center;padding:16px 24px;font-size:12px;margin-top:32px">
   <div style="font-weight:700;margin-bottom:4px">EnrollAxis, Inc.&reg;</div>
   <div style="opacity:.85;margin-bottom:4px">Enrollment in EnrollAxis depends on contract renewal.</div>
-  <div style="opacity:.7">Last Updated: 03 31,2026 &nbsp;|&nbsp; Copyright &copy; 2026 EnrollAxis</div>
+  <div style="opacity:.7">Last Updated: 03/31/2026 &nbsp;|&nbsp; Copyright &copy; 2026 EnrollAxis</div>
 </footer>
-<script src="../assets/nfp-actions.js?v=nfp-switcher-1"></script>
+<script src="../assets/nfp-actions.js?v=nfp-switcher-bg-1"></script>
 </body>
 </html>
 

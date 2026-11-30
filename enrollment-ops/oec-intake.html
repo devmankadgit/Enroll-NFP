@@ -5,7 +5,7 @@
 <title>OEC Intake Hub | Enrollment Ops</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-<link rel="stylesheet" href="../assets/nfp.css?v=nfp-switcher-1">
+<link rel="stylesheet" href="../assets/nfp.css?v=nfp-switcher-bg-1">
 <style>
 .stat-card .stat-num{font-size:28px;font-weight:700;margin-bottom:2px}
 .source-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
@@ -106,17 +106,17 @@ table.intake-table tr:hover{background:#fafafa}
       <div class="sftp-grid">
         <div class="sftp-item">
           <div class="sftp-source"><i class="fas fa-circle sftp-ok" style="font-size:8px;margin-right:6px"></i>Sunfire SFTP</div>
-          <div class="sftp-detail">Last Sync: 03 31,2026 — 08:15 AM</div>
+          <div class="sftp-detail">Last Sync: 03/31/2026 — 08:15 AM</div>
           <div class="sftp-detail">Files: <strong>4</strong> received &nbsp;|&nbsp; Errors: <span class="sftp-ok"><strong>0</strong></span></div>
         </div>
         <div class="sftp-item">
           <div class="sftp-source"><i class="fas fa-circle sftp-ok" style="font-size:8px;margin-right:6px"></i>Connecture SFTP</div>
-          <div class="sftp-detail">Last Sync: 03 31,2026 — 07:45 AM</div>
+          <div class="sftp-detail">Last Sync: 03/31/2026 — 07:45 AM</div>
           <div class="sftp-detail">Files: <strong>3</strong> received &nbsp;|&nbsp; Errors: <span class="sftp-ok"><strong>0</strong></span></div>
         </div>
         <div class="sftp-item">
           <div class="sftp-source"><i class="fas fa-circle sftp-err" style="font-size:8px;margin-right:6px"></i>GoHealth SFTP</div>
-          <div class="sftp-detail">Last Sync: 03 31,2026 — 06:30 AM</div>
+          <div class="sftp-detail">Last Sync: 03/31/2026 — 06:30 AM</div>
           <div class="sftp-detail">Files: <strong>2</strong> received &nbsp;|&nbsp; Errors: <span class="sftp-err"><strong>1</strong></span></div>
         </div>
       </div>
@@ -281,7 +281,7 @@ table.intake-table tr:hover{background:#fafafa}
     <footer style="background:#002624;color:#fff;text-align:center;padding:16px 24px;font-size:12px;margin-top:32px">
       <div style="font-weight:700;margin-bottom:4px">EnrollAxis, Inc.&reg;</div>
       <div style="opacity:.85;margin-bottom:4px">Enrollment in EnrollAxis depends on contract renewal.</div>
-      <div style="opacity:.7">Last Updated: 03 31,2026 &nbsp;|&nbsp; Copyright &copy; 2026 EnrollAxis</div>
+      <div style="opacity:.7">Last Updated: 03/31/2026 &nbsp;|&nbsp; Copyright &copy; 2026 EnrollAxis</div>
     </footer>
 
     <!-- Enrollment Detail Modal -->
@@ -298,7 +298,7 @@ table.intake-table tr:hover{background:#fafafa}
   </div>
 </div>
 
-<script src="../assets/nfp-actions.js?v=nfp-switcher-1"></script>
+<script src="../assets/nfp-actions.js?v=nfp-switcher-bg-1"></script>
 <script>
 // Tab filtering — syncs with filter bar
 document.querySelectorAll('.source-tabs .tab-btn').forEach(function(btn){
@@ -370,7 +370,7 @@ function viewEnrollment(idx){
   var html='<table style="width:100%;font-size:13px;border-collapse:collapse">';
   html+='<tr><td style="padding:8px 12px;font-weight:600;color:#555;width:140px">Member</td><td style="padding:8px 12px">'+d.member+'</td></tr>';
   html+='<tr style="background:#f9f9f9"><td style="padding:8px 12px;font-weight:600;color:#555">MBI</td><td style="padding:8px 12px">'+d.mbi+'</td></tr>';
-  html+='<tr><td style="padding:8px 12px;font-weight:600;color:#555">Date of Birth</td><td style="padding:8px 12px">'+d.dob+'</td></tr>';
+  html+='<tr><td style="padding:8px 12px;font-weight:600;color:#555">Date of Birth</td><td style="padding:8px 12px">'+formatDisplayDate(d.dob)+'</td></tr>';
   html+='<tr style="background:#f9f9f9"><td style="padding:8px 12px;font-weight:600;color:#555">Source</td><td style="padding:8px 12px">'+d.source+'</td></tr>';
   html+='<tr><td style="padding:8px 12px;font-weight:600;color:#555">Agent NPN</td><td style="padding:8px 12px">'+d.agent+'</td></tr>';
   html+='<tr style="background:#f9f9f9"><td style="padding:8px 12px;font-weight:600;color:#555">Agent Name</td><td style="padding:8px 12px">'+d.agentName+'</td></tr>';
@@ -448,7 +448,7 @@ function submitComment() {
   var refId = document.getElementById('commentRefId').textContent;
   if (!commentStore[refId]) commentStore[refId] = [];
   var now = new Date();
-  var timeStr = now.toLocaleDateString('en-US', {month:'short',day:'numeric',year:'numeric'}) + ' ' + now.toLocaleTimeString('en-US', {hour:'2-digit',minute:'2-digit'});
+  var timeStr = now.toLocaleDateString('en-US',{month:'2-digit',day:'2-digit',year:'numeric'}) + ' ' + now.toLocaleTimeString('en-US', {hour:'2-digit',minute:'2-digit'});
   commentStore[refId].push({ user: 'Current User', time: timeStr, text: text });
   document.getElementById('commentText').value = '';
   renderCommentHistory(refId);

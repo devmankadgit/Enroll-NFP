@@ -1067,7 +1067,7 @@ button, input, select, textarea { font: inherit; }
   display: flex;
   flex-direction: column;
   z-index: 40;
-  overflow-y: auto;
+  overflow: hidden;
   border-right: 1px solid var(--base-200);
   box-shadow: 4px 0 24px color-mix(in srgb, var(--base-950) 6%, transparent);
   transition: transform .22s ease;
@@ -1090,7 +1090,21 @@ button, input, select, textarea { font: inherit; }
   object-position: left center;
   image-rendering: auto;
 }
-.ui-sidebar-nav { padding: 0.85rem 0.9rem 1rem; flex: 1; background: var(--white); }
+.ui-sidebar-nav {
+  padding: 0.85rem 0.9rem 1rem;
+  flex: 1;
+  min-height: 0;
+  background: var(--white);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.ui-sidebar > .nfp-switcher,
+.ui-sidebar > .nfp-switcher-ui {
+  flex-shrink: 0;
+  background: var(--white);
+  position: relative;
+  z-index: 5;
+}
 .ui-sidebar-foot {
   padding: 0.9rem 1rem;
   border-top: 1px solid var(--base-100);
@@ -1418,4 +1432,17 @@ button, input, select, textarea { font: inherit; }
   .ui-card-header,
   .ui-card-content,
   .ui-card-footer { padding-left: 0.85rem; padding-right: 0.85rem; }
+}
+
+/* Keep MM/DD/YYYY grid dates on one line (narrow / responsive) */
+.date-nowrap,
+td.date-nowrap,
+th.date-nowrap {
+  white-space: nowrap !important;
+}
+.table-wrap,
+.table-responsive,
+.ui-table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }

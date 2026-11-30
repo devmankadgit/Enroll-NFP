@@ -5,7 +5,7 @@
 <title>Commission Configuration Admin | EnrollAxis Finance</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-<link rel="stylesheet" href="../assets/nfp.css?v=nfp-switcher-1">
+<link rel="stylesheet" href="../assets/nfp.css?v=nfp-switcher-bg-1">
 <style>
 
 .tab-btns{display:flex;gap:0;border-bottom:2px solid #e8eaed;margin-bottom:16px}
@@ -256,7 +256,7 @@ function renderTriggers(){
       </div>
     </td>
     <td style="font-size:12px">${t.modifiedBy}</td>
-    <td style="font-size:12px">${t.modifiedAt}</td>
+    <td style="font-size:12px">${formatDisplayDate(t.modifiedAt)}</td>
   </tr>`).join('');
   document.getElementById('activeTriggerCount').textContent = triggers.filter(t=>t.enabled).length;
 }
@@ -271,7 +271,7 @@ function toggleTrigger(id, cb){
   t.enabled = cb.checked;
   document.getElementById('tglabel_'+id).textContent = t.enabled?'Enabled':'Disabled';
   document.getElementById('tglabel_'+id).className = t.enabled?'toggle-on':'toggle-off';
-  t.modifiedBy = 'David Park'; t.modifiedAt = '05 29,2026';
+  t.modifiedBy = 'David Park'; t.modifiedAt = '05/29/2026';
   document.getElementById('activeTriggerCount').textContent = triggers.filter(t=>t.enabled).length;
   trackChange('Triggers', t.name, oldVal, t.enabled?'Enabled':'Disabled');
   showToast(`${t.name} ${t.enabled?'enabled':'disabled'}. Change takes effect on next engine run.`,'info');
@@ -320,7 +320,7 @@ function renderIntake(){
     </select></td>
     <td><input type="date" id="intakeEff_${i}" value="${m.effectiveFrom}" style="border:1px solid #e0e0e0;border-radius:6px;padding:4px 8px;font-size:13px"></td>
     <td style="font-size:12px">${m.modifiedBy}</td>
-    <td style="font-size:12px">${m.modifiedAt}</td>
+    <td style="font-size:12px">${formatDisplayDate(m.modifiedAt)}</td>
     <td><button class="btn-pr btn-sm" onclick="saveIntakeMode(${i})"><i class="fas fa-save"></i>Save</button></td>
   </tr>`).join('');
   document.getElementById('trueUpTbody').innerHTML = trueUps.map(t=>`<tr>
@@ -346,7 +346,7 @@ function saveIntakeMode(i){
   const eff=document.getElementById('intakeEff_'+i).value;
   if(newMode===m.currentMode){ showToast('No change — intake mode is already set to '+newMode,'info'); return; }
   const oldMode=m.currentMode;
-  m.currentMode=newMode; m.newMode=newMode; m.effectiveFrom=eff; m.modifiedBy='David Park'; m.modifiedAt='05 29,2026';
+  m.currentMode=newMode; m.newMode=newMode; m.effectiveFrom=eff; m.modifiedBy='David Park'; m.modifiedAt='05/29/2026';
   trackChange('Intake Mode',m.carrier+' Mode',oldMode,newMode);
   renderIntake();
   showToast(`Intake mode for ${m.carrier} updated to "${newMode}". Takes effect from ${eff} for the next MMR run.`,'success');
@@ -365,7 +365,7 @@ function renderAudit(){
 
 function trackChange(section, field, oldVal, newVal){
   pendingChanges.push({section,field,oldVal,newVal});
-  auditLog.unshift({timestamp:'05 29,2026 '+new Date().toTimeString().slice(0,5),section,field,oldVal,newVal,changedBy:'David Park'});
+  auditLog.unshift({timestamp:'05/29/2026 '+new Date().toTimeString().slice(0,5),section,field,oldVal,newVal,changedBy:'David Park'});
   renderAudit();
 }
 
@@ -405,8 +405,8 @@ renderTriggers(); renderElig(); renderDup(); renderIntake(); renderAudit();
 <footer style="background:#002624;color:#fff;text-align:center;padding:16px 24px;font-size:12px;margin-top:32px">
   <div style="font-weight:700;margin-bottom:4px">EnrollAxis, Inc.&reg;</div>
   <div style="opacity:.85;margin-bottom:4px">Enrollment in EnrollAxis depends on contract renewal.</div>
-  <div style="opacity:.7">Last Updated: 06 08,2026 &nbsp;|&nbsp; Copyright &copy; 2026 EnrollAxis</div>
+  <div style="opacity:.7">Last Updated: 06/08/2026 &nbsp;|&nbsp; Copyright &copy; 2026 EnrollAxis</div>
 </footer>
-<script src="../assets/nfp-actions.js?v=nfp-switcher-1"></script>
+<script src="../assets/nfp-actions.js?v=nfp-switcher-bg-1"></script>
 </body>
 </html>
