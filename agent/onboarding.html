@@ -9,6 +9,36 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap">
 <script src="../assets/minimal-icons.js"></script>
 <style>
+  /* Portal Switcher in onboarding sidebar */
+  .nfp-switcher-ui {
+    padding: 0 0 0.85rem;
+    margin: 0 0 0.75rem;
+    border-bottom: 1px solid var(--border, #e8eaed);
+  }
+  .nfp-switcher-link {
+    display: flex !important;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.65rem 0.75rem !important;
+    border-radius: 0.65rem !important;
+    border: 1px solid rgba(23, 126, 113, 0.22) !important;
+    background: linear-gradient(135deg, #f2faf7, #e8f2f1) !important;
+    color: #0e4c44 !important;
+    font-size: 0.8125rem !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+  }
+  .nfp-switcher-link:hover {
+    background: linear-gradient(135deg, #e8f2f1, #dceeea) !important;
+    border-color: rgba(23, 126, 113, 0.4) !important;
+    color: #051917 !important;
+  }
+  .nfp-switcher-link i {
+    width: 1rem;
+    color: #12655a;
+    opacity: 1 !important;
+  }
+
   /* One continuous Enrollaxis light theme across sidebar + flow */
   .progress-box {
     padding: 0.85rem 0.9rem;
@@ -2242,6 +2272,12 @@
       <button type="button" class="ui-btn ui-btn-ghost ui-btn-icon ui-sidebar-close" id="sidebarClose" aria-label="Close menu"><i class="fas fa-times"></i></button>
     </div>
     <nav class="ui-sidebar-nav">
+      <div class="nfp-switcher nfp-switcher-ui" data-nfp-switcher-static="1">
+        <a class="nfp-switcher-link" href="../portal/landing.html">
+          <i class="fas fa-th-large" aria-hidden="true"></i>
+          <span>Portal Switcher</span>
+        </a>
+      </div>
       <div class="progress-box">
         <div class="label">Onboarding Progress</div>
         <div class="value" id="sb-step-label">Get started</div>
@@ -2899,7 +2935,7 @@
 <script src="../assets/ui-select.js"></script>
 <script src="../assets/ui-calendar.js?v=2"></script>
 <script src="../assets/ui-label.js"></script>
-<script src="../assets/nfp-actions.js?v=nfp-switcher-1"></script>
+<script src="../assets/nfp-actions.js?v=nfp-switcher-3"></script>
 <script>
 (function () {
   var STORE_KEY = 'ea.agentOnboarding.design.v1';

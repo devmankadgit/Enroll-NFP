@@ -457,23 +457,69 @@ function exportTableToExcel(tableId, filename) {
     return '../' + path;
   }
 
+  function ensureSwitcherStyles() {
+    if (document.getElementById('nfp-switcher-style')) return;
+    var style = document.createElement('style');
+    style.id = 'nfp-switcher-style';
+    style.textContent =
+      '.nfp-switcher{padding:4px 8px 10px;margin:0 0 4px;border-bottom:1px solid #e8eaed;position:sticky;top:0;z-index:2;background:#fff}' +
+      '.nfp-switcher-ui{padding:8px 12px 12px;margin:0 0 8px;border-bottom:1px solid #e8eaed;position:relative;background:transparent}' +
+      '.nfp-switcher-link{display:flex!important;align-items:center;gap:10px;padding:10px 12px!important;margin:0!important;border-radius:10px!important;border:1px solid rgba(23,126,113,.22)!important;background:linear-gradient(135deg,#f2faf7,#e8f2f1)!important;color:#0e4c44!important;font-size:13px!important;font-weight:700!important;text-decoration:none!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}' +
+      '.nfp-switcher-link:hover{background:linear-gradient(135deg,#e8f2f1,#dceeea)!important;border-color:rgba(23,126,113,.4)!important;color:#051917!important}' +
+      '.nfp-switcher-link i{width:20px;margin-right:0!important;font-size:14px;color:#12655a;opacity:1!important}' +
+      '.nfp-switcher-top{display:inline-flex!important}';
+    document.head.appendChild(style);
+  }
+
   function run() {
-    var sidebar = document.querySelector('nav.sidebar, .sidebar');
-    if (!sidebar || sidebar.getAttribute('data-nfp-switcher') === '1') return;
-    sidebar.setAttribute('data-nfp-switcher', '1');
-
-    var nav = sidebar.querySelector('.sb-nav');
-    if (!nav) return;
-
+    ensureSwitcherStyles();
     var landingHref = asset('portal/landing.html');
-    var wrap = document.createElement('div');
-    wrap.className = 'nfp-switcher';
-    wrap.innerHTML =
+    var linkHtml =
       '<a class="nfp-switcher-link" href="' + landingHref + '">' +
         '<i class="fas fa-th-large" aria-hidden="true"></i>' +
         '<span>Portal Switcher</span>' +
       '</a>';
-    nav.insertBefore(wrap, nav.firstChild);
+
+    // Classic portal shell: nav.sidebar > .sb-nav
+    var sidebar = document.querySelector('nav.sidebar, .sidebar');
+    if (sidebar && sidebar.getAttribute('data-nfp-switcher') !== '1') {
+      sidebar.setAttribute('data-nfp-switcher', '1');
+      var nav = sidebar.querySelector('.sb-nav');
+      if (nav && !nav.querySelector('.nfp-switcher, .nfp-switcher-link')) {
+        var wrap = document.createElement('div');
+        wrap.className = 'nfp-switcher';
+        wrap.innerHTML = linkHtml;
+        nav.insertBefore(wrap, nav.firstChild);
+      }
+    }
+
+    // Agent onboarding shell: aside.ui-sidebar > .ui-sidebar-nav
+    var uiSidebar = document.querySelector('aside.ui-sidebar, .ui-sidebar');
+    if (uiSidebar && uiSidebar.getAttribute('data-nfp-switcher') !== '1') {
+      uiSidebar.setAttribute('data-nfp-switcher', '1');
+      var uiNav = uiSidebar.querySelector('.ui-sidebar-nav');
+      if (uiNav && !uiNav.querySelector('[data-nfp-switcher-static], .nfp-switcher')) {
+        var uiWrap = document.createElement('div');
+        uiWrap.className = 'nfp-switcher nfp-switcher-ui';
+        uiWrap.innerHTML = linkHtml;
+        uiNav.insertBefore(uiWrap, uiNav.firstChild);
+      }
+    }
+
+    // Member register / DTC pages with only a top bar (no sidebar)
+    var memberTop = document.querySelector('[data-nfp-member-top], .nfp-member-top');
+    if (memberTop && memberTop.getAttribute('data-nfp-switcher') !== '1') {
+      memberTop.setAttribute('data-nfp-switcher', '1');
+      if (!memberTop.querySelector('.nfp-switcher-link')) {
+        var topLink = document.createElement('a');
+        topLink.className = 'nfp-switcher-link nfp-switcher-top';
+        topLink.href = landingHref;
+        topLink.innerHTML =
+          '<i class="fas fa-th-large" aria-hidden="true"></i>' +
+          '<span>Portal Switcher</span>';
+        memberTop.appendChild(topLink);
+      }
+    }
   }
 
   if (document.readyState === 'loading') {
