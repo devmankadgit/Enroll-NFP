@@ -3,11 +3,12 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Calc Audit Trail | EnrollAxis Finance</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
 <link rel="stylesheet" href="../assets/nfp.css">
+<link rel="stylesheet" href="../assets/portal-nfp-bridge.css">
 <style>
-:root{--sb:#2e7d32}
+:root{--sb:#177e71}
 .tab-btns{display:flex;gap:0;border-bottom:2px solid #e8eaed;margin-bottom:16px}
 .tab-btn{padding:8px 18px;font-size:13px;font-weight:500;color:#5f6368;cursor:pointer;border:none;background:none;border-bottom:2px solid transparent;margin-bottom:-2px}
 .tab-btn.active{color:#2e7d32;border-bottom-color:#2e7d32;font-weight:600}
@@ -293,7 +294,7 @@ function openAuditDetail(id){
     <div class="form-sect" style="margin-bottom:8px"><strong>Metadata</strong></div>
     <div class="param-box">${JSON.stringify(r.meta,null,2)}</div>
     <table id="tblExport3" class="tbl" style="font-size:12.5px;margin-top:12px;margin-bottom:12px"><tbody>
-<tr><th colspan="2" style="background:#f3e5f5;color:#4a148c;font-size:12px;text-transform:uppercase;letter-spacing:0.5px">True-Up / Adjustment Fields</th></tr>
+<tr><th colspan="2" style="background:#f3e5f5;color:#177e71;font-size:12px;text-transform:uppercase;letter-spacing:0.5px">True-Up / Adjustment Fields</th></tr>
 <tr><td>Original Ledger Entry ID</td><td>${r.originalLedgerId||'<span class="text-muted">&mdash; (Not a true-up)</span>'}</td></tr>
 <tr><td>Original Amount</td><td>${r.originalAmt!==undefined?'$'+r.originalAmt.toFixed(2):'<span class="text-muted">&mdash;</span>'}</td></tr>
 <tr><td>Adjustment Amount</td><td>${r.adjustAmt!==undefined?'<span style="color:'+(r.adjustAmt>=0?'#1b5e20':'#c62828')+';font-weight:700">'+(r.adjustAmt>=0?'+':'')+'$'+Math.abs(r.adjustAmt).toFixed(2)+'</span>':'<span class="text-muted">&mdash;</span>'}</td></tr>

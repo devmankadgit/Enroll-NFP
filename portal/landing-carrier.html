@@ -6,8 +6,8 @@
 <title>Carrier landing | EnrollAxis</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-<link rel="stylesheet" href="portal.css?v=20261124g">
-<link rel="stylesheet" href="payer-admin-dash.css?v=20261124i">
+<link rel="stylesheet" href="portal.css?v=20261201a">
+<link rel="stylesheet" href="payer-admin-dash.css?v=20261201w">
 </head>
 <body>
 <div class="p-shell" id="appShell">
@@ -246,102 +246,101 @@
         </section>
         </div>
         <div id="dashPayer" class="pad-dash" hidden>
-<div class="pad-dash-head">
-          <div>
-            <h1 class="p-greeting">Welcome, Payer Admin</h1>
-            <p class="p-greeting-sub">Plan administration and operations overview</p>
+        <section class="pad-stat-block" aria-labelledby="pad-network-kpis">
+          <div class="pad-section-head">
+            <h2 id="pad-network-kpis"><i class="fas fa-sitemap" aria-hidden="true"></i>Network overview</h2>
           </div>
-          <div class="pad-dash-refresh">
-            <i class="fas fa-sync-alt" aria-hidden="true"></i>
-            <span id="adminRefreshTs">Last refreshed: <strong>Just now</strong></span>
-            <button type="button" class="p-btn p-btn-outline pad-btn-sm" id="refreshDashBtn">
-              <i class="fas fa-redo" aria-hidden="true"></i> Refresh
-            </button>
+          <div class="pad-stat-grid is-five" role="list">
+            <a class="pad-stat" role="listitem" href="../admin/agents.html">
+              <span class="pad-stat-ico" aria-hidden="true"><i class="fas fa-user-tie"></i></span>
+              <span class="pad-stat-body">
+                <p class="pad-stat-label">Active Agents</p>
+                <p class="pad-stat-value">143</p>
+                <p class="pad-stat-foot">View all</p>
+              </span>
+            </a>
+            <a class="pad-stat" role="listitem" href="../admin/agency-details.html">
+              <span class="pad-stat-ico" data-tone="info" aria-hidden="true"><i class="fas fa-building"></i></span>
+              <span class="pad-stat-body">
+                <p class="pad-stat-label">Active Agencies</p>
+                <p class="pad-stat-value">24</p>
+                <p class="pad-stat-foot is-ok">2 activated this month</p>
+              </span>
+            </a>
+            <a class="pad-stat" role="listitem" href="../admin/leads.html">
+              <span class="pad-stat-ico" aria-hidden="true"><i class="fas fa-users"></i></span>
+              <span class="pad-stat-body">
+                <p class="pad-stat-label">Active Members</p>
+                <p class="pad-stat-value">1,847</p>
+                <p class="pad-stat-foot is-ok">+12 this month</p>
+              </span>
+            </a>
+            <a class="pad-stat" role="listitem" href="../admin/reports.html">
+              <span class="pad-stat-ico" aria-hidden="true"><i class="fas fa-file-medical"></i></span>
+              <span class="pad-stat-body">
+                <p class="pad-stat-label">Enrollments MTD</p>
+                <p class="pad-stat-value">28</p>
+                <p class="pad-stat-foot">View details</p>
+              </span>
+            </a>
+            <a class="pad-stat" role="listitem" href="../admin/onboarding-cases.html">
+              <span class="pad-stat-ico" data-tone="violet" aria-hidden="true"><i class="fas fa-folder-open"></i></span>
+              <span class="pad-stat-body">
+                <p class="pad-stat-label">In-Flight Onboarding</p>
+                <p class="pad-stat-value">10</p>
+                <p class="pad-stat-foot">View queue</p>
+              </span>
+            </a>
           </div>
-        </div>
+        </section>
 
-        <div class="pad-stat-grid" role="list">
-          <a class="pad-stat" role="listitem" href="../admin/agents.html">
-            <span class="pad-stat-ico" aria-hidden="true"><i class="fas fa-user-tie"></i></span>
-            <span class="pad-stat-body">
-              <p class="pad-stat-label">Active Agents</p>
-              <p class="pad-stat-value">143</p>
-              <p class="pad-stat-foot">View all</p>
-            </span>
-          </a>
-          <a class="pad-stat" role="listitem" href="../admin/agency-details.html">
-            <span class="pad-stat-ico" data-tone="info" aria-hidden="true"><i class="fas fa-building"></i></span>
-            <span class="pad-stat-body">
-              <p class="pad-stat-label">Active Agencies</p>
-              <p class="pad-stat-value">24</p>
-              <p class="pad-stat-foot is-ok">2 activated this month</p>
-            </span>
-          </a>
-          <a class="pad-stat" role="listitem" href="../admin/leads.html">
-            <span class="pad-stat-ico" aria-hidden="true"><i class="fas fa-users"></i></span>
-            <span class="pad-stat-body">
-              <p class="pad-stat-label">Total Active Members</p>
-              <p class="pad-stat-value">1,847</p>
-              <p class="pad-stat-foot is-ok">+12 this month</p>
-            </span>
-          </a>
-          <a class="pad-stat" role="listitem" href="../admin/reports.html">
-            <span class="pad-stat-ico" aria-hidden="true"><i class="fas fa-file-medical"></i></span>
-            <span class="pad-stat-body">
-              <p class="pad-stat-label">Enrollments (MTD)</p>
-              <p class="pad-stat-value">28</p>
-              <p class="pad-stat-foot">View details</p>
-            </span>
-          </a>
-          <a class="pad-stat" role="listitem" href="../admin/onboarding-cases.html">
-            <span class="pad-stat-ico" data-tone="violet" aria-hidden="true"><i class="fas fa-folder-open"></i></span>
-            <span class="pad-stat-body">
-              <p class="pad-stat-label">In-Flight Onboarding</p>
-              <p class="pad-stat-value">10</p>
-              <p class="pad-stat-foot">View queue</p>
-            </span>
-          </a>
-          <a class="pad-stat" role="listitem" href="../admin/exceptions.html">
-            <span class="pad-stat-ico" data-tone="danger" aria-hidden="true"><i class="fas fa-exclamation-triangle"></i></span>
-            <span class="pad-stat-body">
-              <p class="pad-stat-label">7-Day Compliance Flags</p>
-              <p class="pad-stat-value">3</p>
-              <p class="pad-stat-foot is-danger">Review flags</p>
-            </span>
-          </a>
-          <a class="pad-stat" role="listitem" href="../admin/integrations.html">
-            <span class="pad-stat-ico" data-tone="warn" aria-hidden="true"><i class="fas fa-plug"></i></span>
-            <span class="pad-stat-body">
-              <p class="pad-stat-label">Integration Status</p>
-              <p class="pad-stat-value">3 / 4 OK</p>
-              <p class="pad-stat-foot is-warn">1 warning</p>
-            </span>
-          </a>
-          <a class="pad-stat" role="listitem" href="../admin/audit-log.html">
-            <span class="pad-stat-ico" data-tone="info" aria-hidden="true"><i class="fas fa-users-cog"></i></span>
-            <span class="pad-stat-body">
-              <p class="pad-stat-label">Active Sessions</p>
-              <p class="pad-stat-value">47</p>
-              <p class="pad-stat-foot">View sessions</p>
-            </span>
-          </a>
-          <a class="pad-stat" role="listitem" href="../admin/integrations.html">
-            <span class="pad-stat-ico" data-tone="lime" aria-hidden="true"><i class="fas fa-heartbeat"></i></span>
-            <span class="pad-stat-body">
-              <p class="pad-stat-label">System Health Score</p>
-              <p class="pad-stat-value">98%</p>
-              <p class="pad-stat-foot is-ok">All services nominal</p>
-            </span>
-          </a>
-          <a class="pad-stat" role="listitem" href="../admin/audit-log.html">
-            <span class="pad-stat-ico" data-tone="lime" aria-hidden="true"><i class="fas fa-times-circle"></i></span>
-            <span class="pad-stat-body">
-              <p class="pad-stat-label">Failed Batch Jobs</p>
-              <p class="pad-stat-value">0</p>
-              <p class="pad-stat-foot is-ok">None today</p>
-            </span>
-          </a>
-        </div>
+        <section class="pad-stat-block" aria-labelledby="pad-ops-kpis">
+          <div class="pad-section-head">
+            <h2 id="pad-ops-kpis"><i class="fas fa-heartbeat" aria-hidden="true"></i>Operations health</h2>
+          </div>
+          <div class="pad-stat-grid is-five" role="list">
+            <a class="pad-stat" role="listitem" href="../admin/exceptions.html">
+              <span class="pad-stat-ico" data-tone="danger" aria-hidden="true"><i class="fas fa-exclamation-triangle"></i></span>
+              <span class="pad-stat-body">
+                <p class="pad-stat-label">Compliance Flags</p>
+                <p class="pad-stat-value">3</p>
+                <p class="pad-stat-foot is-danger">Review flags</p>
+              </span>
+            </a>
+            <a class="pad-stat" role="listitem" href="../admin/integrations.html">
+              <span class="pad-stat-ico" data-tone="warn" aria-hidden="true"><i class="fas fa-plug"></i></span>
+              <span class="pad-stat-body">
+                <p class="pad-stat-label">Integrations</p>
+                <p class="pad-stat-value">3 / 4 OK</p>
+                <p class="pad-stat-foot is-warn">1 warning</p>
+              </span>
+            </a>
+            <a class="pad-stat" role="listitem" href="../admin/audit-log.html">
+              <span class="pad-stat-ico" data-tone="info" aria-hidden="true"><i class="fas fa-users-cog"></i></span>
+              <span class="pad-stat-body">
+                <p class="pad-stat-label">Active Sessions</p>
+                <p class="pad-stat-value">47</p>
+                <p class="pad-stat-foot">View sessions</p>
+              </span>
+            </a>
+            <a class="pad-stat" role="listitem" href="../admin/integrations.html">
+              <span class="pad-stat-ico" data-tone="lime" aria-hidden="true"><i class="fas fa-server"></i></span>
+              <span class="pad-stat-body">
+                <p class="pad-stat-label">System Health</p>
+                <p class="pad-stat-value">98%</p>
+                <p class="pad-stat-foot is-ok">All services nominal</p>
+              </span>
+            </a>
+            <a class="pad-stat" role="listitem" href="../admin/audit-log.html">
+              <span class="pad-stat-ico" data-tone="lime" aria-hidden="true"><i class="fas fa-check-circle"></i></span>
+              <span class="pad-stat-body">
+                <p class="pad-stat-label">Failed Batch Jobs</p>
+                <p class="pad-stat-value">0</p>
+                <p class="pad-stat-foot is-ok">None today</p>
+              </span>
+            </a>
+          </div>
+        </section>
 
         <section>
           <div class="pad-section-head">
@@ -518,24 +517,24 @@
             <div class="pad-person">
               <span class="pad-ava" data-tone="violet">RC</span>
               <div class="pad-person-meta">
-                <strong>Robert Chen</strong>
-                <span>NPN 98765432 | Case OB-2026-0441</span>
+                <div class="pad-person-top"><strong>Robert Chen</strong></div>
+                <p class="pad-person-sub">NPN 98765432 | Case OB-2026-0441</p>
               </div>
               <a class="p-btn pad-btn-sm" href="../admin/onboarding-cases.html">Approve</a>
             </div>
             <div class="pad-person">
               <span class="pad-ava" data-tone="violet">PP</span>
               <div class="pad-person-meta">
-                <strong>Priya Patel</strong>
-                <span>NPN 91827364 | Case OB-2026-0533</span>
+                <div class="pad-person-top"><strong>Priya Patel</strong></div>
+                <p class="pad-person-sub">NPN 91827364 | Case OB-2026-0533</p>
               </div>
               <a class="p-btn pad-btn-sm" href="../admin/onboarding-cases.html">Approve</a>
             </div>
             <div class="pad-person">
               <span class="pad-ava" data-tone="violet">AW</span>
               <div class="pad-person-meta">
-                <strong>Angela Williams</strong>
-                <span>NPN 88776655 | Case OB-2026-0291</span>
+                <div class="pad-person-top"><strong>Angela Williams</strong></div>
+                <p class="pad-person-sub">NPN 88776655 | Case OB-2026-0291</p>
               </div>
               <a class="p-btn pad-btn-sm" href="../admin/onboarding-cases.html">Approve</a>
             </div>
@@ -549,22 +548,31 @@
             <div class="pad-person">
               <span class="pad-ava" data-tone="warn">JM</span>
               <div class="pad-person-meta">
-                <strong>James Martinez <span class="pad-badge" data-tone="danger">12 days</span></strong>
-                <span>FL License | Exp: 08 04, 2026</span>
+                <div class="pad-person-top">
+                  <strong>James Martinez</strong>
+                  <span class="pad-badge" data-tone="danger">12 days</span>
+                </div>
+                <p class="pad-person-sub">FL License | Exp: 08 04, 2026</p>
               </div>
             </div>
             <div class="pad-person">
               <span class="pad-ava" data-tone="warn">MT</span>
               <div class="pad-person-meta">
-                <strong>Michael Torres <span class="pad-badge" data-tone="warn">28 days</span></strong>
-                <span>FL License | Exp: 08 20, 2026</span>
+                <div class="pad-person-top">
+                  <strong>Michael Torres</strong>
+                  <span class="pad-badge" data-tone="warn">28 days</span>
+                </div>
+                <p class="pad-person-sub">FL License | Exp: 08 20, 2026</p>
               </div>
             </div>
             <div class="pad-person">
               <span class="pad-ava" data-tone="warn">SC</span>
               <div class="pad-person-meta">
-                <strong>Sarah Chen <span class="pad-badge" data-tone="warn">45 days</span></strong>
-                <span>CA License | Exp: 09 06, 2026</span>
+                <div class="pad-person-top">
+                  <strong>Sarah Chen</strong>
+                  <span class="pad-badge" data-tone="warn">45 days</span>
+                </div>
+                <p class="pad-person-sub">CA License | Exp: 09 06, 2026</p>
               </div>
             </div>
             <div class="pad-panel-foot"><a href="../admin/agents.html">View all expiring licenses</a></div>
@@ -577,41 +585,71 @@
             <div class="pad-person">
               <span class="pad-ava" data-tone="danger">JM</span>
               <div class="pad-person-meta">
-                <strong>James Martinez <span class="pad-badge" data-tone="danger">Expired</span></strong>
-                <span>AHIP CY2025 - Expired 01 14, 2026</span>
+                <div class="pad-person-top">
+                  <strong>James Martinez</strong>
+                  <span class="pad-badge" data-tone="danger">Expired</span>
+                </div>
+                <p class="pad-person-sub">AHIP CY2025 - Expired 01 14, 2026</p>
               </div>
             </div>
             <div class="pad-person">
               <span class="pad-ava" data-tone="warn">SC</span>
               <div class="pad-person-meta">
-                <strong>Sarah Chen <span class="pad-badge" data-tone="warn">22 days</span></strong>
-                <span>E&amp;O Insurance - Exp: 08 14, 2026</span>
+                <div class="pad-person-top">
+                  <strong>Sarah Chen</strong>
+                  <span class="pad-badge" data-tone="warn">22 days</span>
+                </div>
+                <p class="pad-person-sub">E&amp;O Insurance - Exp: 08 14, 2026</p>
               </div>
             </div>
             <div class="pad-person">
               <span class="pad-ava" data-tone="warn">DK</span>
               <div class="pad-person-meta">
-                <strong>David Kim <span class="pad-badge" data-tone="warn">55 days</span></strong>
-                <span>CKD Training Cert - Exp: 09 16, 2026</span>
+                <div class="pad-person-top">
+                  <strong>David Kim</strong>
+                  <span class="pad-badge" data-tone="warn">55 days</span>
+                </div>
+                <p class="pad-person-sub">CKD Training Cert - Exp: 09 16, 2026</p>
               </div>
             </div>
             <div class="pad-panel-foot"><a href="../admin/recredentialing.html">View all expiring certifications</a></div>
           </div>
         </section>
 
-        <section class="pad-quick-grid">
-          <a class="pad-quick" href="../admin/audit-log.html">
-            <span class="pad-stat-ico" aria-hidden="true"><i class="fas fa-history"></i></span>
-            <span><strong>Audit Log</strong><span>View all system events</span></span>
-          </a>
-          <a class="pad-quick" href="../admin/integrations.html">
-            <span class="pad-stat-ico" data-tone="info" aria-hidden="true"><i class="fas fa-plug"></i></span>
-            <span><strong>Integration Hub</strong><span>Manage vendor connections</span></span>
-          </a>
-          <a class="pad-quick" href="../admin/feature-toggles.html">
-            <span class="pad-stat-ico" data-tone="violet" aria-hidden="true"><i class="fas fa-toggle-on"></i></span>
-            <span><strong>Feature Toggles</strong><span>Enable / disable features</span></span>
-          </a>
+        <section class="pad-sys-rail" aria-labelledby="pad-sys-controls">
+          <div class="pad-section-head">
+            <h2 id="pad-sys-controls"><i class="fas fa-sliders-h" aria-hidden="true"></i>System controls</h2>
+            <span class="pad-section-note">Live signals from configuration surfaces</span>
+          </div>
+          <div class="pad-sys-grid">
+            <a class="pad-sys-card" href="../admin/audit-log.html">
+              <span class="pad-sys-top">
+                <span class="pad-stat-ico" aria-hidden="true"><i class="fas fa-history"></i></span>
+                <span class="pad-badge" data-tone="slate">2m ago</span>
+              </span>
+              <strong>Audit Log</strong>
+              <p>Role change on Finance User by Payer Admin. Trace who changed what across the plan.</p>
+              <span class="pad-sys-meta"><span>184 events today</span><span class="pad-sys-go">Open log <i class="fas fa-arrow-right" aria-hidden="true"></i></span></span>
+            </a>
+            <a class="pad-sys-card is-warn" href="../admin/integrations.html">
+              <span class="pad-sys-top">
+                <span class="pad-stat-ico" data-tone="warn" aria-hidden="true"><i class="fas fa-plug"></i></span>
+                <span class="pad-badge" data-tone="warn">1 warning</span>
+              </span>
+              <strong>Integration Hub</strong>
+              <p>CareLink Exchange SFTP latency elevated. 3 of 4 vendor connections healthy.</p>
+              <span class="pad-sys-meta"><span>3 / 4 OK</span><span class="pad-sys-go">Open hub <i class="fas fa-arrow-right" aria-hidden="true"></i></span></span>
+            </a>
+            <a class="pad-sys-card" href="../admin/feature-toggles.html">
+              <span class="pad-sys-top">
+                <span class="pad-stat-ico" data-tone="violet" aria-hidden="true"><i class="fas fa-toggle-on"></i></span>
+                <span class="pad-badge" data-tone="info">3 scheduled</span>
+              </span>
+              <strong>Feature Toggles</strong>
+              <p>AEP 2027 flags awaiting review before go-live. Flip capabilities without a deploy.</p>
+              <span class="pad-sys-meta"><span>12 active toggles</span><span class="pad-sys-go">Review <i class="fas fa-arrow-right" aria-hidden="true"></i></span></span>
+            </a>
+          </div>
         </section>
 
         <section class="pad-split">
@@ -766,8 +804,8 @@
 </div>
 <script src="portal-shell.js"></script>
 <!-- <script src="portal-role-switch.js"></script> -->
-<script src="portal-embed.js?v=20261124e"></script>
-<script src="portal-carrier-nav.js?v=20261124g"></script>
+<script src="portal-embed.js?v=20261201a"></script>
+<script src="portal-carrier-nav.js?v=20261201a"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <script>
   (function () {
@@ -793,12 +831,12 @@
     var email = document.getElementById("userEmail");
     var roleEl = document.getElementById("userRole");
     if (isPayer) {
-      if (title) title.textContent = "Payer Admin Dashboard";
+      if (title) title.textContent = "Dashboard";
       if (avatar) avatar.textContent = "PA";
       if (name) name.textContent = "Payer Admin";
       if (email) email.textContent = "payeradmin@enrollaxis.com";
       if (roleEl) roleEl.textContent = "Payer Admin";
-      document.title = "Payer Admin Dashboard | EnrollAxis";
+      document.title = "Dashboard | EnrollAxis";
     }
 
     var signOut = document.getElementById("signOutLink");
@@ -808,15 +846,6 @@
           sessionStorage.removeItem("eaRole");
           sessionStorage.removeItem("eaUser");
         } catch (ex) {}
-      });
-    }
-
-    var btn = document.getElementById("refreshDashBtn");
-    var ts = document.getElementById("adminRefreshTs");
-    if (btn && ts) {
-      btn.addEventListener("click", function () {
-        var now = new Date();
-        ts.innerHTML = "Last refreshed: <strong>" + now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + "</strong>";
       });
     }
 

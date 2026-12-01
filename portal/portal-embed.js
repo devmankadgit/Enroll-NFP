@@ -17,11 +17,35 @@
   ];
   var AUTH_FOLDERS = ["auth", "auth-carrier", "auth-member"];
 
-  var DEFAULT_TITLE = "EnrollAxis";
+  var DEFAULT_TITLE = "Dashboard";
+  var DASHBOARD_TITLE = "Dashboard";
 
   /* Hide child chrome without waiting for body.portal-embed (avoids sidebar flash). */
   var EMBED_CSS =
     "html.portal-embed,html.portal-embed body,body.portal-embed{overflow:auto!important;}" +
+    "html.portal-embed{" +
+    "--sb:#177e71!important;" +
+    "--p-primary:#177e71;" +
+    "--p-primary-hover:#12655a;" +
+    "--primary-500:#177e71;" +
+    "--primary-600:#177e71;" +
+    "--primary-700:#12655a;" +
+    "--bs-primary:#177e71;" +
+    "--bs-primary-rgb:23,126,113;" +
+    "--bs-link-color:#177e71;" +
+    "--bs-link-hover-color:#12655a;" +
+    "}" +
+    "html.portal-embed body,body.portal-embed{" +
+    "font-family:Inter,system-ui,sans-serif!important;" +
+    "background:#e7e8e8!important;" +
+    "color:#1b1c1c!important;" +
+    "}" +
+    "html.portal-embed h1,html.portal-embed h2,html.portal-embed h3," +
+    "html.portal-embed h4,html.portal-embed h5,html.portal-embed h6," +
+    "html.portal-embed .page-hdr h3,html.portal-embed .stat-val," +
+    "html.portal-embed .card-hdr h5,html.portal-embed .topbar-left h4{" +
+    "font-family:Poppins,system-ui,sans-serif!important;" +
+    "}" +
     "html.portal-embed .sidebar," +
     "html.portal-embed .sidebar-toggle," +
     "html.portal-embed .sidebar-overlay," +
@@ -113,6 +137,13 @@
     if (!doc || !doc.documentElement) return false;
     doc.documentElement.classList.add("portal-embed");
     if (doc.body) doc.body.classList.add("portal-embed");
+    if (!doc.getElementById("portal-embed-bridge")) {
+      var bridge = doc.createElement("link");
+      bridge.id = "portal-embed-bridge";
+      bridge.rel = "stylesheet";
+      bridge.href = new URL("../assets/portal-nfp-bridge.css", location.href).href;
+      (doc.head || doc.documentElement).appendChild(bridge);
+    }
     if (doc.getElementById("portal-embed-chrome")) return true;
     var style = doc.createElement("style");
     style.id = "portal-embed-chrome";
@@ -558,6 +589,17 @@
     }
   }
 
+  function scrollShellToTop() {
+    try {
+      window.scrollTo(0, 0);
+      if (document.documentElement) document.documentElement.scrollTop = 0;
+      if (document.body) document.body.scrollTop = 0;
+      var main = document.querySelector(".p-main");
+      if (main) main.scrollTop = 0;
+      if (pageEl) pageEl.scrollTop = 0;
+    } catch (e) {}
+  }
+
   function showDashboard(opts) {
     opts = opts || {};
     var frame = ensureIframe();
@@ -572,15 +614,11 @@
     if (loading) setHidden(loading, true);
     if (error) setHidden(error, true);
     setDashboardActive(true);
-    setPortalTitle(DEFAULT_TITLE);
+    setPortalTitle(DASHBOARD_TITLE);
     lastOpened = null;
     if (!opts.skipHistory) writeHistory(null, !!opts.replace);
     closeMobileSidebar();
-    if (ready && opts.scroll !== false) {
-      try {
-        ready.scrollIntoView({ behavior: "smooth", block: "start" });
-      } catch (e2) {}
-    }
+    if (opts.scroll !== false) scrollShellToTop();
   }
 
   function openPage(href, opts) {

@@ -500,8 +500,15 @@
       if (window.PortalEmbed && typeof window.PortalEmbed.showDashboard === "function") {
         window.PortalEmbed.showDashboard();
       } else {
-        var ready = document.getElementById("landingReady");
-        if (ready) ready.scrollIntoView({ behavior: "smooth", block: "start" });
+        try {
+          window.scrollTo(0, 0);
+          if (document.documentElement) document.documentElement.scrollTop = 0;
+          if (document.body) document.body.scrollTop = 0;
+          var main = document.querySelector(".p-main");
+          if (main) main.scrollTop = 0;
+          var page = document.querySelector(".p-page");
+          if (page) page.scrollTop = 0;
+        } catch (eScroll) {}
       }
       return;
     }

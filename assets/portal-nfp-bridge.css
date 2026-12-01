@@ -1,0 +1,150 @@
+/**
+ * Bridge: NFP/Bootstrap menu pages -> EnrollAxis portal theme.
+ * Loaded after nfp.css so embedded and standalone screens share portal tokens.
+ */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap");
+
+:root {
+  --p-primary: #177e71;
+  --p-primary-hover: #12655a;
+  --p-accent: #89c765;
+  --p-text: #1b1c1c;
+  --p-muted: #6a716f;
+  --p-border: #ced1d1;
+  --p-page: #e7e8e8;
+  --p-card: #ffffff;
+  --p-selected: #e8f2f1;
+  --p-radius: 8px;
+  --p-font-heading: "Poppins", system-ui, sans-serif;
+  --p-font-body: "Inter", system-ui, sans-serif;
+
+  /* Force role chrome onto portal teal */
+  --sb: #177e71;
+
+  /* Remap NFP / Bootstrap primaries */
+  --primary-500: #177e71;
+  --primary-600: #177e71;
+  --primary-700: #12655a;
+  --primary-800: #0e4c44;
+  --primary-50: #e8f2f1;
+  --primary-100: #d5ebe7;
+  --brand-teal: #177e71;
+  --brand-ink: #1b1c1c;
+  --bs-primary: #177e71;
+  --bs-primary-rgb: 23, 126, 113;
+  --bs-link-color: #177e71;
+  --bs-link-hover-color: #12655a;
+  --bs-primary-bg-subtle: #e8f2f1;
+  --bs-primary-border-subtle: #a2cbc6;
+  --focus-ring: 0 0 0 3px rgba(23, 126, 113, 0.25);
+
+  /* Surfaces closer to portal shell */
+  --neutral-50: #f5f6f6;
+  --neutral-100: #e7e8e8;
+  --neutral-200: #ced1d1;
+  --neutral-500: #6a716f;
+  --neutral-600: #5a615f;
+  --neutral-700: #3d4341;
+  --neutral-800: #1b1c1c;
+  --neutral-900: #1b1c1c;
+}
+
+body {
+  font-family: var(--p-font-body);
+  background: var(--p-page);
+  color: var(--p-text);
+}
+
+h1, h2, h3, h4, h5, h6,
+.page-hdr h3,
+.card-hdr h5,
+.card-hdr h6,
+.topbar-left h4,
+.stat-val {
+  font-family: var(--p-font-heading);
+}
+
+.page {
+  background: transparent;
+}
+
+.btn-pr {
+  background: var(--p-primary);
+  border-radius: var(--p-radius);
+  font-weight: 600;
+}
+.btn-pr:hover {
+  background: var(--p-primary-hover);
+  filter: none;
+}
+.btn-ol {
+  color: var(--p-primary);
+  border-color: var(--p-primary);
+  border-radius: var(--p-radius);
+  font-weight: 600;
+}
+.btn-ol:hover {
+  background: var(--p-selected);
+  color: var(--p-primary-hover);
+}
+
+.stat-card {
+  border-color: var(--p-border);
+  border-radius: var(--p-radius);
+  box-shadow: 0 1px 2px rgba(27, 28, 28, 0.05);
+}
+.stat-card:hover {
+  border-color: #a2cbc6;
+  box-shadow: 0 2px 8px rgba(23, 126, 113, 0.1);
+  background: #fbfcfc;
+}
+
+.card {
+  border-color: var(--p-border);
+  border-radius: var(--p-radius);
+}
+
+.topbar-left h4,
+.page-hdr h3 {
+  color: var(--p-text);
+}
+
+a:not(.btn-pr):not(.btn-ol):not(.sb-nav a):not(.sb-sub a):not(.n-badge) {
+  color: var(--p-primary);
+}
+a:not(.btn-pr):not(.btn-ol):not(.sb-nav a):not(.sb-sub a):hover {
+  color: var(--p-primary-hover);
+}
+
+.fg input:focus,
+.fg select:focus,
+.fg textarea:focus,
+.filter-bar select:focus,
+.filter-bar input:focus,
+.tb-search:focus,
+.form-control:focus {
+  border-color: var(--p-primary) !important;
+  box-shadow: var(--focus-ring) !important;
+}
+
+.nfp-pagination .pg-btn.active {
+  background: var(--p-primary);
+  border-color: var(--p-primary);
+}
+
+.b-navy {
+  background: var(--p-selected);
+  color: var(--p-primary-hover);
+}
+.b-teal {
+  background: var(--p-selected);
+  color: var(--p-primary-hover);
+}
+
+/* Soften common Material greys toward portal neutrals when used as text */
+.text-muted,
+.stat-sub,
+.breadcrumb-bar,
+.pm-field .lbl {
+  color: var(--p-muted) !important;
+}

@@ -3,10 +3,11 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>View & Assign Leads | Sales Leadership</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
 <link rel="stylesheet" href="../assets/nfp.css">
-<style>:root{--sb:#4a148c}
+<link rel="stylesheet" href="../assets/portal-nfp-bridge.css">
+<style>:root{--sb:#177e71}
 .lead-check{width:16px;height:16px;cursor:pointer}
 </style>
 </head>
@@ -41,7 +42,7 @@
 <div class="main">
   <div class="topbar">
     <div class="topbar-left">
-      <div style="font-size:11px;font-weight:700;color:#4a148c;letter-spacing:.5px;margin-bottom:2px"><img src="../assets/brand/enrollaxis-icon.png" alt="" width="13" height="13" style="margin-right:5px;vertical-align:-2px">ENROLLAXIS</div>
+      <div style="font-size:11px;font-weight:700;color:#177e71;letter-spacing:.5px;margin-bottom:2px"><img src="../assets/brand/enrollaxis-icon.png" alt="" width="13" height="13" style="margin-right:5px;vertical-align:-2px">ENROLLAXIS</div>
       <h4>View &amp; Assign Leads</h4>
     </div>
     <div class="dflex g8">
@@ -59,7 +60,7 @@
       <div class="col-1"><div class="stat-card"><div class="stat-icon" style="background:#ffebee;color:#c62828"><i class="fas fa-user-slash"></i></div><div><div class="stat-label">Unassigned</div><div class="stat-val">412</div><div class="stat-sub" style="color:#c62828">Need assignment</div></div></div></div>
       <div class="col-1"><div class="stat-card"><div class="stat-icon" style="background:#fff3e0;color:#e65100"><i class="fas fa-phone"></i></div><div><div class="stat-label">Contacted</div><div class="stat-val">3,623</div><div class="stat-sub text-muted">72% contact rate</div></div></div></div>
       <div class="col-1"><div class="stat-card"><div class="stat-icon" style="background:#e8f5e9;color:#2e7d32"><i class="fas fa-check-circle"></i></div><div><div class="stat-label">Converted</div><div class="stat-val">1,247</div><div class="stat-sub" style="color:#2e7d32">24.8% conversion</div></div></div></div>
-      <div class="col-1"><div class="stat-card"><div class="stat-icon" style="background:#ede7f6;color:#4a148c"><i class="fas fa-clock"></i></div><div><div class="stat-label">Avg Response Time</div><div class="stat-val">2.4h</div><div class="stat-sub text-muted">First contact</div></div></div></div>
+      <div class="col-1"><div class="stat-card"><div class="stat-icon" style="background:#ede7f6;color:#177e71"><i class="fas fa-clock"></i></div><div><div class="stat-label">Avg Response Time</div><div class="stat-val">2.4h</div><div class="stat-sub text-muted">First contact</div></div></div></div>
     </div>
 
     <!-- Filter Bar -->
@@ -82,7 +83,7 @@
 
     <!-- Leads Table -->
     <div class="card" id="assign">
-      <div class="card-hdr"><h5><i class="fas fa-address-book" style="color:#4a148c;margin-right:8px"></i>All Leads <span id="leadCount" style="font-size:12px;color:#5f6368;font-weight:400">(showing 15 of 5,032)</span></h5>
+      <div class="card-hdr"><h5><i class="fas fa-address-book" style="color:#177e71;margin-right:8px"></i>All Leads <span id="leadCount" style="font-size:12px;color:#5f6368;font-weight:400">(showing 15 of 5,032)</span></h5>
         <div class="dflex g8">
           <button class="btn-ol btn-sm" onclick="selectAll()"><i class="fas fa-check-double"></i> Select All</button>
           <button class="btn-ol btn-sm" onclick="deselectAll()"><i class="fas fa-minus"></i> Deselect</button>
@@ -103,12 +104,12 @@
 <div id="assignModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9000;align-items:center;justify-content:center">
   <div style="background:#fff;border-radius:12px;width:480px;max-width:94vw;box-shadow:0 12px 40px rgba(0,0,0,.2)">
     <div style="padding:16px 20px;border-bottom:1px solid #e8eaed;display:flex;align-items:center;justify-content:space-between">
-      <h5 style="margin:0;font-size:15px"><i class="fas fa-user-tag" style="color:#4a148c;margin-right:8px"></i>Assign Leads</h5>
+      <h5 style="margin:0;font-size:15px"><i class="fas fa-user-tag" style="color:#177e71;margin-right:8px"></i>Assign Leads</h5>
       <button class="btn-ol btn-sm" onclick="closeAssignModal()"><i class="fas fa-times"></i></button>
     </div>
     <div style="padding:20px">
       <div style="margin-bottom:14px;padding:10px;background:#ede7f6;border-radius:8px;font-size:12px">
-        <i class="fas fa-info-circle" style="color:#4a148c;margin-right:6px"></i><strong id="selectedCount">0</strong> lead(s) selected for assignment
+        <i class="fas fa-info-circle" style="color:#177e71;margin-right:6px"></i><strong id="selectedCount">0</strong> lead(s) selected for assignment
       </div>
       <div style="margin-bottom:14px">
         <label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px">Assign To Agent</label>
@@ -145,7 +146,7 @@
 <div id="addLeadModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9000;align-items:center;justify-content:center">
   <div style="background:#fff;border-radius:12px;width:520px;max-width:94vw;box-shadow:0 12px 40px rgba(0,0,0,.2)">
     <div style="padding:16px 20px;border-bottom:1px solid #e8eaed;display:flex;align-items:center;justify-content:space-between">
-      <h5 style="margin:0;font-size:15px"><i class="fas fa-plus-circle" style="color:#4a148c;margin-right:8px"></i>Add New Lead</h5>
+      <h5 style="margin:0;font-size:15px"><i class="fas fa-plus-circle" style="color:#177e71;margin-right:8px"></i>Add New Lead</h5>
       <button class="btn-ol btn-sm" onclick="closeAddLeadModal()"><i class="fas fa-times"></i></button>
     </div>
     <div style="padding:20px">
@@ -189,7 +190,7 @@
 <div id="agencyDrillModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9000;align-items:center;justify-content:center">
   <div style="background:#fff;border-radius:12px;width:600px;max-width:94vw;box-shadow:0 12px 40px rgba(0,0,0,.2);max-height:80vh;display:flex;flex-direction:column">
     <div style="padding:16px 20px;border-bottom:1px solid #e8eaed;display:flex;align-items:center;justify-content:space-between">
-      <h5 style="margin:0;font-size:15px"><i class="fas fa-building" style="color:#4a148c;margin-right:8px"></i><span id="drillAgencyTitle">Agency Agents</span></h5>
+      <h5 style="margin:0;font-size:15px"><i class="fas fa-building" style="color:#177e71;margin-right:8px"></i><span id="drillAgencyTitle">Agency Agents</span></h5>
       <button class="btn-ol btn-sm" onclick="closeAgencyDrill()"><i class="fas fa-times"></i></button>
     </div>
     <div style="padding:20px;overflow-y:auto" id="drillAgencyBody"></div>
@@ -200,7 +201,7 @@
 <div id="leadDrillModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9000;align-items:center;justify-content:center">
   <div style="background:#fff;border-radius:12px;width:560px;max-width:94vw;box-shadow:0 12px 40px rgba(0,0,0,.2)">
     <div style="padding:16px 20px;border-bottom:1px solid #e8eaed;display:flex;align-items:center;justify-content:space-between">
-      <h5 style="margin:0;font-size:15px"><i class="fas fa-user" style="color:#4a148c;margin-right:8px"></i><span id="drillLeadTitle">Lead Details</span></h5>
+      <h5 style="margin:0;font-size:15px"><i class="fas fa-user" style="color:#177e71;margin-right:8px"></i><span id="drillLeadTitle">Lead Details</span></h5>
       <button class="btn-ol btn-sm" onclick="closeLeadDrill()"><i class="fas fa-times"></i></button>
     </div>
     <div style="padding:20px" id="drillLeadBody"></div>
@@ -232,19 +233,19 @@ var LEADS = [
 function renderLeads(){
   var html='';
   LEADS.forEach(function(l,i){
-    var sc={'New':'#147966','Contacted':'#e65100','App Started':'#4a148c','Enrolled':'#2e7d32','Lost':'#757575','Unassigned':'#c62828'};
+    var sc={'New':'#147966','Contacted':'#e65100','App Started':'#177e71','Enrolled':'#2e7d32','Lost':'#757575','Unassigned':'#c62828'};
     var s=l.agent==='Unassigned'?'Unassigned':l.status;
     var color=sc[s]||'#5f6368';
     html+='<tr data-status="'+(l.agent==='Unassigned'?'Unassigned':l.status)+'" data-source="'+l.source+'" data-agency="'+l.agency+'" data-state="'+l.state+'">'
       +'<td><input type="checkbox" class="lead-check" data-idx="'+i+'"></td>'
-      +'<td style="font-weight:600"><a href="#" onclick="drillLead('+i+');return false" style="color:#4a148c;text-decoration:none;border-bottom:1px dashed #4a148c" title="View lead details">'+l.name+'</a></td>'
+      +'<td style="font-weight:600"><a href="#" onclick="drillLead('+i+');return false" style="color:#177e71;text-decoration:none;border-bottom:1px dashed #177e71" title="View lead details">'+l.name+'</a></td>'
       +'<td style="font-size:12px">'+l.phone+'</td>'
       +'<td>'+l.state+'</td>'
       +'<td><span style="font-size:11px">'+l.source+'</span></td>'
       +'<td style="font-size:11px">'+l.campaign+'</td>'
       +'<td><span class="bdg" style="background:'+color+'22;color:'+color+'">'+s+'</span></td>'
       +'<td style="font-size:12px">'+(l.agent==='Unassigned'?'<span style="color:#c62828;font-weight:600">Unassigned</span>':l.agent)+'</td>'
-      +'<td style="font-size:11px">'+(l.agency==='�'?'�':'<a href="agencies.html?search='+encodeURIComponent(l.agency)+'" style="color:#4a148c;text-decoration:none;border-bottom:1px dashed #4a148c" title="View agency on Agencies page">'+l.agency+'</a>')+'</td>'
+      +'<td style="font-size:11px">'+(l.agency==='�'?'�':'<a href="agencies.html?search='+encodeURIComponent(l.agency)+'" style="color:#177e71;text-decoration:none;border-bottom:1px dashed #177e71" title="View agency on Agencies page">'+l.agency+'</a>')+'</td>'
       +'<td style="font-size:11px">'+l.date+'</td>'
       +'<td><div class="dflex g4">'
       +'<button class="btn-ol btn-sm" onclick="assignSingle('+i+')" title="Assign"><i class="fas fa-user-tag"></i></button>'
@@ -413,7 +414,7 @@ function drillLead(idx){
   html+='<div><div style="font-size:11px;color:#5f6368;margin-bottom:2px">Lead ID</div><div style="font-family:monospace">#LD-'+(10000+idx)+'</div></div>';
   html+='</div>';
   html+='<div style="margin-top:16px;padding-top:14px;border-top:1px solid #e8eaed"><div style="font-size:11px;color:#5f6368;margin-bottom:6px">Activity Timeline</div>';
-  html+='<div style="font-size:12px;line-height:2"><i class="fas fa-circle" style="font-size:6px;color:#4a148c;margin-right:6px"></i>Lead received � '+l.date+'<br>';
+  html+='<div style="font-size:12px;line-height:2"><i class="fas fa-circle" style="font-size:6px;color:#177e71;margin-right:6px"></i>Lead received � '+l.date+'<br>';
   if(l.agent!=='Unassigned') html+='<i class="fas fa-circle" style="font-size:6px;color:#2e7d32;margin-right:6px"></i>Assigned to '+l.agent+'<br>';
   if(l.status==='Contacted'||l.status==='App Started'||l.status==='Enrolled') html+='<i class="fas fa-circle" style="font-size:6px;color:#147966;margin-right:6px"></i>First contact made<br>';
   if(l.status==='App Started'||l.status==='Enrolled') html+='<i class="fas fa-circle" style="font-size:6px;color:#e65100;margin-right:6px"></i>Application started<br>';

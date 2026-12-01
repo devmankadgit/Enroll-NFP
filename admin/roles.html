@@ -3,10 +3,11 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Roles & Permissions | EnrollAxis Admin Portal</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
 <link rel="stylesheet" href="../assets/nfp.css">
-<style>:root{--sb:#002624}.perm-grid{display:grid;grid-template-columns:200px repeat(8,1fr);gap:0;font-size:11px;border:1px solid #e8eaed;border-radius:6px;overflow:hidden}.perm-grid .ph{background:#f0f2f5;padding:8px;font-weight:700;text-align:center;border-bottom:1px solid #e8eaed}.perm-grid .pc{padding:6px 8px;border-bottom:1px solid #f1f3f4;text-align:center}.perm-grid .pl{padding:6px 8px;border-bottom:1px solid #f1f3f4;font-weight:500}
+<link rel="stylesheet" href="../assets/portal-nfp-bridge.css">
+<style>:root{--sb:#177e71}.perm-grid{display:grid;grid-template-columns:200px repeat(8,1fr);gap:0;font-size:11px;border:1px solid #e8eaed;border-radius:6px;overflow:hidden}.perm-grid .ph{background:#f0f2f5;padding:8px;font-weight:700;text-align:center;border-bottom:1px solid #e8eaed}.perm-grid .pc{padding:6px 8px;border-bottom:1px solid #f1f3f4;text-align:center}.perm-grid .pl{padding:6px 8px;border-bottom:1px solid #f1f3f4;font-weight:500}
 /* Role Config Modal */
 .perm-matrix{border:1px solid #e0e0e0;border-radius:8px;overflow:hidden;font-size:11px}
 .perm-matrix th{background:#f0f2f5;padding:7px 6px;text-align:center;font-weight:700;font-size:10px;white-space:nowrap}
@@ -79,7 +80,7 @@
             <tr><td><span class="bdg b-amber"><i class="fas fa-chart-line"></i> Finance</span></td><td>Commission batches, HRA review, payment processing.</td><td>5</td><td>System</td><td><button class="btn-ol btn-sm" onclick="openRoleModal('Finance')">View Permissions</button></td></tr>
             <tr><td><span class="bdg b-red"><i class="fas fa-shield-alt"></i> Compliance</span></td><td>Audit trail access, compliance holds, export.</td><td>4</td><td>System</td><td><button class="btn-ol btn-sm" onclick="openRoleModal('Compliance')">View Permissions</button></td></tr>
             <tr><td><span class="bdg" style="background:#147966;color:#fff"><i class="fas fa-headset"></i> Broker Support</span></td><td>Onboarding queue management, NIPR alerts, override approvals, agent activation.</td><td>6</td><td>System</td><td><button class="btn-ol btn-sm" onclick="openRoleModal('Broker Support')">View Permissions</button></td></tr>
-            <tr><td><span class="bdg" style="background:#4a148c;color:#fff"><i class="fas fa-chart-line"></i> Sales Leadership</span></td><td>Enrollment analytics, campaign ROI, top producer rankings, cost-of-distribution reporting.</td><td>4</td><td>System</td><td><button class="btn-ol btn-sm" onclick="openRoleModal('Sales Leadership')">View Permissions</button></td></tr>
+            <tr><td><span class="bdg" style="background:#177e71;color:#fff"><i class="fas fa-chart-line"></i> Sales Leadership</span></td><td>Enrollment analytics, campaign ROI, top producer rankings, cost-of-distribution reporting.</td><td>4</td><td>System</td><td><button class="btn-ol btn-sm" onclick="openRoleModal('Sales Leadership')">View Permissions</button></td></tr>
             <tr><td><span class="bdg" style="background:#002624;color:#fff"><i class="fas fa-crown"></i> Platform Admin</span></td><td>Full system access. User management, configuration, all modules.</td><td>3</td><td>System</td><td><button class="btn-ol btn-sm" onclick="openRoleModal('Platform Admin')">View Permissions</button></td></tr>
           </tbody>
         </table>
@@ -311,7 +312,7 @@ function enterSandbox() {
 
   var banner = document.createElement('div');
   banner.id = 'sandboxBanner';
-  banner.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:99999;background:#4a148c;color:#fff;padding:8px 20px;display:flex;align-items:center;gap:12px;font-size:13px;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.3)';
+  banner.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:99999;background:#177e71;color:#fff;padding:8px 20px;display:flex;align-items:center;gap:12px;font-size:13px;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.3)';
   var minsEl = document.getElementById('sandboxDuration');
   var mins = minsEl ? parseInt(minsEl.value) || 30 : 30;
   var endTime = new Date(Date.now() + mins * 60000);
