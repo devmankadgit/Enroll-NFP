@@ -176,18 +176,6 @@
       try {
         var saved = sessionStorage.getItem("eaCarrier") || "";
         var savedLogo = sessionStorage.getItem("eaCarrierLogo");
-        // Migrate only known legacy labels; leave any other saved carrier untouched.
-        var LEGACY_TO_SUNRISE = {
-          "Gold Valley Health Plan": true,
-          "Gold Kidney Health Plan": true,
-          "Summit Advantage Health Plan": true
-        };
-        if (LEGACY_TO_SUNRISE[saved]) {
-          saved = "Sunrise Agency Health Plan";
-          savedLogo = "";
-          sessionStorage.setItem("eaCarrier", saved);
-          sessionStorage.setItem("eaCarrierLogo", savedLogo);
-        }
         if (saved) carrier = saved;
         if (savedLogo != null) logo = savedLogo;
       } catch (ex) {}
