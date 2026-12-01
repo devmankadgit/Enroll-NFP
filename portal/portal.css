@@ -1394,6 +1394,10 @@ span.p-nav-item:hover [data-icon] {
 .p-404-float-b {
   animation: p-404-float 6.1s ease-in-out infinite reverse;
 }
+.p-error-needle {
+  transform-origin: 0 0;
+  animation: p-error-needle 4.5s linear infinite;
+}
 .p-404-panel h1 {
   margin: 1.15rem 0 0;
   font-family: var(--p-font-heading);
@@ -1438,6 +1442,9 @@ span.p-nav-item:hover [data-icon] {
   0% { opacity: 1; }
   70%, 100% { opacity: 0.35; }
 }
+@keyframes p-error-needle {
+  to { transform: rotate(360deg); }
+}
 
 @media (max-width: 640px) {
   .p-404 { padding: 1.35rem 0.9rem 1.75rem; }
@@ -1457,7 +1464,8 @@ span.p-nav-item:hover [data-icon] {
   .p-404-route-line,
   .p-404-pulse,
   .p-404-float-a,
-  .p-404-float-b {
+  .p-404-float-b,
+  .p-error-needle {
     animation: none;
   }
 }
