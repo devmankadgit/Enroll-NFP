@@ -1,26 +1,81 @@
 /**
- * Gold Kidney NFP — Shared Button Actions & Navigation
+ * EnrollAxis NFP - Shared Button Actions & Navigation
  * Provides working button behaviors for the non-functional prototype
  */
+
+// ═══════════════════════════════════════════════════════
+// DATE DISPLAY (MM/DD/YYYY)
+// Keep ISO YYYY-MM-DD in data / type=date values; format only for UI text.
+// ═══════════════════════════════════════════════════════
+function formatDisplayDate(value) {
+  if (value == null || value === '') return value == null ? '' : value;
+  var s = String(value).trim().replace(/\u2060/g, '');
+  if (s === '-' || s === '\u2014' || s === '&mdash;' || /^n\/?a$/i.test(s)) {
+    return s === '\u2014' || s === '&mdash;' ? '-' : s;
+  }
+  // Do not insert U+2060 word joiners - they break CSV exports and typed grid search.
+  // Nowrap is handled by applyNfpDateNowrap CSS instead.
+  if (/^\d{1,2}\/\d{1,2}\/\d{4}/.test(s)) {
+    var slash = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(.*)$/);
+    if (!slash) return s;
+    return ('0' + slash[1]).slice(-2) + '/' + ('0' + slash[2]).slice(-2) + '/' + slash[3] + slash[4];
+  }
+  var iso = s.match(/^(\d{4})-(\d{2})-(\d{2})(.*)$/);
+  if (iso) return iso[2] + '/' + iso[3] + '/' + iso[1] + iso[4];
+  return s;
+}
 
 // ═══════════════════════════════════════════════════════
 // TOAST NOTIFICATION SYSTEM
 // ═══════════════════════════════════════════════════════
 (function() {
-  // Create toast container
-  var container = document.createElement('div');
-  container.id = 'nfp-toast-container';
-  container.style.cssText = 'position:fixed;top:20px;right:20px;z-index:99999;display:flex;flex-direction:column;gap:8px;pointer-events:none';
-  document.body.appendChild(container);
+  function mountToastContainer() {
+    if (document.getElementById('nfp-toast-container')) return;
+    if (!document.body) {
+      document.addEventListener('DOMContentLoaded', mountToastContainer);
+      return;
+    }
+    var container = document.createElement('div');
+    container.id = 'nfp-toast-container';
+    container.style.cssText = 'position:fixed;top:20px;right:20px;z-index:99999;display:flex;flex-direction:column;gap:8px;pointer-events:none';
+    document.body.appendChild(container);
+  }
+  mountToastContainer();
 })();
 
 function showToast(message, type) {
   type = type || 'success';
+  function tok(name, fallback) {
+    try {
+      var v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+      return v || fallback;
+    } catch (e) { return fallback; }
+  }
   var colors = {
-    success: { bg: '#e8f5e9', border: '#a5d6a7', color: '#1b5e20', icon: 'fa-check-circle' },
-    info: { bg: '#e3f2fd', border: '#90caf9', color: '#0d47a1', icon: 'fa-info-circle' },
-    warning: { bg: '#fff8e1', border: '#ffe082', color: '#e65100', icon: 'fa-exclamation-triangle' },
-    error: { bg: '#ffebee', border: '#ef9a9a', color: '#b71c1c', icon: 'fa-times-circle' }
+    success: {
+      bg: tok('--success-50', '#ECFDF2'),
+      border: tok('--success-200', '#B5F7CC'),
+      color: tok('--success-700', '#1B9D48'),
+      icon: 'fa-check-circle'
+    },
+    info: {
+      bg: tok('--info-50', '#ECF8FD'),
+      border: tok('--info-200', '#B5E5F7'),
+      color: tok('--info-700', '#127EA5'),
+      icon: 'fa-info-circle'
+    },
+    warning: {
+      bg: tok('--warning-50', '#FEF9EB'),
+      border: tok('--warning-200', '#FBE8B1'),
+      color: '#876707',
+      icon: 'fa-exclamation-triangle'
+    },
+    error: {
+      bg: tok('--danger-50', '#FDECEC'),
+      border: tok('--danger-200', '#F7B5B5'),
+      color: tok('--danger-700', '#9D1B1B'),
+      icon: 'fa-times-circle'
+    }
   };
   var c = colors[type] || colors.success;
   var toast = document.createElement('div');
@@ -140,7 +195,7 @@ function nfpSubmit(what) {
 }
 
 function nfpExport(what) {
-  showToast((what || 'Report') + ' exported — download starting…', 'info');
+  showToast((what || 'Report') + ' exported - download starting...', 'info');
 }
 
 function nfpApprove(what) {
@@ -393,13 +448,25 @@ function exportTableToExcel(tableId, filename) {
   if (!table) { showToast('Table not found.', 'error'); return; }
   var rows = table.querySelectorAll('tr');
   var csv = [];
+  function isActionColumn(col) {
+    if (!col) return false;
+    if (col.classList && col.classList.contains('col-actions')) return true;
+    if (col.getAttribute && col.getAttribute('data-col') === 'actions') return true;
+    if (col.querySelector && col.querySelector('button, .action-btns, .nfp-action-menu')) return true;
+    var label = String(col.textContent || '').replace(/\u2060/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+    return label === 'actions' || label === 'action';
+  }
   rows.forEach(function(row) {
     var cols = row.querySelectorAll('th, td');
     var rowData = [];
     cols.forEach(function(col) {
-      // Skip action columns (last column with buttons)
-      if (col.querySelector('button') && col.cellIndex === cols.length - 1) return;
-      var text = col.innerText.replace(/"/g, '""').replace(/\n/g, ' ').trim();
+      // Skip action columns whether they are first, last, or marked explicitly.
+      if (isActionColumn(col)) return;
+      var text = col.innerText
+        .replace(/\u2060/g, '')
+        .replace(/"/g, '""')
+        .replace(/\n/g, ' ')
+        .trim();
       rowData.push('"' + text + '"');
     });
     csv.push(rowData.join(','));
@@ -415,3 +482,419 @@ function exportTableToExcel(tableId, filename) {
   document.body.removeChild(link);
   showToast('Exported "' + (filename || 'data') + '" to Excel (CSV).', 'success');
 }
+
+// ═══════════════════════════════════════════════════════
+// PORTAL SWITCHER (shared landing for every NFP portal)
+// Injects a sticky sidebar link back to portal/landing.html
+// ═══════════════════════════════════════════════════════
+(function applyNfpPortalSwitcher() {
+  function asset(path) {
+    var scripts = document.getElementsByTagName('script');
+    for (var i = 0; i < scripts.length; i++) {
+      var src = scripts[i].src || '';
+      var m = src.match(/^(.*\/)assets\/nfp-actions\.js/i);
+      if (m) return m[1] + path;
+    }
+    return '../' + path;
+  }
+
+  function ensureSwitcherStyles() {
+    if (document.getElementById('nfp-switcher-style')) return;
+    var style = document.createElement('style');
+    style.id = 'nfp-switcher-style';
+    style.textContent =
+      '.nfp-switcher{flex-shrink:0;position:relative;z-index:5;padding:10px 8px 12px;margin:0;border-bottom:1px solid #e8eaed;background:#fff;isolation:isolate}' +
+      '.nfp-switcher::before{content:"";position:absolute;inset:0;background:#fff;z-index:-1}' +
+      '.nfp-switcher-ui{padding:8px 12px 12px;margin:0;border-bottom:1px solid #e8eaed;background:#fff}' +
+      '.nfp-switcher-link{display:flex!important;align-items:center;gap:10px;padding:10px 12px!important;margin:0!important;border-radius:10px!important;border:1px solid rgba(23,126,113,.22)!important;background:linear-gradient(135deg,#f2faf7,#e8f2f1)!important;color:#0e4c44!important;font-size:13px!important;font-weight:700!important;text-decoration:none!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.8);position:relative;z-index:1}' +
+      '.nfp-switcher-link:hover{background:linear-gradient(135deg,#e8f2f1,#dceeea)!important;border-color:rgba(23,126,113,.4)!important;color:#051917!important}' +
+      '.nfp-switcher-link i{width:20px;margin-right:0!important;font-size:14px;color:#12655a;opacity:1!important}' +
+      '.nfp-switcher-top{display:inline-flex!important}' +
+      /* If an older sticky switcher is still inside a scrolling nav, keep content from showing through */
+      '.sb-nav>.nfp-switcher,.ui-sidebar-nav>.nfp-switcher{position:sticky;top:0;z-index:6;background:#fff}' +
+      '.ui-sidebar{overflow:hidden}' +
+      '.ui-sidebar-nav{overflow-y:auto;min-height:0}';
+    document.head.appendChild(style);
+  }
+
+  function buildSwitcher(extraClass) {
+    var wrap = document.createElement('div');
+    wrap.className = extraClass ? ('nfp-switcher ' + extraClass) : 'nfp-switcher';
+    wrap.innerHTML =
+      '<a class="nfp-switcher-link" href="' + asset('portal/landing.html') + '">' +
+        '<i class="fas fa-th-large" aria-hidden="true"></i>' +
+        '<span>Portal Switcher</span>' +
+      '</a>';
+    return wrap;
+  }
+
+  function hasDirectSwitcher(sidebar) {
+    if (sidebar.querySelector('.nfp-switcher[data-nfp-switcher-static]')) return true;
+    var kids = sidebar.children || [];
+    for (var i = 0; i < kids.length; i++) {
+      if (kids[i].classList && kids[i].classList.contains('nfp-switcher')) return true;
+    }
+    return false;
+  }
+
+  function placeOutsideScroll(sidebar, navSelector, extraClass) {
+    if (!sidebar || sidebar.getAttribute('data-nfp-switcher') === '1') return;
+    sidebar.setAttribute('data-nfp-switcher', '1');
+    if (hasDirectSwitcher(sidebar)) return;
+
+    var nav = sidebar.querySelector(navSelector);
+    // Remove any switcher previously injected inside the scrolling nav
+    if (nav) {
+      var nested = nav.querySelectorAll('.nfp-switcher');
+      for (var i = 0; i < nested.length; i++) {
+        if (!nested[i].hasAttribute('data-nfp-switcher-static')) nested[i].parentNode.removeChild(nested[i]);
+      }
+    }
+
+    var wrap = buildSwitcher(extraClass || '');
+    if (nav && nav.parentNode === sidebar) {
+      sidebar.insertBefore(wrap, nav);
+    } else if (nav) {
+      nav.insertBefore(wrap, nav.firstChild);
+    } else {
+      sidebar.appendChild(wrap);
+    }
+  }
+
+  function run() {
+    ensureSwitcherStyles();
+
+    // Classic portal shell: keep switcher between brand and scrolling .sb-nav
+    placeOutsideScroll(document.querySelector('nav.sidebar, .sidebar'), '.sb-nav');
+
+    // Agent onboarding shell: between brand and .ui-sidebar-nav
+    var uiSidebar = document.querySelector('aside.ui-sidebar, .ui-sidebar');
+    if (uiSidebar) {
+      var staticSwitcher = uiSidebar.querySelector('[data-nfp-switcher-static]');
+      if (staticSwitcher && staticSwitcher.parentElement && staticSwitcher.parentElement.classList.contains('ui-sidebar-nav')) {
+        // Move static switcher out of the scrolling nav so steps never bleed under it
+        uiSidebar.setAttribute('data-nfp-switcher', '1');
+        var uiNav = uiSidebar.querySelector('.ui-sidebar-nav');
+        if (uiNav) uiSidebar.insertBefore(staticSwitcher, uiNav);
+      } else {
+        placeOutsideScroll(uiSidebar, '.ui-sidebar-nav', 'nfp-switcher-ui');
+      }
+    }
+
+    // Member register / DTC pages with only a top bar (no sidebar)
+    var memberTop = document.querySelector('[data-nfp-member-top], .nfp-member-top');
+    if (memberTop && memberTop.getAttribute('data-nfp-switcher') !== '1') {
+      memberTop.setAttribute('data-nfp-switcher', '1');
+      if (!memberTop.querySelector('.nfp-switcher-link')) {
+        var topLink = document.createElement('a');
+        topLink.className = 'nfp-switcher-link nfp-switcher-top';
+        topLink.href = asset('portal/landing.html');
+        topLink.innerHTML =
+          '<i class="fas fa-th-large" aria-hidden="true"></i>' +
+          '<span>Portal Switcher</span>';
+        memberTop.appendChild(topLink);
+      }
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', run);
+  } else {
+    run();
+  }
+})();
+
+// ═══════════════════════════════════════════════════════
+// COBRAND PLACEMENT (landing-dashboard pattern)
+// Sidebar top: AaNeel Ensure | Header right: user + EnrollAxis
+// Sidebar foot: Powered by AaNeel
+// ═══════════════════════════════════════════════════════
+(function applyNfpCobrand() {
+  function asset(path) {
+    var scripts = document.getElementsByTagName('script');
+    for (var i = 0; i < scripts.length; i++) {
+      var src = scripts[i].src || '';
+      var m = src.match(/^(.*\/)assets\/nfp-actions\.js/i);
+      if (m) return m[1] + path;
+    }
+    return '../' + path;
+  }
+
+  function run() {
+    var sidebar = document.querySelector('nav.sidebar, .sidebar');
+    if (!sidebar || sidebar.getAttribute('data-nfp-cobrand') === '1') return;
+    sidebar.setAttribute('data-nfp-cobrand', '1');
+
+    var brandAssets = asset('assets/brand/');
+    var ensureLogo = brandAssets + 'aaneel-ensure.png?v=2';
+    var aaneelLogo = brandAssets + 'aaneel-logo.png?v=1';
+    var eaLogo = brandAssets + 'enrollaxis-logo.png?v=2';
+
+    var userName = '';
+    var userRole = '';
+    var userInitials = '';
+    var portalLabel = '';
+
+    var brand = sidebar.querySelector('.sb-brand');
+    if (brand) {
+      var portalEl = brand.querySelector('.portal');
+      if (portalEl) {
+        portalLabel = (portalEl.textContent || '').replace(/\s+/g, ' ').trim();
+      }
+      brand.innerHTML = '';
+      var logo = document.createElement('img');
+      logo.className = 'nfp-customer-logo';
+      logo.src = ensureLogo;
+      logo.alt = 'AaNeel Ensure';
+      brand.appendChild(logo);
+    }
+
+    var foot = sidebar.querySelector('.sb-foot');
+    var profileHref = '';
+    if (foot) {
+      var nameEl = foot.querySelector('.sb-u-name');
+      var roleEl = foot.querySelector('.sb-u-role');
+      var avaEl = foot.querySelector('.sb-ava');
+      var profileLink = foot.querySelector('a.sb-profile-link');
+      if (nameEl) userName = (nameEl.textContent || '').trim();
+      if (roleEl) userRole = (roleEl.textContent || '').trim();
+      if (avaEl) userInitials = (avaEl.textContent || '').trim();
+      if (profileLink) profileHref = (profileLink.getAttribute('href') || '').trim();
+      foot.innerHTML = '';
+      if (profileHref) {
+        var profileNav = document.createElement('a');
+        profileNav.href = profileHref;
+        profileNav.className = 'sb-profile-link nfp-sb-profile-link';
+        profileNav.innerHTML =
+          '<i class="fas fa-user-circle" style="font-size:18px;opacity:.9" aria-hidden="true"></i>' +
+          '<span style="font-size:12px;font-weight:600">My Profile</span>' +
+          '<i class="fas fa-chevron-right" style="margin-left:auto;font-size:10px;opacity:.6" aria-hidden="true"></i>';
+        foot.appendChild(profileNav);
+      }
+      var powered = document.createElement('div');
+      powered.className = 'nfp-powered-by';
+      powered.innerHTML =
+        '<span class="nfp-powered-by-label">Powered by</span>' +
+        '<img class="nfp-powered-by-logo" src="' + aaneelLogo + '" alt="AaNeel">';
+      foot.appendChild(powered);
+    }
+
+    if (!userName && portalLabel) userName = portalLabel;
+    if (!userInitials && userName) {
+      userInitials = userName.split(/\s+/).map(function (p) { return p.charAt(0); }).join('').slice(0, 2).toUpperCase();
+    }
+    if (!userRole && portalLabel && portalLabel !== userName) userRole = portalLabel;
+
+    var topbar = document.querySelector('.main > .topbar, .topbar');
+    if (!topbar) return;
+
+    topbar.querySelectorAll('.brand-top-left').forEach(function (el) {
+      el.remove();
+    });
+
+    if (topbar.querySelector('.nfp-topbar-end')) return;
+
+    var logoutBtn = null;
+    topbar.querySelectorAll('a.tb-btn, button.tb-btn, a[title], button[title]').forEach(function (el) {
+      if (logoutBtn) return;
+      var title = (el.getAttribute('title') || '') + ' ' + (el.getAttribute('aria-label') || '');
+      var hasIcon = !!el.querySelector('.fa-sign-out-alt, .fa-sign-out, .fa-arrow-right-from-bracket');
+      if (hasIcon || /logout|sign\s*out/i.test(title)) logoutBtn = el;
+    });
+
+    var end = document.createElement('div');
+    end.className = 'nfp-topbar-end';
+
+    var user = document.createElement(profileHref ? 'a' : 'div');
+    user.className = 'nfp-topbar-user';
+    if (profileHref) {
+      user.href = profileHref;
+      user.setAttribute('title', 'My Profile');
+    }
+    user.innerHTML =
+      '<span class="nfp-topbar-user-ava" aria-hidden="true">' + (userInitials || 'U') + '</span>' +
+      '<span class="nfp-topbar-user-meta">' +
+        '<span class="nfp-topbar-user-name">' + (userName || 'User') + '</span>' +
+        (userRole ? '<span class="nfp-topbar-user-role">' + userRole + '</span>' : '') +
+      '</span>';
+    end.appendChild(user);
+
+    // Order: avatar/name -> logout -> EnrollAxis logo
+    if (logoutBtn) {
+      logoutBtn.classList.add('nfp-topbar-logout');
+      end.appendChild(logoutBtn);
+    }
+
+    var product = document.createElement('div');
+    product.className = 'nfp-header-product';
+    product.innerHTML =
+      '<img class="nfp-header-product-logo" src="' + eaLogo + '" alt="EnrollAxis">' +
+      '<p class="nfp-header-product-ver">Version 0.1</p>';
+    end.appendChild(product);
+
+    topbar.appendChild(end);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', run);
+  } else {
+    run();
+  }
+})();
+
+// ═══════════════════════════════════════════════════════
+// PAGE FOOTER (agent onboarding ui-page-footer pattern)
+// Replace green EnrollAxis Inc / contract-renewal bars with
+// the light Last Updated | Copyright footer used in onboarding.
+// ═══════════════════════════════════════════════════════
+(function applyNfpPageFooter() {
+  function isLegacyPortalFooter(el) {
+    if (!el || el.tagName !== 'FOOTER') return false;
+    if (el.classList.contains('ui-page-footer') || el.classList.contains('nfp-page-footer')) return false;
+    if (el.getAttribute('data-nfp-page-footer') === '1') return false;
+    var text = (el.textContent || '').replace(/\s+/g, ' ');
+    var style = (el.getAttribute('style') || '').toLowerCase();
+    var looksGreen =
+      /background\s*:\s*#(0{2}2624|0e4c44|0d0e0e|004d40|0f6a62|002624)/i.test(style) ||
+      /background\s*:\s*#0[0-9a-f]{5}/i.test(style);
+    var looksCopyright =
+      /EnrollAxis,\s*Inc/i.test(text) ||
+      /contract renewal/i.test(text) ||
+      (/Last Updated/i.test(text) && /Copyright/i.test(text));
+    return looksCopyright || (looksGreen && /EnrollAxis/i.test(text));
+  }
+
+  function formatUpdated(raw) {
+    if (!raw) return '05/28/2026';
+    var m = String(raw).match(/(\d{1,2})\D+(\d{1,2})\D+(\d{4})/);
+    if (!m) return '05/28/2026';
+    var mm = ('0' + m[1]).slice(-2);
+    var dd = ('0' + m[2]).slice(-2);
+    return mm + '/' + dd + '/' + m[3];
+  }
+
+  function run() {
+    var footers = Array.prototype.slice.call(document.querySelectorAll('footer'));
+    footers.forEach(function (footer) {
+      if (!isLegacyPortalFooter(footer)) return;
+
+      var text = (footer.textContent || '').replace(/\s+/g, ' ');
+      var dateMatch = text.match(/Last Updated:\s*([0-9]{1,2}[^|]*?[0-9]{4})/i);
+      var updated = formatUpdated(dateMatch && dateMatch[1]);
+
+      footer.removeAttribute('style');
+      footer.className = 'ui-page-footer';
+      footer.setAttribute('data-nfp-page-footer', '1');
+      footer.innerHTML =
+        'Last Updated: ' + updated + ' &nbsp;|&nbsp; Copyright © 2026 EnrollAxis';
+
+      var main = document.querySelector('.main');
+      if (main && !main.contains(footer)) {
+        main.appendChild(footer);
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', run);
+  } else {
+    run();
+  }
+})();
+
+// ═══════════════════════════════════════════════════════
+// GRID DATE NOWRAP (responsive)
+// Mark table/grid cells whose visible text is a date so
+// MM/DD/YYYY stays on one line on small screens.
+// ═══════════════════════════════════════════════════════
+(function applyNfpDateNowrap() {
+  var DATE_TEXT_RE = /^\d{1,2}\/\d{1,2}\/\d{4}(?:\s+\d{1,2}:\d{2}(?::\d{2})?(?:\s*[AP]M)?)?$/i;
+  var STYLE_ID = 'nfp-date-nowrap-style';
+
+  function ensureStyle() {
+    if (document.getElementById(STYLE_ID)) return;
+    var style = document.createElement('style');
+    style.id = STYLE_ID;
+    style.textContent =
+      '.date-nowrap,td.date-nowrap,th.date-nowrap{white-space:nowrap!important}' +
+      '.table-wrap,.table-responsive,.ui-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}';
+    document.head.appendChild(style);
+  }
+
+  function cellText(el) {
+    return String(el.textContent || '')
+      .replace(/\u2060/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function shouldNowrap(el) {
+    if (!el || el.nodeType !== 1) return false;
+    var tag = el.tagName;
+    if (tag !== 'TD' && tag !== 'TH') {
+      if (!(el.closest && el.closest('table, .tbl, .table, [role="grid"], .data-grid'))) return false;
+      if (tag !== 'DIV' && tag !== 'SPAN' && tag !== 'TIME') return false;
+    }
+    var text = cellText(el);
+    if (!text || text.length > 28) return false;
+    return DATE_TEXT_RE.test(text);
+  }
+
+  function ensureScrollParent(el) {
+    var table = el.closest && el.closest('table');
+    if (!table) return;
+    var parent = table.parentElement;
+    if (!parent) return;
+    if (parent.classList.contains('table-wrap') || parent.classList.contains('table-responsive') || parent.classList.contains('ui-table-wrap')) return;
+    var style = window.getComputedStyle ? window.getComputedStyle(parent) : null;
+    var overflowX = style ? style.overflowX : parent.style.overflowX;
+    if (overflowX === 'auto' || overflowX === 'scroll') return;
+    parent.classList.add('table-wrap');
+    if (!parent.style.overflowX) parent.style.overflowX = 'auto';
+  }
+
+  function mark(el) {
+    if (!shouldNowrap(el)) return;
+    if (!el.classList.contains('date-nowrap')) el.classList.add('date-nowrap');
+    if (el.style && el.style.whiteSpace !== 'nowrap') el.style.whiteSpace = 'nowrap';
+    ensureScrollParent(el);
+  }
+
+  function scan(root) {
+    var scope = root && root.querySelectorAll ? root : document;
+    var nodes = scope.querySelectorAll('td, th, table div, table span, table time, [role="grid"] div, [role="grid"] span');
+    for (var i = 0; i < nodes.length; i++) mark(nodes[i]);
+    if (root && root.nodeType === 1 && (root.matches && root.matches('td, th, div, span, time'))) mark(root);
+  }
+
+  function run() {
+    ensureStyle();
+    scan(document);
+
+    if (typeof MutationObserver === 'undefined') return;
+    var obs = new MutationObserver(function (mutations) {
+      for (var i = 0; i < mutations.length; i++) {
+        var m = mutations[i];
+        if (m.type === 'characterData' && m.target && m.target.parentElement) {
+          mark(m.target.parentElement.closest('td, th, div, span, time') || m.target.parentElement);
+          continue;
+        }
+        if (!m.addedNodes) continue;
+        for (var j = 0; j < m.addedNodes.length; j++) {
+          var n = m.addedNodes[j];
+          if (n.nodeType !== 1) continue;
+          scan(n);
+          mark(n);
+        }
+      }
+    });
+    obs.observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', run);
+  } else {
+    run();
+  }
+})();
+

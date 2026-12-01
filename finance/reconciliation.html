@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Reconciliation &amp; Commission Audit | Gold Kidney Finance</title>
+<title>Reconciliation &amp; Commission Audit | EnrollAxis Finance</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-<link rel="stylesheet" href="../assets/nfp.css">
+<link rel="stylesheet" href="../assets/nfp.css?v=nfp-switcher-bg-1">
 <style>
-:root{--sb:#2e7d32}
+
 .tab-btns{display:flex;gap:0;border-bottom:2px solid #e8eaed;margin-bottom:16px}
 .tab-btn{padding:8px 18px;font-size:13px;font-weight:500;color:#5f6368;cursor:pointer;border:none;background:none;border-bottom:2px solid transparent;margin-bottom:-2px;transition:color .15s}
 .tab-btn.active{color:#004d40;border-bottom-color:#004d40;font-weight:600}
@@ -22,12 +22,12 @@
 .ach-r03{background:#fce4ec;color:#880e4f;font-weight:600;font-size:11px;padding:2px 8px;border-radius:10px}
 .signoff-badge{background:#e8f5e9;color:#1b5e20;font-weight:600;font-size:11px;padding:2px 10px;border-radius:10px}
 .signoff-pending{background:#fff8e1;color:#e65100;font-weight:600;font-size:11px;padding:2px 10px;border-radius:10px}
-.unmatched-badge{background:#e3f2fd;color:#0d47a1;font-weight:600;font-size:11px;padding:2px 8px;border-radius:10px}
+.unmatched-badge{background:#e8f5f2;color:#0f6a62;font-weight:600;font-size:11px;padding:2px 8px;border-radius:10px}
 </style>
 </head>
 <body>
 <nav class="sidebar">
-  <div class="sb-brand"><div class="carrier">Gold Kidney Health Plan</div><div class="portal"><i class="fas fa-dollar-sign" style="margin-right:8px;opacity:.8"></i>Finance Portal</div></div>
+  <div class="sb-brand"><div class="carrier">AaNeel Ensure</div><div class="portal"><i class="fas fa-dollar-sign" style="margin-right:8px;opacity:.8"></i>Finance Portal</div></div>
   <div class="sb-nav">
     <a href="dashboard.html"><i class="fas fa-tachometer-alt"></i>Dashboard</a>
     <div class="sb-section">Commission Processing</div>
@@ -60,7 +60,7 @@
 <div class="main">
   <div class="topbar">
     <div class="topbar-left">
-      <div class="brand-top-left" style="font-size:11px;font-weight:700;color:#1a237e;letter-spacing:.5px;margin-bottom:2px"><i class="fas fa-heartbeat" style="margin-right:4px;color:#c62828"></i>GOLD KIDNEY</div>
+      <div class="brand-top-left" style="font-size:11px;font-weight:700;color:#002624;letter-spacing:.5px;margin-bottom:2px"><img src="../assets/brand/enrollaxis-icon.png" alt="" width="13" height="13" style="margin-right:5px;vertical-align:-2px">ENROLLAXIS</div>
       <h4>Post-Payment Reconciliation &amp; Commission Audit</h4>
       <ol class="breadcrumb-bar"><li><a href="dashboard.html">Finance Portal</a></li><li>Reconciliation</li></ol>
     </div>
@@ -75,7 +75,7 @@
 
     <!-- Summary Stats -->
     <div class="row-grid" style="margin-bottom:16px">
-      <div class="col-1"><div class="stat-card"><div class="stat-icon" style="background:#e8f5e9;color:#1b5e20"><i class="fas fa-check-double"></i></div><div><div class="stat-label">Last Recon Report</div><div class="stat-val">REC-2026-05</div><div class="stat-sub text-muted">Generated 05 21,2026</div></div></div></div>
+      <div class="col-1"><div class="stat-card"><div class="stat-icon" style="background:#e8f5e9;color:#1b5e20"><i class="fas fa-check-double"></i></div><div><div class="stat-label">Last Recon Report</div><div class="stat-val">REC-2026-05</div><div class="stat-sub text-muted">Generated 05/21/2026</div></div></div></div>
       <div class="col-1"><div class="stat-card"><div class="stat-icon" style="background:#fff8e1;color:#e65100"><i class="fas fa-exclamation-triangle"></i></div><div><div class="stat-label">Open Discrepancies</div><div class="stat-val" id="openDiscCount">2</div><div class="stat-sub text-muted">Pending Finance review</div></div></div></div>
       <div class="col-1"><div class="stat-card"><div class="stat-icon" style="background:#e8f5e9;color:#1b5e20"><i class="fas fa-check-circle"></i></div><div><div class="stat-label">Resolved (MTD)</div><div class="stat-val">5</div><div class="stat-sub text-muted">Zero unexplained variance</div></div></div></div>
       <div class="col-1"><div class="stat-card"><div class="stat-icon" style="background:#ffebee;color:#c62828"><i class="fas fa-undo-alt"></i></div><div><div class="stat-label">ACH Returns</div><div class="stat-val" id="achReturnCount">2</div><div class="stat-sub text-muted">Pending reconciliation</div></div></div></div>
@@ -252,6 +252,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <div id="toast" style="position:fixed;bottom:24px;right:24px;z-index:9999;min-width:320px;display:none"></div>
+<script src="../assets/nfp-dates.js"></script>
 <script>
 var currentSignoffId = null;
 var currentACHId = null;
@@ -277,7 +278,7 @@ var lineAudit = [
 
 var discrepancies = [
   {id:'DISC-001',report:'REC-2026-05',npn:'6643201',agent:'Angela Torres',approved:459.75,paid:197.00,delta:-262.75,varianceType:'Unexplained Variance',status:'Open',resolutionNotes:''},
-  {id:'DISC-002',report:'REC-2026-05',npn:'9830112',agent:'Thomas Reed',approved:487.50,paid:0,delta:-487.50,varianceType:'Unexplained Variance',status:'Escalated',resolutionNotes:'ACH Return R02 - account closed. Finance Manager notified May 20.'},
+  {id:'DISC-002',report:'REC-2026-05',npn:'9830112',agent:'Thomas Reed',approved:487.50,paid:0,delta:-487.50,varianceType:'Unexplained Variance',status:'Escalated',resolutionNotes:'ACH Return R02 - account closed. Finance Manager notified 05/20/2026.'},
 ];
 
 var achReturns = [
@@ -315,7 +316,7 @@ function renderReports(){
     return '<tr class="'+(r.variance!==0?'disc-row':'')+'">'
       +'<td><code style="font-size:11px">'+r.id+'</code></td>'
       +'<td>'+r.cycle+'</td>'
-      +'<td>'+r.payDate+'</td>'
+      +'<td>'+formatDisplayDate(r.payDate)+'</td>'
       +'<td><code style="font-size:11px">'+r.batch+'</code></td>'
       +'<td>$'+r.approved.toFixed(2)+'</td>'
       +'<td>$'+r.nacha.toFixed(2)+'</td>'
@@ -392,8 +393,8 @@ function renderACHReturns(){
       +'<td style="font-weight:700">$'+a.originalAmt.toFixed(2)+'</td>'
       +'<td><span class="'+codeBadge+'">'+a.returnCode+'</span></td>'
       +'<td style="font-size:12px">'+a.returnReason+'</td>'
-      +'<td>'+a.returnDate+'</td>'
-      +'<td>'+(a.producerNotified?'<span class="bdg b-green" style="font-size:10px"><i class="fas fa-check" style="margin-right:2px"></i>'+a.notifiedDate+'</span>':'<span class="bdg b-red" style="font-size:10px">Not Notified</span>')+'</td>'
+      +'<td>'+formatDisplayDate(a.returnDate)+'</td>'
+      +'<td>'+(a.producerNotified?'<span class="bdg b-green" style="font-size:10px"><i class="fas fa-check" style="margin-right:2px"></i>'+formatDisplayDate(a.notifiedDate)+'</span>':'<span class="bdg b-red" style="font-size:10px">Not Notified</span>')+'</td>'
       +'<td>'+discStatusBadge(a.status)+'</td>'
       +'<td><div class="dflex g8">'
       +'<button class="btn-ol btn-sm" onclick="openACHDetail(\''+a.id+'\')"><i class="fas fa-eye"></i>View</button>'
@@ -461,12 +462,12 @@ function openSignoff(id){
   document.getElementById('signoffTitle').innerHTML = '<i class="fas fa-signature" style="color:#1b5e20;margin-right:8px"></i>Finance Sign-Off - '+r.id;
   document.getElementById('signoffBody').innerHTML =
     '<div style="background:#e8f5e9;border-radius:8px;padding:12px 14px;margin-bottom:14px;font-size:13px">'
-    +'<strong>'+r.cycle+'</strong> | Payment Date: '+r.payDate+' | Batch: <code>'+r.batch+'</code><br>'
+    +'<strong>'+r.cycle+'</strong> | Payment Date: '+formatDisplayDate(r.payDate)+' | Batch: <code>'+r.batch+'</code><br>'
     +'Approved: $'+r.approved.toFixed(2)+' | NACHA: $'+r.nacha.toFixed(2)+' | Bank: '+(r.bank!==null?'$'+r.bank.toFixed(2):'Pending')
     +'<br>Variance: <strong style="color:'+(r.variance===0?'#1b5e20':'#c62828')+'">$'+r.variance.toFixed(2)+'</strong> | Discrepancies: '+r.discCount+'</div>'
     +'<div class="al-info mb16"><i class="fas fa-shield-alt" style="flex-shrink:0"></i><span>By signing off, you confirm that all commission payments for this cycle have been reconciled, all discrepancies resolved, and the report is accurate. This action is <strong>captured in the audit trail</strong> and cannot be undone.</span></div>'
     +'<div class="fg"><label>Sign-Off By</label><input type="text" value="David Park (Finance Admin)" class="field-ro" readonly></div>'
-    +'<div class="fg"><label>Sign-Off Date</label><input type="text" value="'+new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'})+'" class="field-ro" readonly></div>';
+    +'<div class="fg"><label>Sign-Off Date</label><input type="text" value="'+new Date().toLocaleDateString('en-US',{month:'2-digit',day:'2-digit',year:'numeric'})+'" class="field-ro" readonly></div>';
   showModal('signoffModal');
 }
 function confirmSignoff(){
@@ -493,10 +494,10 @@ function openACHDetail(id, reconcileMode){
     +'<div class="row-grid" style="gap:8px;margin-bottom:12px">'
     +'<div class="col-1"><div style="font-size:11px;color:#5f6368">Return Code</div><div style="font-weight:700;color:#c62828">'+a.returnCode+'</div></div>'
     +'<div class="col-1"><div style="font-size:11px;color:#5f6368">Return Reason</div><div style="font-weight:600">'+a.returnReason+'</div></div>'
-    +'<div class="col-1"><div style="font-size:11px;color:#5f6368">Return Date</div><div style="font-weight:600">'+a.returnDate+'</div></div>'
+    +'<div class="col-1"><div style="font-size:11px;color:#5f6368">Return Date</div><div style="font-weight:600">'+formatDisplayDate(a.returnDate)+'</div></div>'
     +'</div>'
     +'<div class="fg"><label>Notes / Exception Log</label><textarea rows="3" class="field-ro" readonly>'+a.notes+'</textarea></div>'
-    +'<div style="margin-top:8px;font-size:12px;color:#5f6368"><strong>Producer Notified:</strong> '+(a.producerNotified?'<span style="color:#1b5e20;font-weight:600">Yes ('+a.notifiedDate+')</span>':'<span style="color:#c62828;font-weight:600">No</span>')+' &nbsp;|&nbsp; <strong>Status:</strong> '+discStatusBadge(a.status)+'</div>'
+    +'<div style="margin-top:8px;font-size:12px;color:#5f6368"><strong>Producer Notified:</strong> '+(a.producerNotified?'<span style="color:#1b5e20;font-weight:600">Yes ('+formatDisplayDate(a.notifiedDate)+')</span>':'<span style="color:#c62828;font-weight:600">No</span>')+' &nbsp;|&nbsp; <strong>Status:</strong> '+discStatusBadge(a.status)+'</div>'
     +(a.status==='Pending Reconciliation'?'<div class="al-warn" style="margin-top:12px"><i class="fas fa-exclamation-triangle" style="flex-shrink:0"></i><span>Returned amount must be reconciled. The exception is logged. Once reconciled, the payment record is updated and the agent ledger reflects the return.</span></div>':'');
   document.getElementById('achReconcileBtn').style.display = a.status==='Pending Reconciliation'?'inline-flex':'none';
   showModal('achDetailModal');
@@ -553,12 +554,12 @@ function openReconDetail(id){
   document.getElementById('reconDetailBody').innerHTML=
     '<div class="row-grid" style="gap:8px;margin-bottom:14px">'
     +'<div class="col-1"><div style="font-size:11px;color:#5f6368">Payment Cycle</div><div style="font-weight:600">'+r.cycle+'</div></div>'
-    +'<div class="col-1"><div style="font-size:11px;color:#5f6368">Payment Date</div><div style="font-weight:600">'+r.payDate+'</div></div>'
+    +'<div class="col-1"><div style="font-size:11px;color:#5f6368">Payment Date</div><div style="font-weight:600">'+formatDisplayDate(r.payDate)+'</div></div>'
     +'<div class="col-1"><div style="font-size:11px;color:#5f6368">Batch ID</div><div style="font-weight:600"><code>'+r.batch+'</code></div></div>'
     +'</div>'
     +'<div class="row-grid" style="gap:8px;margin-bottom:14px">'
     +'<div class="col-1" style="background:#e8f5e9;border-radius:8px;padding:10px;border:1px solid #a5d6a7"><div style="font-size:11px;color:#5f6368">Total Approved</div><div style="font-weight:700;font-size:16px;color:#1b5e20">$'+r.approved.toFixed(2)+'</div></div>'
-    +'<div class="col-1" style="background:#e3f2fd;border-radius:8px;padding:10px;border:1px solid #90caf9"><div style="font-size:11px;color:#5f6368">NACHA File Total</div><div style="font-weight:700;font-size:16px;color:#0d47a1">$'+r.nacha.toFixed(2)+'</div></div>'
+    +'<div class="col-1" style="background:#e8f5f2;border-radius:8px;padding:10px;border:1px solid #a6dace"><div style="font-size:11px;color:#5f6368">NACHA File Total</div><div style="font-weight:700;font-size:16px;color:#0f6a62">$'+r.nacha.toFixed(2)+'</div></div>'
     +'<div class="col-1" style="'+(r.bank!==null?'background:#e8f5e9;border:1px solid #a5d6a7':'background:#f5f5f5;border:1px solid #e0e0e0')+';border-radius:8px;padding:10px"><div style="font-size:11px;color:#5f6368">Bank Confirmed</div><div style="font-weight:700;font-size:16px;color:'+(r.bank!==null?'#1b5e20':'#9e9e9e')+'">'+(r.bank!==null?'$'+r.bank.toFixed(2):'Pending')+'</div></div>'
     +'<div class="col-1" style="'+(r.variance===0?'background:#e8f5e9;border:1px solid #a5d6a7':'background:#ffebee;border:1px solid #ef9a9a')+';border-radius:8px;padding:10px"><div style="font-size:11px;color:#5f6368">Variance</div><div style="font-weight:700;font-size:16px;color:'+(r.variance===0?'#1b5e20':'#c62828')+'">$'+r.variance.toFixed(2)+'</div></div>'
     +'</div>'
@@ -586,7 +587,7 @@ function closeModal(id){ document.getElementById(id).style.display='none'; }
 function showToast(msg, type){
   type=type||'info';
   var t=document.getElementById('toast');
-  var c={'success':'#1b5e20','warn':'#e65100','info':'#0d47a1','error':'#c62828'};
+  var c={'success':'#1b5e20','warn':'#e65100','info':'#0f6a62','error':'#c62828'};
   t.innerHTML='<div style="background:#fff;border-left:4px solid '+c[type]+';border-radius:8px;padding:12px 16px;box-shadow:0 4px 20px rgba(0,0,0,.18);font-size:13.5px">'+msg+'</div>';
   t.style.display='block'; setTimeout(function(){t.style.display='none';},5000);
 }
@@ -594,11 +595,11 @@ function showToast(msg, type){
 document.querySelectorAll('.modal-overlay').forEach(function(o){o.addEventListener('click',function(e){ if(e.target===this) this.style.display='none'; });});
 renderReports(); renderLineItems(lineAudit); renderDisc(); renderACHReturns(); renderUnmatched();
 </script>
-<footer style="background:#1a237e;color:#fff;text-align:center;padding:16px 24px;font-size:12px;margin-top:32px">
-  <div style="font-weight:700;margin-bottom:4px">Gold Kidney Health Plan, Inc.&reg;</div>
-  <div style="opacity:.85;margin-bottom:4px">Enrollment in Gold Kidney Health Plan depends on contract renewal.</div>
-  <div style="opacity:.7">Last Updated: 06 08,2026 &nbsp;|&nbsp; Copyright &copy; 2026 Gold Kidney Health Plan</div>
+<footer style="background:#002624;color:#fff;text-align:center;padding:16px 24px;font-size:12px;margin-top:32px">
+  <div style="font-weight:700;margin-bottom:4px">EnrollAxis, Inc.&reg;</div>
+  <div style="opacity:.85;margin-bottom:4px">Enrollment in EnrollAxis depends on contract renewal.</div>
+  <div style="opacity:.7">Last Updated: 06/08/2026 &nbsp;|&nbsp; Copyright &copy; 2026 EnrollAxis</div>
 </footer>
-<script src="../assets/nfp-actions.js"></script>
+<script src="../assets/nfp-actions.js?v=nfp-switcher-bg-1"></script>
 </body>
 </html>

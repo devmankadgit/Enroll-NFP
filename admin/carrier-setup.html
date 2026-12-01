@@ -2,15 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Carrier Profile Management | Gold Kidney Admin</title>
+<title>Carrier Profile Management | EnrollAxis Admin</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-<link rel="stylesheet" href="../assets/nfp.css">
-<style>:root{--sb:#1a237e} .modal-overlay.open{display:flex}</style>
+<link rel="stylesheet" href="../assets/nfp.css?v=nfp-switcher-bg-1">
+<style>} .modal-overlay.open{display:flex}</style>
 </head>
 <body>
 <nav class="sidebar">
-  <div class="sb-brand"><div class="carrier">Gold Kidney Health Plan</div><div class="portal"><i class="fas fa-shield-alt" style="margin-right:8px;opacity:.8"></i>Payer Admin User</div></div>
+  <div class="sb-brand"><div class="carrier">AaNeel Ensure</div><div class="portal"><i class="fas fa-shield-alt" style="margin-right:8px;opacity:.8"></i>Payer Admin User</div></div>
   <div class="sb-nav">
     <a href="dashboard.html"><i class="fas fa-tachometer-alt"></i>Dashboard</a>
     <div class="sb-section">Agent &amp; Producer</div>
@@ -55,7 +55,7 @@
 <div class="main">
   <div class="topbar">
     <div class="topbar-left">
-      <div class="brand-top-left" style="font-size:11px;font-weight:700;color:#1a237e;letter-spacing:.5px;margin-bottom:2px"><i class="fas fa-heartbeat" style="margin-right:4px;color:#c62828"></i>GOLD KIDNEY</div>
+      <div class="brand-top-left" style="font-size:11px;font-weight:700;color:#002624;letter-spacing:.5px;margin-bottom:2px"><img src="../assets/brand/enrollaxis-icon.png" alt="" width="13" height="13" style="margin-right:5px;vertical-align:-2px">ENROLLAXIS</div>
       <h4>Carrier Profile Management</h4>
       <ol class="breadcrumb-bar"><li><a href="dashboard.html">Dashboard</a></li><li><i class="fas fa-chevron-right" style="font-size:9px;margin:0 4px"></i></li><li>Carrier Profile Management</li></ol>
     </div>
@@ -65,12 +65,12 @@
   <div class="page">
     <!-- Carrier Summary -->
     <div class="card mb16">
-      <div class="card-hdr"><h5><i class="fas fa-hospital" style="margin-right:8px;color:#1a237e"></i>Carrier Summary</h5><button class="btn-ol btn-sm" onclick="exportTableToExcel('tblExport1','carrier-setup_Table1')"><i class="fas fa-file-excel" style="margin-right:4px;color:#1b5e20"></i>Export to Excel</button></div>
+      <div class="card-hdr"><h5><i class="fas fa-hospital" style="margin-right:8px;color:#002624"></i>Carrier Summary</h5><button class="btn-ol btn-sm" onclick="exportTableToExcel('tblExport1','carrier-setup_Table1')"><i class="fas fa-file-excel" style="margin-right:4px;color:#1b5e20"></i>Export to Excel</button></div>
       <div class="table-wrap">
         <table class="tbl" id="tblExport1">
           <thead><tr><th>Carrier Name</th><th>Carrier ID</th><th>Products/Plans</th><th>States</th><th>Status</th><th>Carrier Admin</th><th>Actions</th></tr></thead>
           <tbody>
-            <tr><td><strong>Gold Kidney Health Plan</strong></td><td>EAHP-001</td><td>12</td><td>FL, TX, CA, NY</td><td><span class="badge bg-success">Active</span></td><td>Sandra Adams</td><td><button class="btn-ol btn-sm" onclick="configureCarrier('Gold Kidney Health Plan')"><i class="fas fa-cog"></i> Configure</button></td></tr>
+            <tr><td><strong>AaNeel Ensure</strong></td><td>EAHP-001</td><td>12</td><td>FL, TX, CA, NY</td><td><span class="badge bg-success">Active</span></td><td>Sandra Adams</td><td><button class="btn-ol btn-sm" onclick="configureCarrier('AaNeel Ensure')"><i class="fas fa-cog"></i> Configure</button></td></tr>
           </tbody>
         </table>
       </div>
@@ -98,18 +98,18 @@
         <table class="tbl" id="plansTable">
           <thead><tr><th>CMS Contract</th><th>PBP ID</th><th>Plan Name</th><th>Plan Type</th><th>Plan Year</th><th>Service Area</th><th>Effective Date</th><th>Term Date</th><th>Enrollment</th><th>Status</th><th>Actions</th></tr></thead>
           <tbody id="plansBody">
-            <tr data-contract="H1234" data-year="2026" data-status="Active"><td>H1234</td><td>001</td><td><strong>Gold Kidney Premier (HMO)</strong></td><td><span class="bdg b-blue">HMO</span></td><td>2026</td><td>FL, TX, CA, NY</td><td>01 01,2026</td><td>12 31,2026</td><td>1,842</td><td><span class="badge bg-success">Active</span></td><td><div class="dflex g8"><button class="btn-ol btn-sm" onclick="viewPlanDetail('H1234-001','2026')" title="View"><i class="fas fa-eye"></i></button><button class="btn-ol btn-sm" onclick="editPlan('H1234-001','2026')" title="Edit"><i class="fas fa-edit"></i></button></div></td></tr>
-            <tr data-contract="H1234" data-year="2026" data-status="Active"><td>H1234</td><td>002</td><td><strong>Gold Kidney Select (HMO-POS)</strong></td><td><span class="bdg b-teal">HMO-POS</span></td><td>2026</td><td>FL, CA</td><td>01 01,2026</td><td>12 31,2026</td><td>956</td><td><span class="badge bg-success">Active</span></td><td><div class="dflex g8"><button class="btn-ol btn-sm" onclick="viewPlanDetail('H1234-002','2026')" title="View"><i class="fas fa-eye"></i></button><button class="btn-ol btn-sm" onclick="editPlan('H1234-002','2026')" title="Edit"><i class="fas fa-edit"></i></button></div></td></tr>
-            <tr data-contract="H1234" data-year="2026" data-status="Active"><td>H1234</td><td>003</td><td><strong>Gold Kidney Essential (PPO)</strong></td><td><span class="bdg b-amber">PPO</span></td><td>2026</td><td>TX, NY</td><td>01 01,2026</td><td>12 31,2026</td><td>624</td><td><span class="badge bg-success">Active</span></td><td><div class="dflex g8"><button class="btn-ol btn-sm" onclick="viewPlanDetail('H1234-003','2026')" title="View"><i class="fas fa-eye"></i></button><button class="btn-ol btn-sm" onclick="editPlan('H1234-003','2026')" title="Edit"><i class="fas fa-edit"></i></button></div></td></tr>
-            <tr data-contract="H1234" data-year="2026" data-status="Active"><td>H1234</td><td>004</td><td><strong>Gold Kidney Value (HMO)</strong></td><td><span class="bdg b-blue">HMO</span></td><td>2026</td><td>FL</td><td>01 01,2026</td><td>12 31,2026</td><td>413</td><td><span class="badge bg-success">Active</span></td><td><div class="dflex g8"><button class="btn-ol btn-sm" onclick="viewPlanDetail('H1234-004','2026')" title="View"><i class="fas fa-eye"></i></button><button class="btn-ol btn-sm" onclick="editPlan('H1234-004','2026')" title="Edit"><i class="fas fa-edit"></i></button></div></td></tr>
-            <tr data-contract="H1235" data-year="2026" data-status="Active"><td>H1235</td><td>001</td><td><strong>Gold Kidney Dual Complete (D-SNP)</strong></td><td><span class="bdg b-purple">D-SNP</span></td><td>2026</td><td>FL</td><td>01 01,2026</td><td>12 31,2026</td><td>287</td><td><span class="badge bg-success">Active</span></td><td><div class="dflex g8"><button class="btn-ol btn-sm" onclick="viewPlanDetail('H1235-001','2026')" title="View"><i class="fas fa-eye"></i></button><button class="btn-ol btn-sm" onclick="editPlan('H1235-001','2026')" title="Edit"><i class="fas fa-edit"></i></button></div></td></tr>
-            <tr data-contract="H1235" data-year="2026" data-status="Active"><td>H1235</td><td>002</td><td><strong>Gold Kidney Dual Plus (D-SNP)</strong></td><td><span class="bdg b-purple">D-SNP</span></td><td>2026</td><td>CA</td><td>01 01,2026</td><td>12 31,2026</td><td>196</td><td><span class="badge bg-success">Active</span></td><td><div class="dflex g8"><button class="btn-ol btn-sm" onclick="viewPlanDetail('H1235-002','2026')" title="View"><i class="fas fa-eye"></i></button><button class="btn-ol btn-sm" onclick="editPlan('H1235-002','2026')" title="Edit"><i class="fas fa-edit"></i></button></div></td></tr>
-            <tr data-contract="H1234" data-year="2025" data-status="Expired"><td>H1234</td><td>001</td><td><strong>Gold Kidney Premier (HMO)</strong></td><td><span class="bdg b-blue">HMO</span></td><td>2025</td><td>FL, TX, CA, NY</td><td>01 01,2025</td><td>12 31,2025</td><td>1,650</td><td><span class="badge bg-secondary">Expired</span></td><td><div class="dflex g8"><button class="btn-ol btn-sm" onclick="viewPlanDetail('H1234-001','2025')" title="View"><i class="fas fa-eye"></i></button></div></td></tr>
-            <tr data-contract="H1234" data-year="2025" data-status="Expired"><td>H1234</td><td>002</td><td><strong>Gold Kidney Select (HMO-POS)</strong></td><td><span class="bdg b-teal">HMO-POS</span></td><td>2025</td><td>FL, CA</td><td>01 01,2025</td><td>12 31,2025</td><td>870</td><td><span class="badge bg-secondary">Expired</span></td><td><div class="dflex g8"><button class="btn-ol btn-sm" onclick="viewPlanDetail('H1234-002','2025')" title="View"><i class="fas fa-eye"></i></button></div></td></tr>
-            <tr data-contract="H1234" data-year="2025" data-status="Expired"><td>H1234</td><td>003</td><td><strong>Gold Kidney Essential (PPO)</strong></td><td><span class="bdg b-amber">PPO</span></td><td>2025</td><td>TX, NY</td><td>01 01,2025</td><td>12 31,2025</td><td>540</td><td><span class="badge bg-secondary">Expired</span></td><td><div class="dflex g8"><button class="btn-ol btn-sm" onclick="viewPlanDetail('H1234-003','2025')" title="View"><i class="fas fa-eye"></i></button></div></td></tr>
-            <tr data-contract="H1235" data-year="2025" data-status="Expired"><td>H1235</td><td>001</td><td><strong>Gold Kidney Dual Complete (D-SNP)</strong></td><td><span class="bdg b-purple">D-SNP</span></td><td>2025</td><td>FL</td><td>01 01,2025</td><td>12 31,2025</td><td>215</td><td><span class="badge bg-secondary">Expired</span></td><td><div class="dflex g8"><button class="btn-ol btn-sm" onclick="viewPlanDetail('H1235-001','2025')" title="View"><i class="fas fa-eye"></i></button></div></td></tr>
-            <tr data-contract="H1234" data-year="2027" data-status="Pending"><td>H1234</td><td>001</td><td><strong>Gold Kidney Premier (HMO)</strong></td><td><span class="bdg b-blue">HMO</span></td><td>2027</td><td>FL, TX, CA, NY, GA</td><td>01 01,2027</td><td>12 31,2027</td><td>—</td><td><span class="badge bg-warning text-dark">Pending CMS</span></td><td><div class="dflex g8"><button class="btn-ol btn-sm" onclick="viewPlanDetail('H1234-001','2027')" title="View"><i class="fas fa-eye"></i></button><button class="btn-ol btn-sm" onclick="editPlan('H1234-001','2027')" title="Edit"><i class="fas fa-edit"></i></button></div></td></tr>
-            <tr data-contract="H1234" data-year="2027" data-status="Pending"><td>H1234</td><td>002</td><td><strong>Gold Kidney Select (HMO-POS)</strong></td><td><span class="bdg b-teal">HMO-POS</span></td><td>2027</td><td>FL, CA</td><td>01 01,2027</td><td>12 31,2027</td><td>—</td><td><span class="badge bg-warning text-dark">Pending CMS</span></td><td><div class="dflex g8"><button class="btn-ol btn-sm" onclick="viewPlanDetail('H1234-002','2027')" title="View"><i class="fas fa-eye"></i></button><button class="btn-ol btn-sm" onclick="editPlan('H1234-002','2027')" title="Edit"><i class="fas fa-edit"></i></button></div></td></tr>
+            <tr data-contract="H1234" data-year="2026" data-status="Active"><td>H1234</td><td>001</td><td><strong>AaNeel Ensure Premier (HMO)</strong></td><td><span class="bdg b-blue">HMO</span></td><td>2026</td><td>FL, TX, CA, NY</td><td>01/01/2026</td><td>12/31/2026</td><td>1,842</td><td><span class="badge bg-success">Active</span></td><td><div class="dflex g8"><button class="btn-ol btn-sm" onclick="viewPlanDetail('H1234-001','2026')" title="View"><i class="fas fa-eye"></i></button><button class="btn-ol btn-sm" onclick="editPlan('H1234-001','2026')" title="Edit"><i class="fas fa-edit"></i></button></div></td></tr>
+            <tr data-contract="H1234" data-year="2026" data-status="Active"><td>H1234</td><td>002</td><td><strong>AaNeel Ensure Select (HMO-POS)</strong></td><td><span class="bdg b-teal">HMO-POS</span></td><td>2026</td><td>FL, CA</td><td>01/01/2026</td><td>12/31/2026</td><td>956</td><td><span class="badge bg-success">Active</span></td><td><div class="dflex g8"><button class="btn-ol btn-sm" onclick="viewPlanDetail('H1234-002','2026')" title="View"><i class="fas fa-eye"></i></button><button class="btn-ol btn-sm" onclick="editPlan('H1234-002','2026')" title="Edit"><i class="fas fa-edit"></i></button></div></td></tr>
+            <tr data-contract="H1234" data-year="2026" data-status="Active"><td>H1234</td><td>003</td><td><strong>AaNeel Ensure Essential (PPO)</strong></td><td><span class="bdg b-amber">PPO</span></td><td>2026</td><td>TX, NY</td><td>01/01/2026</td><td>12/31/2026</td><td>624</td><td><span class="badge bg-success">Active</span></td><td><div class="dflex g8"><button class="btn-ol btn-sm" onclick="viewPlanDetail('H1234-003','2026')" title="View"><i class="fas fa-eye"></i></button><button class="btn-ol btn-sm" onclick="editPlan('H1234-003','2026')" title="Edit"><i class="fas fa-edit"></i></button></div></td></tr>
+            <tr data-contract="H1234" data-year="2026" data-status="Active"><td>H1234</td><td>004</td><td><strong>AaNeel Ensure Value (HMO)</strong></td><td><span class="bdg b-blue">HMO</span></td><td>2026</td><td>FL</td><td>01/01/2026</td><td>12/31/2026</td><td>413</td><td><span class="badge bg-success">Active</span></td><td><div class="dflex g8"><button class="btn-ol btn-sm" onclick="viewPlanDetail('H1234-004','2026')" title="View"><i class="fas fa-eye"></i></button><button class="btn-ol btn-sm" onclick="editPlan('H1234-004','2026')" title="Edit"><i class="fas fa-edit"></i></button></div></td></tr>
+            <tr data-contract="H1235" data-year="2026" data-status="Active"><td>H1235</td><td>001</td><td><strong>AaNeel Ensure Dual Complete (D-SNP)</strong></td><td><span class="bdg b-purple">D-SNP</span></td><td>2026</td><td>FL</td><td>01/01/2026</td><td>12/31/2026</td><td>287</td><td><span class="badge bg-success">Active</span></td><td><div class="dflex g8"><button class="btn-ol btn-sm" onclick="viewPlanDetail('H1235-001','2026')" title="View"><i class="fas fa-eye"></i></button><button class="btn-ol btn-sm" onclick="editPlan('H1235-001','2026')" title="Edit"><i class="fas fa-edit"></i></button></div></td></tr>
+            <tr data-contract="H1235" data-year="2026" data-status="Active"><td>H1235</td><td>002</td><td><strong>AaNeel Ensure Dual Plus (D-SNP)</strong></td><td><span class="bdg b-purple">D-SNP</span></td><td>2026</td><td>CA</td><td>01/01/2026</td><td>12/31/2026</td><td>196</td><td><span class="badge bg-success">Active</span></td><td><div class="dflex g8"><button class="btn-ol btn-sm" onclick="viewPlanDetail('H1235-002','2026')" title="View"><i class="fas fa-eye"></i></button><button class="btn-ol btn-sm" onclick="editPlan('H1235-002','2026')" title="Edit"><i class="fas fa-edit"></i></button></div></td></tr>
+            <tr data-contract="H1234" data-year="2025" data-status="Expired"><td>H1234</td><td>001</td><td><strong>AaNeel Ensure Premier (HMO)</strong></td><td><span class="bdg b-blue">HMO</span></td><td>2025</td><td>FL, TX, CA, NY</td><td>01/01/2025</td><td>12/31/2025</td><td>1,650</td><td><span class="badge bg-secondary">Expired</span></td><td><div class="dflex g8"><button class="btn-ol btn-sm" onclick="viewPlanDetail('H1234-001','2025')" title="View"><i class="fas fa-eye"></i></button></div></td></tr>
+            <tr data-contract="H1234" data-year="2025" data-status="Expired"><td>H1234</td><td>002</td><td><strong>AaNeel Ensure Select (HMO-POS)</strong></td><td><span class="bdg b-teal">HMO-POS</span></td><td>2025</td><td>FL, CA</td><td>01/01/2025</td><td>12/31/2025</td><td>870</td><td><span class="badge bg-secondary">Expired</span></td><td><div class="dflex g8"><button class="btn-ol btn-sm" onclick="viewPlanDetail('H1234-002','2025')" title="View"><i class="fas fa-eye"></i></button></div></td></tr>
+            <tr data-contract="H1234" data-year="2025" data-status="Expired"><td>H1234</td><td>003</td><td><strong>AaNeel Ensure Essential (PPO)</strong></td><td><span class="bdg b-amber">PPO</span></td><td>2025</td><td>TX, NY</td><td>01/01/2025</td><td>12/31/2025</td><td>540</td><td><span class="badge bg-secondary">Expired</span></td><td><div class="dflex g8"><button class="btn-ol btn-sm" onclick="viewPlanDetail('H1234-003','2025')" title="View"><i class="fas fa-eye"></i></button></div></td></tr>
+            <tr data-contract="H1235" data-year="2025" data-status="Expired"><td>H1235</td><td>001</td><td><strong>AaNeel Ensure Dual Complete (D-SNP)</strong></td><td><span class="bdg b-purple">D-SNP</span></td><td>2025</td><td>FL</td><td>01/01/2025</td><td>12/31/2025</td><td>215</td><td><span class="badge bg-secondary">Expired</span></td><td><div class="dflex g8"><button class="btn-ol btn-sm" onclick="viewPlanDetail('H1235-001','2025')" title="View"><i class="fas fa-eye"></i></button></div></td></tr>
+            <tr data-contract="H1234" data-year="2027" data-status="Pending"><td>H1234</td><td>001</td><td><strong>AaNeel Ensure Premier (HMO)</strong></td><td><span class="bdg b-blue">HMO</span></td><td>2027</td><td>FL, TX, CA, NY, GA</td><td>01/01/2027</td><td>12/31/2027</td><td>—</td><td><span class="badge bg-warning text-dark">Pending CMS</span></td><td><div class="dflex g8"><button class="btn-ol btn-sm" onclick="viewPlanDetail('H1234-001','2027')" title="View"><i class="fas fa-eye"></i></button><button class="btn-ol btn-sm" onclick="editPlan('H1234-001','2027')" title="Edit"><i class="fas fa-edit"></i></button></div></td></tr>
+            <tr data-contract="H1234" data-year="2027" data-status="Pending"><td>H1234</td><td>002</td><td><strong>AaNeel Ensure Select (HMO-POS)</strong></td><td><span class="bdg b-teal">HMO-POS</span></td><td>2027</td><td>FL, CA</td><td>01/01/2027</td><td>12/31/2027</td><td>—</td><td><span class="badge bg-warning text-dark">Pending CMS</span></td><td><div class="dflex g8"><button class="btn-ol btn-sm" onclick="viewPlanDetail('H1234-002','2027')" title="View"><i class="fas fa-eye"></i></button><button class="btn-ol btn-sm" onclick="editPlan('H1234-002','2027')" title="Edit"><i class="fas fa-edit"></i></button></div></td></tr>
           </tbody>
         </table>
       </div>
@@ -117,14 +117,14 @@
 
     <!-- Carrier Detail -->
     <div class="card mb16">
-      <div class="card-hdr"><h5><i class="fas fa-id-card" style="margin-right:8px;color:#1a237e"></i>Carrier Profile &mdash; Gold Kidney Health Plan</h5><div class="dflex g8"><button class="btn-pr btn-sm" onclick="saveCarrier('Gold Kidney Health Plan')"><i class="fas fa-save"></i>Save</button></div></div>
+      <div class="card-hdr"><h5><i class="fas fa-id-card" style="margin-right:8px;color:#002624"></i>Carrier Profile - AaNeel Ensure</h5><div class="dflex g8"><button class="btn-pr btn-sm" onclick="saveCarrier('AaNeel Ensure')"><i class="fas fa-save"></i>Save</button></div></div>
       <div class="card-body">
         <div class="row-grid">
           <div class="col-2">
-            <div class="mb-3"><label class="form-label">Legal Name</label><input type="text" class="form-control" value="Gold Kidney Health Plan, Inc."></div>
+            <div class="mb-3"><label class="form-label">Legal Name</label><input type="text" class="form-control" value="AaNeel Ensure, Inc."></div>
             <div class="mb-3"><label class="form-label">Carrier ID</label><input type="text" class="form-control" value="EAHP-001" readonly></div>
             <div class="mb-3"><label class="form-label">CMS Contract Number(s)</label><input type="text" class="form-control" value="H1234, H1235"></div>
-            <div class="mb-3"><label class="form-label">Contact Email</label><input type="email" class="form-control" value="ops@enrollaxis.com"></div>
+            <div class="mb-3"><label class="form-label">Contact Email</label><input type="email" class="form-control" value="ops@aaneel.com"></div>
             <div class="mb-3"><label class="form-label">Contact Phone</label><input type="tel" class="form-control" value="(800) 555-0100"></div>
           </div>
           <div class="col-2">
@@ -150,7 +150,7 @@
 <div id="onboardModal" class="modal-overlay">
   <div class="modal-box" style="max-width:660px;max-height:90vh;overflow-y:auto">
     <div class="modal-hdr">
-      <h6 style="margin:0;font-weight:700;color:#1a237e"><i class="fas fa-plus-circle" style="margin-right:8px"></i>Onboard New Carrier</h6>
+      <h6 style="margin:0;font-weight:700;color:#002624"><i class="fas fa-plus-circle" style="margin-right:8px"></i>Onboard New Carrier</h6>
       <button onclick="document.getElementById('onboardModal').classList.remove('open')" style="border:none;background:none;font-size:20px;cursor:pointer">&times;</button>
     </div>
     <div id="onboardErr" style="display:none;background:#ffebee;border:1px solid #ef9a9a;border-radius:8px;padding:12px 14px;margin:12px 20px 0;font-size:12.5px;color:#b71c1c;display:none;align-items:flex-start;gap:8px"></div>
@@ -166,7 +166,7 @@
       <div class="form-row"><div class="fg" style="flex:2"><label>Notes</label><textarea id="obNotes" rows="2" style="width:100%;border:1px solid #ddd;border-radius:6px;padding:8px;font-size:13px" placeholder="Any special onboarding requirements..."></textarea></div></div>
     </div>
     <div class="modal-foot" style="justify-content:space-between">
-      <button class="btn-ol btn-sm" onclick="prefillOnboard()" style="color:#1a237e"><i class="fas fa-magic"></i> Prefill</button>
+      <button class="btn-ol btn-sm" onclick="prefillOnboard()" style="color:#002624"><i class="fas fa-magic"></i> Prefill</button>
       <div class="dflex g8">
         <button class="btn-ol" onclick="document.getElementById('onboardModal').classList.remove('open')">Cancel</button>
         <button class="btn-pr" onclick="saveOnboard()"><i class="fas fa-rocket"></i>Start Onboarding</button>
@@ -179,7 +179,7 @@
 <div id="configModal" class="modal-overlay">
   <div class="modal-box" style="max-width:700px;max-height:90vh;overflow-y:auto">
     <div class="modal-hdr">
-      <h6 id="configTitle" style="margin:0;font-weight:700;color:#1a237e"><i class="fas fa-cog" style="margin-right:8px"></i>Configure Carrier</h6>
+      <h6 id="configTitle" style="margin:0;font-weight:700;color:#002624"><i class="fas fa-cog" style="margin-right:8px"></i>Configure Carrier</h6>
       <button onclick="document.getElementById('configModal').classList.remove('open')" style="border:none;background:none;font-size:20px;cursor:pointer">&times;</button>
     </div>
     <div class="modal-body" style="padding:20px" id="configBody"></div>
@@ -194,7 +194,7 @@
 <div id="setupModal" class="modal-overlay">
   <div class="modal-box" style="max-width:680px;max-height:90vh;overflow-y:auto">
     <div class="modal-hdr">
-      <h6 id="setupTitle" style="margin:0;font-weight:700;color:#1a237e"><i class="fas fa-tasks" style="margin-right:8px"></i>Onboarding Setup</h6>
+      <h6 id="setupTitle" style="margin:0;font-weight:700;color:#002624"><i class="fas fa-tasks" style="margin-right:8px"></i>Onboarding Setup</h6>
       <button onclick="document.getElementById('setupModal').classList.remove('open')" style="border:none;background:none;font-size:20px;cursor:pointer">&times;</button>
     </div>
     <div class="modal-body" style="padding:20px" id="setupBody"></div>
@@ -207,14 +207,14 @@
 
 <div id="toast" style="position:fixed;bottom:24px;right:24px;z-index:9999;min-width:320px;display:none"></div>
 <!-- Footer -->
-<footer style="background:#1a237e;color:#fff;text-align:center;padding:16px 24px;font-size:12px;margin-top:32px">
-  <div style="font-weight:700;margin-bottom:4px">Gold Kidney Health Plan, Inc.&reg;</div>
-  <div style="opacity:.85;margin-bottom:4px">Enrollment in Gold Kidney Health Plan depends on contract renewal.</div>
-  <div style="opacity:.7">Last Updated: 06 05,2026 &nbsp;|&nbsp; Copyright &copy; 2026 Gold Kidney Health Plan</div>
+<footer style="background:#002624;color:#fff;text-align:center;padding:16px 24px;font-size:12px;margin-top:32px">
+  <div style="font-weight:700;margin-bottom:4px">EnrollAxis, Inc.&reg;</div>
+  <div style="opacity:.85;margin-bottom:4px">Enrollment in EnrollAxis depends on contract renewal.</div>
+  <div style="opacity:.7">Last Updated: 06/05/2026 &nbsp;|&nbsp; Copyright &copy; 2026 EnrollAxis</div>
 </footer>
 <script>
 var carrierData={
-  'Gold Kidney Health Plan':{id:'EAHP-001',contract:'H1234, H1235',states:'FL, TX, CA, NY',years:'2025, 2026',email:'ops@enrollaxis.com',phone:'(800) 555-0100',admin:'Sandra Adams',status:'Active',isolation:'Enforced',plans:'12 Active Plans',agents:'342 Active Agents'}
+  'AaNeel Ensure':{id:'EAHP-001',contract:'H1234, H1235',states:'FL, TX, CA, NY',years:'2025, 2026',email:'ops@aaneel.com',phone:'(800) 555-0100',admin:'Sandra Adams',status:'Active',isolation:'Enforced',plans:'12 Active Plans',agents:'342 Active Agents'}
 };
 
 function openOnboardModal(){
@@ -268,7 +268,7 @@ function configureCarrier(name){
     '<div class="stat-card"><div class="stat-label">Active Plans</div><div class="stat-val" style="font-size:16px">'+c.plans+'</div></div>'+
     '<div class="stat-card"><div class="stat-label">Active Agents</div><div class="stat-val" style="font-size:16px">'+c.agents+'</div></div>'+
     '</div>'+
-    '<h6 style="font-weight:700;color:#1a237e;margin-bottom:12px">Configuration Details</h6>'+
+    '<h6 style="font-weight:700;color:#002624;margin-bottom:12px">Configuration Details</h6>'+
     '<div class="form-row"><div class="fg" style="flex:2"><label>Legal Name</label><input value="'+name+', Inc."></div><div class="fg"><label>Status</label><select><option '+(c.status==='Active'?'selected':'')+'>Active</option><option>Inactive</option><option>Onboarding</option></select></div></div>'+
     '<div class="form-row"><div class="fg"><label>Contact Email</label><input type="email" value="'+c.email+'"></div><div class="fg"><label>Contact Phone</label><input type="tel" value="'+c.phone+'"></div></div>'+
     '<div class="form-row"><div class="fg"><label>Operational States</label><input value="'+c.states+'"></div><div class="fg"><label>Plan Years</label><input value="'+c.years+'"></div></div>'+
@@ -283,7 +283,7 @@ function continueSetup(name){
     '<div style="display:flex;flex-direction:column;gap:12px">'+
     '<div style="display:flex;align-items:center;gap:12px;padding:12px 16px;background:#e8f5e9;border-radius:8px;border-left:4px solid #2e7d32"><i class="fas fa-check-circle" style="color:#2e7d32;font-size:18px"></i><div><strong>Step 1: Carrier Profile</strong><div style="font-size:12px;color:#555">Legal name, CMS contract, contact info ? Completed</div></div></div>'+
     '<div style="display:flex;align-items:center;gap:12px;padding:12px 16px;background:#e8f5e9;border-radius:8px;border-left:4px solid #2e7d32"><i class="fas fa-check-circle" style="color:#2e7d32;font-size:18px"></i><div><strong>Step 2: Plan Data Upload</strong><div style="font-size:12px;color:#555">Plan catalog, benefits, service areas ? Completed</div></div></div>'+
-    '<div style="display:flex;align-items:center;gap:12px;padding:12px 16px;background:#e3f2fd;border-radius:8px;border-left:4px solid #1565c0"><i class="fas fa-spinner fa-spin" style="color:#1565c0;font-size:18px"></i><div><strong>Step 3: Commission Rules</strong><div style="font-size:12px;color:#555">Configure rate tables, override tiers, payment schedules</div></div><button class="btn-pr btn-sm" style="margin-left:auto" onclick="showToast(\'Commission rules wizard opened for '+name+'\',\'info\')"><i class="fas fa-arrow-right"></i>Resume</button></div>'+
+    '<div style="display:flex;align-items:center;gap:12px;padding:12px 16px;background:#e8f5f2;border-radius:8px;border-left:4px solid #147966"><i class="fas fa-spinner fa-spin" style="color:#147966;font-size:18px"></i><div><strong>Step 3: Commission Rules</strong><div style="font-size:12px;color:#555">Configure rate tables, override tiers, payment schedules</div></div><button class="btn-pr btn-sm" style="margin-left:auto" onclick="showToast(\'Commission rules wizard opened for '+name+'\',\'info\')"><i class="fas fa-arrow-right"></i>Resume</button></div>'+
     '<div style="display:flex;align-items:center;gap:12px;padding:12px 16px;background:#f5f5f5;border-radius:8px;border-left:4px solid #9e9e9e"><i class="fas fa-circle" style="color:#9e9e9e;font-size:18px"></i><div><strong>Step 4: Compliance Rules</strong><div style="font-size:12px;color:#555">AHIP requirements, SOA rules, licensing</div></div></div>'+
     '<div style="display:flex;align-items:center;gap:12px;padding:12px 16px;background:#f5f5f5;border-radius:8px;border-left:4px solid #9e9e9e"><i class="fas fa-circle" style="color:#9e9e9e;font-size:18px"></i><div><strong>Step 5: Hierarchy Structure</strong><div style="font-size:12px;color:#555">Define producer levels: SFMO > NFMO > FMO > SGA > MGA > GA > Agent</div></div></div>'+
     '<div style="display:flex;align-items:center;gap:12px;padding:12px 16px;background:#f5f5f5;border-radius:8px;border-left:4px solid #9e9e9e"><i class="fas fa-circle" style="color:#9e9e9e;font-size:18px"></i><div><strong>Step 6: Admin User Provisioning</strong><div style="font-size:12px;color:#555">Create carrier admin account with appropriate permissions</div></div></div>'+
@@ -319,12 +319,12 @@ function filterPlans(){
 
 function viewPlanDetail(planId,year){
   var planInfo={
-    'H1234-001':{name:'Gold Kidney Premier (HMO)',type:'HMO',area:'FL, TX, CA, NY',enr26:1842,enr25:1650},
-    'H1234-002':{name:'Gold Kidney Select (HMO-POS)',type:'HMO-POS',area:'FL, CA',enr26:956,enr25:870},
-    'H1234-003':{name:'Gold Kidney Essential (PPO)',type:'PPO',area:'TX, NY',enr26:624,enr25:540},
-    'H1234-004':{name:'Gold Kidney Value (HMO)',type:'HMO',area:'FL',enr26:413,enr25:0},
-    'H1235-001':{name:'Gold Kidney Dual Complete (D-SNP)',type:'D-SNP',area:'FL',enr26:287,enr25:215},
-    'H1235-002':{name:'Gold Kidney Dual Plus (D-SNP)',type:'D-SNP',area:'CA',enr26:196,enr25:0}
+    'H1234-001':{name:'AaNeel Ensure Premier (HMO)',type:'HMO',area:'FL, TX, CA, NY',enr26:1842,enr25:1650},
+    'H1234-002':{name:'AaNeel Ensure Select (HMO-POS)',type:'HMO-POS',area:'FL, CA',enr26:956,enr25:870},
+    'H1234-003':{name:'AaNeel Ensure Essential (PPO)',type:'PPO',area:'TX, NY',enr26:624,enr25:540},
+    'H1234-004':{name:'AaNeel Ensure Value (HMO)',type:'HMO',area:'FL',enr26:413,enr25:0},
+    'H1235-001':{name:'AaNeel Ensure Dual Complete (D-SNP)',type:'D-SNP',area:'FL',enr26:287,enr25:215},
+    'H1235-002':{name:'AaNeel Ensure Dual Plus (D-SNP)',type:'D-SNP',area:'CA',enr26:196,enr25:0}
   };
   var p=planInfo[planId]||{name:planId,type:'—',area:'—',enr26:0,enr25:0};
   var enr=year==='2026'?p.enr26:year==='2025'?p.enr25:'—';
@@ -357,12 +357,12 @@ function viewPlanDetail(planId,year){
 
 function editPlan(planId,year){
   var planInfo={
-    'H1234-001':{name:'Gold Kidney Premier (HMO)',type:'HMO',area:'FL, TX, CA, NY'},
-    'H1234-002':{name:'Gold Kidney Select (HMO-POS)',type:'HMO-POS',area:'FL, CA'},
-    'H1234-003':{name:'Gold Kidney Essential (PPO)',type:'PPO',area:'TX, NY'},
-    'H1234-004':{name:'Gold Kidney Value (HMO)',type:'HMO',area:'FL'},
-    'H1235-001':{name:'Gold Kidney Dual Complete (D-SNP)',type:'D-SNP',area:'FL'},
-    'H1235-002':{name:'Gold Kidney Dual Plus (D-SNP)',type:'D-SNP',area:'CA'}
+    'H1234-001':{name:'AaNeel Ensure Premier (HMO)',type:'HMO',area:'FL, TX, CA, NY'},
+    'H1234-002':{name:'AaNeel Ensure Select (HMO-POS)',type:'HMO-POS',area:'FL, CA'},
+    'H1234-003':{name:'AaNeel Ensure Essential (PPO)',type:'PPO',area:'TX, NY'},
+    'H1234-004':{name:'AaNeel Ensure Value (HMO)',type:'HMO',area:'FL'},
+    'H1235-001':{name:'AaNeel Ensure Dual Complete (D-SNP)',type:'D-SNP',area:'FL'},
+    'H1235-002':{name:'AaNeel Ensure Dual Plus (D-SNP)',type:'D-SNP',area:'CA'}
   };
   var p=planInfo[planId]||{name:'',type:'',area:''};
   var parts=planId.split('-');
@@ -370,21 +370,21 @@ function editPlan(planId,year){
     +'<div class="form-row"><div class="fg" style="flex:2"><label>Plan Name</label><input id="epName" value="'+p.name+'"></div><div class="fg"><label>Plan Type</label><select id="epType"><option'+(p.type==='HMO'?' selected':'')+'>HMO</option><option'+(p.type==='HMO-POS'?' selected':'')+'>HMO-POS</option><option'+(p.type==='PPO'?' selected':'')+'>PPO</option><option'+(p.type==='D-SNP'?' selected':'')+'>D-SNP</option><option>C-SNP</option></select></div></div>'
     +'<div class="form-row"><div class="fg"><label>Service Area States</label><input id="epStates" value="'+p.area+'"></div></div>'
     +'<div class="form-row"><div class="fg"><label>Effective Date</label><input type="date" id="epEffDate" value="'+year+'-01-01"></div><div class="fg"><label>Term Date</label><input type="date" id="epTermDate" value="'+year+'-12-31"></div></div>';
-  document.getElementById('configTitle').innerHTML='<i class="fas fa-edit" style="margin-right:8px;color:#1a237e"></i>Edit Plan: '+p.name+' &mdash; PY'+year;
+  document.getElementById('configTitle').innerHTML='<i class="fas fa-edit" style="margin-right:8px;color:#002624"></i>Edit Plan: '+p.name+' &mdash; PY'+year;
   document.getElementById('configBody').innerHTML=html;
-  document.querySelector('#configModal .modal-foot').innerHTML='<button class="btn-ol btn-sm" onclick="prefillEditPlan(\''+planId+'\',\''+year+'\')" style="color:#1a237e"><i class="fas fa-magic"></i> Prefill</button><div class="dflex g8"><button class="btn-ol" onclick="document.getElementById(\'configModal\').classList.remove(\'open\')">Cancel</button><button class="btn-pr" onclick="saveEditPlan()"><i class="fas fa-save"></i> Save Changes</button></div>';
+  document.querySelector('#configModal .modal-foot').innerHTML='<button class="btn-ol btn-sm" onclick="prefillEditPlan(\''+planId+'\',\''+year+'\')" style="color:#002624"><i class="fas fa-magic"></i> Prefill</button><div class="dflex g8"><button class="btn-ol" onclick="document.getElementById(\'configModal\').classList.remove(\'open\')">Cancel</button><button class="btn-pr" onclick="saveEditPlan()"><i class="fas fa-save"></i> Save Changes</button></div>';
   document.querySelector('#configModal .modal-foot').style.justifyContent='space-between';
   document.getElementById('configModal').classList.add('open');
 }
 
 function prefillEditPlan(planId,year){
   var planInfo={
-    'H1234-001':{name:'Gold Kidney Premier (HMO)',type:'HMO',area:'FL, TX, CA, NY'},
-    'H1234-002':{name:'Gold Kidney Select (HMO-POS)',type:'HMO-POS',area:'FL, CA'},
-    'H1234-003':{name:'Gold Kidney Essential (PPO)',type:'PPO',area:'TX, NY'},
-    'H1234-004':{name:'Gold Kidney Value (HMO)',type:'HMO',area:'FL'},
-    'H1235-001':{name:'Gold Kidney Dual Complete (D-SNP)',type:'D-SNP',area:'FL'},
-    'H1235-002':{name:'Gold Kidney Dual Plus (D-SNP)',type:'D-SNP',area:'CA'}
+    'H1234-001':{name:'AaNeel Ensure Premier (HMO)',type:'HMO',area:'FL, TX, CA, NY'},
+    'H1234-002':{name:'AaNeel Ensure Select (HMO-POS)',type:'HMO-POS',area:'FL, CA'},
+    'H1234-003':{name:'AaNeel Ensure Essential (PPO)',type:'PPO',area:'TX, NY'},
+    'H1234-004':{name:'AaNeel Ensure Value (HMO)',type:'HMO',area:'FL'},
+    'H1235-001':{name:'AaNeel Ensure Dual Complete (D-SNP)',type:'D-SNP',area:'FL'},
+    'H1235-002':{name:'AaNeel Ensure Dual Plus (D-SNP)',type:'D-SNP',area:'CA'}
   };
   var p=planInfo[planId]||{name:'',type:'',area:''};
   document.getElementById('epName').value=p.name;
@@ -403,10 +403,10 @@ function saveEditPlan(){
 // Apply default filters on load
 filterContracts();
 filterPlans();
-function showToast(msg,type){type=type||'info';var t=document.getElementById('toast');var c={'success':'#1b5e20','warn':'#e65100','info':'#0d47a1','error':'#c62828'};t.innerHTML='<div style="background:#fff;border-left:4px solid '+(c[type]||'#0d47a1')+';border-radius:8px;padding:12px 16px;box-shadow:0 4px 20px rgba(0,0,0,.18);font-size:13.5px">'+msg+'</div>';t.style.display='block';setTimeout(function(){t.style.display='none';},5000);}
+function showToast(msg,type){type=type||'info';var t=document.getElementById('toast');var c={'success':'#1b5e20','warn':'#e65100','info':'#0f6a62','error':'#c62828'};t.innerHTML='<div style="background:#fff;border-left:4px solid '+(c[type]||'#0f6a62')+';border-radius:8px;padding:12px 16px;box-shadow:0 4px 20px rgba(0,0,0,.18);font-size:13.5px">'+msg+'</div>';t.style.display='block';setTimeout(function(){t.style.display='none';},5000);}
 
 document.querySelectorAll('.modal-overlay').forEach(function(o){o.addEventListener('click',function(e){if(e.target===this) this.classList.remove('open');});});
 </script>
-<script src="../assets/nfp-actions.js"></script>
+<script src="../assets/nfp-actions.js?v=nfp-switcher-bg-1"></script>
 </body>
 </html>

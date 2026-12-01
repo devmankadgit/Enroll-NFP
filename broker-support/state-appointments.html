@@ -6,12 +6,11 @@
 <title>State Appointments | Broker Support</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-<link rel="stylesheet" href="../assets/nfp.css">
-<style>:root{--sb:#0277bd}</style>
+<link rel="stylesheet" href="../assets/nfp.css?v=nfp-switcher-bg-1">
 </head>
 <body>
 <nav class="sidebar">
-  <div class="sb-brand"><div class="carrier">Gold Kidney Health Plan</div><div class="portal"><i class="fas fa-headset" style="margin-right:8px;opacity:.8"></i>Broker Support</div></div>
+  <div class="sb-brand"><div class="carrier">AaNeel Ensure</div><div class="portal"><i class="fas fa-headset" style="margin-right:8px;opacity:.8"></i>Broker Support</div></div>
         <div class="sb-nav">
     <a href="dashboard.html"><i class="fas fa-tachometer-alt"></i>Dashboard</a>
     <a href="support-cases.html"><i class="fas fa-inbox"></i>Support Cases<span class="n-badge">34</span></a>
@@ -33,7 +32,7 @@
     <a href="commission-inquiries.html"><i class="fas fa-dollar-sign"></i>Commission Inquiries</a>
     <a href="sla-tracker.html"><i class="fas fa-stopwatch"></i>SLA Tracker</a>
     <a href="reports.html"><i class="fas fa-chart-bar"></i>Reports</a>
-  </div><div class="sb-foot"><div class="dflex ai-center g8"><div class="sb-ava">MJ</div><div><div class="sb-u-name">Maria Johnson</div><div class="sb-u-role">Broker Support Lead</div><div style="font-size:9px;color:#81d4fa;margin-top:2px"><i class="fas fa-shield-alt" style="margin-right:3px"></i>Org-Wide Visibility</div></div></div></div>
+  </div><div class="sb-foot"><div class="dflex ai-center g8"><div class="sb-ava">MJ</div><div><div class="sb-u-name">Maria Johnson</div><div class="sb-u-role">Broker Support Lead</div><div style="font-size:9px;color:#71d0f2;margin-top:2px"><i class="fas fa-shield-alt" style="margin-right:3px"></i>Org-Wide Visibility</div></div></div></div>
 </nav>
 
 <div class="main">
@@ -61,7 +60,7 @@
         <div><div class="stat-label">Rejected</div><div class="stat-val">3</div><div class="stat-sub">Action needed</div></div>
       </div></div>
       <div class="col-1"><div class="stat-card">
-        <div class="stat-icon" style="background:#e3f2fd;color:#0277bd"><i class="fas fa-paper-plane"></i></div>
+        <div class="stat-icon" style="background:#e8f5f2;color:#147966"><i class="fas fa-paper-plane"></i></div>
         <div><div class="stat-label">Submitted MTD</div><div class="stat-val">18</div><div class="stat-sub">New + re-submissions</div></div>
       </div></div>
     </div>
@@ -75,17 +74,17 @@
 
     <!-- Appointments Table -->
     <div class="card" style="margin-top:16px">
-      <div class="card-hdr"><h6><i class="fas fa-map-marker-alt" style="color:#0277bd;margin-right:8px"></i>State Appointment Tracker</h6></div>
+      <div class="card-hdr"><h6><i class="fas fa-map-marker-alt" style="color:#147966;margin-right:8px"></i>State Appointment Tracker</h6></div>
       <div class="card-body" style="padding:0;overflow-x:auto">
         <table class="table table-hover mb-0" id="apptTable" style="font-size:13px">
           <thead><tr><th>Agent</th><th>NPN</th><th>State</th><th>LOA</th><th>Submitted</th><th>Status</th><th>Notes</th><th></th></tr></thead>
           <tbody>
-            <tr><td style="font-weight:600">David Chen</td><td>4478122</td><td>TX</td><td>Health</td><td>06 04,2026</td><td><span class="badge" style="background:#ffcdd2;color:#c62828">Rejected</span></td><td style="font-size:12px;color:#c62828">Missing E&O documentation</td><td><button class="btn-pr btn-sm" onclick="nfpAction('Re-submit Appointment')">Re-submit</button></td></tr>
-            <tr><td style="font-weight:600">Lisa Park</td><td>3356090</td><td>GA</td><td>Health</td><td>06 06,2026</td><td><span class="badge" style="background:#fff3e0;color:#e65100">Pending</span></td><td style="font-size:12px">Submitted to GA DOI — avg 5 business days</td><td><button class="btn-ol btn-sm" onclick="showCheck('Lisa Park','3356090','GA','Health','06 06,2026','Pending','Submitted to GA DOI. Average processing time: 5 business days. Expected approval by 06 13,2026. No deficiencies reported. Status last checked: 06 09,2026 08:30 AM via NIPR sync.')">Check</button></td></tr>
-            <tr><td style="font-weight:600">Jennifer Adams</td><td>7756321</td><td>CA</td><td>Health</td><td>06 02,2026</td><td><span class="badge" style="background:#e8f5e9;color:#2e7d32">Active</span></td><td style="font-size:12px">Approved 06 08,2026</td><td><button class="btn-ol btn-sm" onclick="showApptView('Jennifer Adams','7756321','CA','Health','06 02,2026','Active','Approved 06 08,2026. Appointment ID: CA-DOI-2026-77563. LOA: Health. Active selling authority confirmed. Next renewal due: 06 02,2028.')">View</button></td></tr>
-            <tr><td style="font-weight:600">Thomas Wright</td><td>8890123</td><td>FL</td><td>Health</td><td>05 28,2026</td><td><span class="badge" style="background:#e8f5e9;color:#2e7d32">Active</span></td><td style="font-size:12px">Approved 06 03,2026</td><td><button class="btn-ol btn-sm" onclick="showApptView('Thomas Wright','8890123','FL','Health','05 28,2026','Active','Approved 06 03,2026. Appointment ID: FL-DOI-2026-88901. LOA: Health. Active through 05 28,2028. Agent cleared for FL MA/MAPD sales.')">View</button></td></tr>
-            <tr><td style="font-weight:600">Thomas Wright</td><td>8890123</td><td>GA</td><td>Health</td><td>05 28,2026</td><td><span class="badge" style="background:#fff3e0;color:#e65100">Pending</span></td><td style="font-size:12px">Awaiting GA DOI review</td><td><button class="btn-ol btn-sm" onclick="showCheck('Thomas Wright','8890123','GA','Health','05 28,2026','Pending','Submitted 05 28,2026. GA DOI has 10-business-day SLA. Expected decision by Jun 11. NIPR sync shows no deficiencies. Agent has active FL appointment — GA is expansion state.')">Check</button></td></tr>
-            <tr><td style="font-weight:600">Amanda Garcia</td><td>5590812</td><td>GA</td><td>Health</td><td>06 09,2026</td><td><span class="badge" style="background:#fff3e0;color:#e65100">Pending</span></td><td style="font-size:12px">New submission — renewal</td><td><button class="btn-ol btn-sm" onclick="showCheck('Amanda Garcia','5590812','GA','Health','06 09,2026','Pending','Renewal submission filed today (Jun 9). Previous appointment expired Jun 8. Renewal processing typically 3-5 days for existing appointments. Agent on temporary hold until confirmed.')">Check</button></td></tr>
+            <tr><td style="font-weight:600">David Chen</td><td>4478122</td><td>TX</td><td>Health</td><td>06/04/2026</td><td><span class="badge" style="background:#ffcdd2;color:#c62828">Rejected</span></td><td style="font-size:12px;color:#c62828">Missing E&O documentation</td><td><button class="btn-pr btn-sm" onclick="nfpAction('Re-submit Appointment')">Re-submit</button></td></tr>
+            <tr><td style="font-weight:600">Lisa Park</td><td>3356090</td><td>GA</td><td>Health</td><td>06/06/2026</td><td><span class="badge" style="background:#fff3e0;color:#e65100">Pending</span></td><td style="font-size:12px">Submitted to GA DOI — avg 5 business days</td><td><button class="btn-ol btn-sm" onclick="showCheck('Lisa Park','3356090','GA','Health','06/06/2026','Pending','Submitted to GA DOI. Average processing time: 5 business days. Expected approval by 06/13/2026. No deficiencies reported. Status last checked: 06/09/2026 08:30 AM via NIPR sync.')">Check</button></td></tr>
+            <tr><td style="font-weight:600">Jennifer Adams</td><td>7756321</td><td>CA</td><td>Health</td><td>06/02/2026</td><td><span class="badge" style="background:#e8f5e9;color:#2e7d32">Active</span></td><td style="font-size:12px">Approved 06/08/2026</td><td><button class="btn-ol btn-sm" onclick="showApptView('Jennifer Adams','7756321','CA','Health','06/02/2026','Active','Approved 06/08/2026. Appointment ID: CA-DOI-2026-77563. LOA: Health. Active selling authority confirmed. Next renewal due: 06/02/2028.')">View</button></td></tr>
+            <tr><td style="font-weight:600">Thomas Wright</td><td>8890123</td><td>FL</td><td>Health</td><td>05/28/2026</td><td><span class="badge" style="background:#e8f5e9;color:#2e7d32">Active</span></td><td style="font-size:12px">Approved 06/03/2026</td><td><button class="btn-ol btn-sm" onclick="showApptView('Thomas Wright','8890123','FL','Health','05/28/2026','Active','Approved 06/03/2026. Appointment ID: FL-DOI-2026-88901. LOA: Health. Active through 05/28/2028. Agent cleared for FL MA/MAPD sales.')">View</button></td></tr>
+            <tr><td style="font-weight:600">Thomas Wright</td><td>8890123</td><td>GA</td><td>Health</td><td>05/28/2026</td><td><span class="badge" style="background:#fff3e0;color:#e65100">Pending</span></td><td style="font-size:12px">Awaiting GA DOI review</td><td><button class="btn-ol btn-sm" onclick="showCheck('Thomas Wright','8890123','GA','Health','05/28/2026','Pending','Submitted 05/28/2026. GA DOI has 10-business-day SLA. Expected decision by 06/11/2026. NIPR sync shows no deficiencies. Agent has active FL appointment — GA is expansion state.')">Check</button></td></tr>
+            <tr><td style="font-weight:600">Amanda Garcia</td><td>5590812</td><td>GA</td><td>Health</td><td>06/09/2026</td><td><span class="badge" style="background:#fff3e0;color:#e65100">Pending</span></td><td style="font-size:12px">New submission — renewal</td><td><button class="btn-ol btn-sm" onclick="showCheck('Amanda Garcia','5590812','GA','Health','06/09/2026','Pending','Renewal submission filed today (Jun 9). Previous appointment expired Jun 8. Renewal processing typically 3-5 days for existing appointments. Agent on temporary hold until confirmed.')">Check</button></td></tr>
           </tbody>
         </table>
       </div>
@@ -97,7 +96,7 @@
 <div id="apptModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9999;align-items:center;justify-content:center">
   <div style="background:#fff;border-radius:12px;width:90%;max-width:520px;max-height:85vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.3)">
     <div style="padding:16px 20px;border-bottom:1px solid #e8eaed;display:flex;align-items:center;justify-content:space-between">
-      <h6 style="margin:0;font-size:15px"><i class="fas fa-map-marker-alt" style="color:#0277bd;margin-right:8px"></i><span id="apTitle">Appointment Detail</span></h6>
+      <h6 style="margin:0;font-size:15px"><i class="fas fa-map-marker-alt" style="color:#147966;margin-right:8px"></i><span id="apTitle">Appointment Detail</span></h6>
       <button onclick="closeApptModal()" style="background:none;border:none;font-size:18px;cursor:pointer;color:#5f6368"><i class="fas fa-times"></i></button>
     </div>
     <div style="padding:20px">
@@ -122,7 +121,7 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-<script src="../assets/nfp-actions.js"></script>
+<script src="../assets/nfp-actions.js?v=nfp-switcher-bg-1"></script>
 <script>
 var rows=document.querySelectorAll('#apptTable tbody tr');
 var fState=document.getElementById('fState');

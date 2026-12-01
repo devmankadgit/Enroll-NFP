@@ -5,9 +5,9 @@
 <title>Agent Lifecycle | NFP Admin</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-<link rel="stylesheet" href="../assets/nfp.css">
+<link rel="stylesheet" href="../assets/nfp.css?v=nfp-switcher-bg-1">
 <style>
-:root{--sb:#1a237e}
+}
 .status-badge{padding:4px 10px;border-radius:12px;font-size:11px;font-weight:600;display:inline-flex;align-items:center;gap:4px}
 .st-pending{background:#fff3e0;color:#e65100}
 .st-active{background:#e8f5e9;color:#2e7d32}
@@ -20,9 +20,9 @@
 .flow-arrow{color:#9e9e9e;font-size:14px}
 .transition-row{display:flex;align-items:center;gap:12px;padding:10px 12px;border-bottom:1px solid #f0f0f0;font-size:13px}
 .transition-row:hover{background:#f8f9fa}
-.trigger-chip{padding:2px 8px;border-radius:4px;font-size:11px;background:#e3f2fd;color:#1565c0}
+.trigger-chip{padding:2px 8px;border-radius:4px;font-size:11px;background:#e8f5f2;color:#147966}
 .lc-status{padding:4px 12px;border-radius:20px;font-size:11px;font-weight:700;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
-.ls-pending{background:#e8f0fe;color:#1a237e}.ls-active{background:#e8f5e9;color:#1b5e20}
+.ls-pending{background:#e8f5f2;color:#002624}.ls-active{background:#e8f5e9;color:#1b5e20}
 .ls-inactive{background:#f1f3f4;color:#616161}.ls-hold{background:#fff8e1;color:#e65100}
 .ls-suspended{background:#fce4ec;color:#b71c1c}.ls-terminated{background:#3c4043;color:#fff}
 .inactivity-row td{background:#fffde7}
@@ -38,7 +38,7 @@
 </head>
 <body>
 <nav class="sidebar">
-  <div class="sb-brand"><div class="carrier">Gold Kidney Health Plan</div><div class="portal"><i class="fas fa-shield-alt" style="margin-right:8px;opacity:.8"></i>Payer Admin User</div></div>
+  <div class="sb-brand"><div class="carrier">AaNeel Ensure</div><div class="portal"><i class="fas fa-shield-alt" style="margin-right:8px;opacity:.8"></i>Payer Admin User</div></div>
   <div class="sb-nav">
     <a href="dashboard.html" class="active"><i class="fas fa-tachometer-alt"></i>Dashboard</a>
     <div class="sb-section">Agent &amp; Producer</div>
@@ -83,7 +83,7 @@
 <div class="main">
   <div class="topbar">
     <div class="topbar-left">
-      <div class="brand-top-left" style="font-size:11px;font-weight:700;color:#1a237e;letter-spacing:.5px;margin-bottom:2px"><i class="fas fa-heartbeat" style="margin-right:4px;color:#c62828"></i>GOLD KIDNEY</div>
+      <div class="brand-top-left" style="font-size:11px;font-weight:700;color:#002624;letter-spacing:.5px;margin-bottom:2px"><img src="../assets/brand/enrollaxis-icon.png" alt="" width="13" height="13" style="margin-right:5px;vertical-align:-2px">ENROLLAXIS</div>
       <h4>Agent Lifecycle &amp; Status Management</h4>
       <ol class="breadcrumb-bar"><li>Status Transitions &nbsp;|&nbsp; Allowed Rules Enforced &nbsp;|&nbsp; History Timeline &nbsp;|&nbsp; 11/12-Month Inactivity Monitor</li></ol>
     </div>
@@ -117,20 +117,20 @@
       <div class="table-wrap"><table class="tbl" id="rosterTable">
         <thead><tr><th>Agent</th><th>NPN</th><th>Status</th><th>Last Enrollment</th><th>Inactivity</th><th>Upline</th><th>Last Change</th><th>Actions</th></tr></thead>
         <tbody>
-          <tr data-name="robert chen" data-status="Compliance Hold"><td><strong>Robert Chen</strong></td><td><code style="font-size:11px">12345678</code></td><td><span class="lc-status ls-hold">Compliance Hold</span></td><td>2026-03-15</td><td>2.4 mo</td><td>Southeast Agency</td><td>2026-05-27</td><td><button class="btn-ol btn-sm" style="font-size:11px" onclick="viewHistory('robert-chen','Robert Chen','12345678','Compliance Hold')"><i class="fas fa-history"></i> History</button> <button class="btn-ol btn-sm" style="font-size:11px" onclick="openTransModal('Robert Chen','12345678','Compliance Hold')"><i class="fas fa-exchange-alt"></i> Change</button></td></tr>
-          <tr data-name="amy foster" data-status="Active"><td><strong>Amy Foster</strong></td><td><code style="font-size:11px">87654321</code></td><td><span class="lc-status ls-active">Active</span></td><td>2026-05-20</td><td>0.2 mo</td><td>Southeast Agency</td><td>2026-04-01</td><td><button class="btn-ol btn-sm" style="font-size:11px" onclick="viewHistory('amy-foster','Amy Foster','87654321','Active')"><i class="fas fa-history"></i> History</button> <button class="btn-ol btn-sm" style="font-size:11px" onclick="openTransModal('Amy Foster','87654321','Active')"><i class="fas fa-exchange-alt"></i> Change</button></td></tr>
-          <tr data-name="carlos reyes" data-status="Inactive"><td><strong>Carlos Reyes</strong></td><td><code style="font-size:11px">11223344</code></td><td><span class="lc-status ls-inactive">Inactive</span></td><td>2025-04-10</td><td>13.5 mo</td><td>Mid-Atlantic Producers</td><td>2026-04-10</td><td><button class="btn-ol btn-sm" style="font-size:11px" onclick="viewHistory('carlos-reyes','Carlos Reyes','11223344','Inactive')"><i class="fas fa-history"></i> History</button> <button class="btn-ol btn-sm" style="font-size:11px" onclick="openTransModal('Carlos Reyes','11223344','Inactive')"><i class="fas fa-exchange-alt"></i> Change</button></td></tr>
-          <tr data-name="diana nguyen" data-status="Compliance Hold"><td><strong>Diana Nguyen</strong></td><td><code style="font-size:11px">99887766</code></td><td><span class="lc-status ls-hold">Compliance Hold</span></td><td>2026-02-28</td><td>3 mo</td><td>Mid-Atlantic Producers</td><td>2026-05-26</td><td><button class="btn-ol btn-sm" style="font-size:11px" onclick="viewHistory('diana-nguyen','Diana Nguyen','99887766','Compliance Hold')"><i class="fas fa-history"></i> History</button> <button class="btn-ol btn-sm" style="font-size:11px" onclick="openTransModal('Diana Nguyen','99887766','Compliance Hold')"><i class="fas fa-exchange-alt"></i> Change</button></td></tr>
-          <tr data-name="kevin park" data-status="Suspended"><td><strong>Kevin Park</strong></td><td><code style="font-size:11px">55443322</code></td><td><span class="lc-status ls-suspended">Suspended</span></td><td>2025-10-01</td><td>7.9 mo</td><td>Northeast Brokers</td><td>2026-03-01</td><td><button class="btn-ol btn-sm" style="font-size:11px" onclick="viewHistory('kevin-park','Kevin Park','55443322','Suspended')"><i class="fas fa-history"></i> History</button> <button class="btn-ol btn-sm" style="font-size:11px" onclick="openTransModal('Kevin Park','55443322','Suspended')"><i class="fas fa-exchange-alt"></i> Change</button></td></tr>
-          <tr class="inactivity-row" data-name="thomas wright" data-status="Active"><td><strong>Thomas Wright</strong> <span style="background:#fff8e1;color:#e65100;border-radius:5px;padding:1px 7px;font-size:10px;font-weight:700">? 11-Month Warning</span></td><td><code style="font-size:11px">44556677</code></td><td><span class="lc-status ls-active">Active</span></td><td>2025-06-01</td><td style="color:#e65100;font-weight:700">11.9 mo ?</td><td>Peach State Agency</td><td>2026-05-01</td><td><button class="btn-ol btn-sm" style="font-size:11px" onclick="viewHistory('thomas-wright','Thomas Wright','44556677','Active')"><i class="fas fa-history"></i> History</button> <button class="btn-ol btn-sm" style="font-size:11px" onclick="openTransModal('Thomas Wright','44556677','Active')"><i class="fas fa-exchange-alt"></i> Change</button></td></tr>
-          <tr data-name="patricia silva" data-status="Terminated"><td><strong>Patricia Silva</strong></td><td><code style="font-size:11px">88776655</code></td><td><span class="lc-status ls-terminated">Terminated</span></td><td>2024-01-15</td><td>N/A</td><td>Southeast Agency</td><td>2026-01-15</td><td><button class="btn-ol btn-sm" style="font-size:11px" onclick="viewHistory('patricia-silva','Patricia Silva','88776655','Terminated')"><i class="fas fa-history"></i> History</button></td></tr>
+          <tr data-name="robert chen" data-status="Compliance Hold"><td><strong>Robert Chen</strong></td><td><code style="font-size:11px">12345678</code></td><td><span class="lc-status ls-hold">Compliance Hold</span></td><td>03/15/2026</td><td>2.4 mo</td><td>Southeast Agency</td><td>05/27/2026</td><td><button class="btn-ol btn-sm" style="font-size:11px" onclick="viewHistory('robert-chen','Robert Chen','12345678','Compliance Hold')"><i class="fas fa-history"></i> History</button> <button class="btn-ol btn-sm" style="font-size:11px" onclick="openTransModal('Robert Chen','12345678','Compliance Hold')"><i class="fas fa-exchange-alt"></i> Change</button></td></tr>
+          <tr data-name="amy foster" data-status="Active"><td><strong>Amy Foster</strong></td><td><code style="font-size:11px">87654321</code></td><td><span class="lc-status ls-active">Active</span></td><td>05/20/2026</td><td>0.2 mo</td><td>Southeast Agency</td><td>04/01/2026</td><td><button class="btn-ol btn-sm" style="font-size:11px" onclick="viewHistory('amy-foster','Amy Foster','87654321','Active')"><i class="fas fa-history"></i> History</button> <button class="btn-ol btn-sm" style="font-size:11px" onclick="openTransModal('Amy Foster','87654321','Active')"><i class="fas fa-exchange-alt"></i> Change</button></td></tr>
+          <tr data-name="carlos reyes" data-status="Inactive"><td><strong>Carlos Reyes</strong></td><td><code style="font-size:11px">11223344</code></td><td><span class="lc-status ls-inactive">Inactive</span></td><td>04/10/2025</td><td>13.5 mo</td><td>Mid-Atlantic Producers</td><td>04/10/2026</td><td><button class="btn-ol btn-sm" style="font-size:11px" onclick="viewHistory('carlos-reyes','Carlos Reyes','11223344','Inactive')"><i class="fas fa-history"></i> History</button> <button class="btn-ol btn-sm" style="font-size:11px" onclick="openTransModal('Carlos Reyes','11223344','Inactive')"><i class="fas fa-exchange-alt"></i> Change</button></td></tr>
+          <tr data-name="diana nguyen" data-status="Compliance Hold"><td><strong>Diana Nguyen</strong></td><td><code style="font-size:11px">99887766</code></td><td><span class="lc-status ls-hold">Compliance Hold</span></td><td>02/28/2026</td><td>3 mo</td><td>Mid-Atlantic Producers</td><td>05/26/2026</td><td><button class="btn-ol btn-sm" style="font-size:11px" onclick="viewHistory('diana-nguyen','Diana Nguyen','99887766','Compliance Hold')"><i class="fas fa-history"></i> History</button> <button class="btn-ol btn-sm" style="font-size:11px" onclick="openTransModal('Diana Nguyen','99887766','Compliance Hold')"><i class="fas fa-exchange-alt"></i> Change</button></td></tr>
+          <tr data-name="kevin park" data-status="Suspended"><td><strong>Kevin Park</strong></td><td><code style="font-size:11px">55443322</code></td><td><span class="lc-status ls-suspended">Suspended</span></td><td>10/01/2025</td><td>7.9 mo</td><td>Northeast Brokers</td><td>03/01/2026</td><td><button class="btn-ol btn-sm" style="font-size:11px" onclick="viewHistory('kevin-park','Kevin Park','55443322','Suspended')"><i class="fas fa-history"></i> History</button> <button class="btn-ol btn-sm" style="font-size:11px" onclick="openTransModal('Kevin Park','55443322','Suspended')"><i class="fas fa-exchange-alt"></i> Change</button></td></tr>
+          <tr class="inactivity-row" data-name="thomas wright" data-status="Active"><td><strong>Thomas Wright</strong> <span style="background:#fff8e1;color:#e65100;border-radius:5px;padding:1px 7px;font-size:10px;font-weight:700">? 11-Month Warning</span></td><td><code style="font-size:11px">44556677</code></td><td><span class="lc-status ls-active">Active</span></td><td>06/01/2025</td><td style="color:#e65100;font-weight:700">11.9 mo ?</td><td>Peach State Agency</td><td>05/01/2026</td><td><button class="btn-ol btn-sm" style="font-size:11px" onclick="viewHistory('thomas-wright','Thomas Wright','44556677','Active')"><i class="fas fa-history"></i> History</button> <button class="btn-ol btn-sm" style="font-size:11px" onclick="openTransModal('Thomas Wright','44556677','Active')"><i class="fas fa-exchange-alt"></i> Change</button></td></tr>
+          <tr data-name="patricia silva" data-status="Terminated"><td><strong>Patricia Silva</strong></td><td><code style="font-size:11px">88776655</code></td><td><span class="lc-status ls-terminated">Terminated</span></td><td>01/15/2024</td><td>N/A</td><td>Southeast Agency</td><td>01/15/2026</td><td><button class="btn-ol btn-sm" style="font-size:11px" onclick="viewHistory('patricia-silva','Patricia Silva','88776655','Terminated')"><i class="fas fa-history"></i> History</button></td></tr>
         </tbody>
       </table></div>
     </div>
 
     <!-- Lifecycle Status Flow Diagram -->
     <div class="card mb16">
-      <div class="card-hdr"><h5><i class="fas fa-project-diagram" style="margin-right:6px;color:#1565c0"></i>Lifecycle Status Flow</h5></div>
+      <div class="card-hdr"><h5><i class="fas fa-project-diagram" style="margin-right:6px;color:#147966"></i>Lifecycle Status Flow</h5></div>
       <div style="padding:16px">
         <div class="lifecycle-flow">
           <div class="flow-node st-pending"><i class="fas fa-hourglass-half"></i> Pending</div>
@@ -174,7 +174,7 @@
           <div style="width:30px"><i class="fas fa-arrow-right" style="color:#9e9e9e"></i></div>
           <div style="width:180px"><span class="status-badge st-active">Active</span></div>
           <div style="flex:1"><span class="trigger-chip">Manual</span> Admin override approval</div>
-          <div style="width:80px"><span style="font-size:11px;color:#1565c0">Manual</span></div>
+          <div style="width:80px"><span style="font-size:11px;color:#147966">Manual</span></div>
           <div style="width:100px"><button class="btn-ol btn-sm" onclick="document.getElementById('editTransitionModal').style.display='flex'">Edit</button></div>
         </div>
         <div class="transition-row">
@@ -206,7 +206,7 @@
           <div style="width:30px"><i class="fas fa-arrow-right" style="color:#9e9e9e"></i></div>
           <div style="width:180px"><span class="status-badge st-hold">Compliance Hold</span></div>
           <div style="flex:1"><span class="trigger-chip">Manual</span> Admin compliance action</div>
-          <div style="width:80px"><span style="font-size:11px;color:#1565c0">Manual</span></div>
+          <div style="width:80px"><span style="font-size:11px;color:#147966">Manual</span></div>
           <div style="width:100px"><button class="btn-ol btn-sm" onclick="document.getElementById('editTransitionModal').style.display='flex'">Edit</button></div>
         </div>
         <div class="transition-row">
@@ -214,7 +214,7 @@
           <div style="width:30px"><i class="fas fa-arrow-right" style="color:#9e9e9e"></i></div>
           <div style="width:180px"><span class="status-badge st-active">Active</span></div>
           <div style="flex:1"><span class="trigger-chip">Manual</span> Admin action (with re-verification)</div>
-          <div style="width:80px"><span style="font-size:11px;color:#1565c0">Manual</span></div>
+          <div style="width:80px"><span style="font-size:11px;color:#147966">Manual</span></div>
           <div style="width:100px"><button class="btn-ol btn-sm" onclick="document.getElementById('editTransitionModal').style.display='flex'">Edit</button></div>
         </div>
         <div class="transition-row">
@@ -222,7 +222,7 @@
           <div style="width:30px"><i class="fas fa-arrow-right" style="color:#9e9e9e"></i></div>
           <div style="width:180px"><span class="status-badge st-active">Active</span></div>
           <div style="flex:1"><span class="trigger-chip">Manual</span> Compliance review & clearance</div>
-          <div style="width:80px"><span style="font-size:11px;color:#1565c0">Manual</span></div>
+          <div style="width:80px"><span style="font-size:11px;color:#147966">Manual</span></div>
           <div style="width:100px"><button class="btn-ol btn-sm" onclick="document.getElementById('editTransitionModal').style.display='flex'">Edit</button></div>
         </div>
         <div class="transition-row">
@@ -230,7 +230,7 @@
           <div style="width:30px"><i class="fas fa-arrow-right" style="color:#9e9e9e"></i></div>
           <div style="width:180px"><span class="status-badge st-suspended">Suspended</span></div>
           <div style="flex:1"><span class="trigger-chip">Manual</span> Admin disciplinary action</div>
-          <div style="width:80px"><span style="font-size:11px;color:#1565c0">Manual</span></div>
+          <div style="width:80px"><span style="font-size:11px;color:#147966">Manual</span></div>
           <div style="width:100px"><button class="btn-ol btn-sm" onclick="document.getElementById('editTransitionModal').style.display='flex'">Edit</button></div>
         </div>
         <div class="transition-row">
@@ -238,7 +238,7 @@
           <div style="width:30px"><i class="fas fa-arrow-right" style="color:#9e9e9e"></i></div>
           <div style="width:180px"><span class="status-badge st-active">Active</span></div>
           <div style="flex:1"><span class="trigger-chip">Manual</span> Compliance resolved + admin re-verification</div>
-          <div style="width:80px"><span style="font-size:11px;color:#1565c0">Manual</span></div>
+          <div style="width:80px"><span style="font-size:11px;color:#147966">Manual</span></div>
           <div style="width:100px"><button class="btn-ol btn-sm" onclick="document.getElementById('editTransitionModal').style.display='flex'">Edit</button></div>
         </div>
         <div class="transition-row">
@@ -259,12 +259,12 @@
         <table class="tbl" id="tblExport1">
           <thead><tr><th>Agent</th><th>NPN</th><th>From</th><th>To</th><th>Trigger</th><th>Triggered By</th><th>Date/Time</th><th></th></tr></thead>
           <tbody>
-            <tr><td>Alex Rivera</td><td>6601234</td><td><span class="status-badge st-pending">Pending</span></td><td><span class="status-badge st-active">Active</span></td><td>All onboarding gates passed</td><td><span style="font-size:11px;color:#2e7d32"><i class="fas fa-robot"></i> System</span></td><td>05 25,2026 09:14 AM</td><td><button class="btn-ol btn-sm" onclick="document.getElementById('detailModal').style.display='flex'">Detail</button></td></tr>
-            <tr><td>James Chen</td><td>8823441</td><td><span class="status-badge st-active">Active</span></td><td><span class="status-badge st-hold">Compliance Hold</span></td><td>NIPR License Expired — FL</td><td><span style="font-size:11px;color:#2e7d32"><i class="fas fa-robot"></i> NIPR Alert</span></td><td>05 24,2026 02:00 AM</td><td><button class="btn-ol btn-sm" onclick="document.getElementById('detailModal').style.display='flex'">Detail</button></td></tr>
-            <tr><td>Sarah Kim</td><td>7712099</td><td><span class="status-badge st-hold">Compliance Hold</span></td><td><span class="status-badge st-active">Active</span></td><td>Compliance review & clearance</td><td><span style="font-size:11px;color:#1565c0"><i class="fas fa-user"></i> Sandra Adams</span></td><td>05 23,2026 03:22 PM</td><td><button class="btn-ol btn-sm" onclick="document.getElementById('detailModal').style.display='flex'">Detail</button></td></tr>
-            <tr><td>David Martinez</td><td>5509871</td><td><span class="status-badge st-inactive">Inactive</span></td><td><span class="status-badge st-terminated">Terminated</span></td><td>12-month inactivity auto-termination</td><td><span style="font-size:11px;color:#2e7d32"><i class="fas fa-robot"></i> Rule Engine</span></td><td>05 22,2026 02:00 AM</td><td><button class="btn-ol btn-sm" onclick="document.getElementById('detailModal').style.display='flex'">Detail</button></td></tr>
-            <tr><td>Maria Rodriguez</td><td>9934122</td><td><span class="status-badge st-active">Active</span></td><td><span class="status-badge st-suspended">Suspended</span></td><td>Admin disciplinary action</td><td><span style="font-size:11px;color:#1565c0"><i class="fas fa-user"></i> Sandra Adams</span></td><td>05 21,2026 11:45 AM</td><td><button class="btn-ol btn-sm" onclick="document.getElementById('detailModal').style.display='flex'">Detail</button></td></tr>
-            <tr><td>Kevin Park</td><td>4478923</td><td><span class="status-badge st-active">Active</span></td><td><span class="status-badge st-hold">Compliance Hold</span></td><td>AHIP certification non-renewal</td><td><span style="font-size:11px;color:#2e7d32"><i class="fas fa-robot"></i> System</span></td><td>05 20,2026 02:00 AM</td><td><button class="btn-ol btn-sm" onclick="document.getElementById('detailModal').style.display='flex'">Detail</button></td></tr>
+            <tr><td>Alex Rivera</td><td>6601234</td><td><span class="status-badge st-pending">Pending</span></td><td><span class="status-badge st-active">Active</span></td><td>All onboarding gates passed</td><td><span style="font-size:11px;color:#2e7d32"><i class="fas fa-robot"></i> System</span></td><td>05/25/2026 09:14 AM</td><td><button class="btn-ol btn-sm" onclick="document.getElementById('detailModal').style.display='flex'">Detail</button></td></tr>
+            <tr><td>James Chen</td><td>8823441</td><td><span class="status-badge st-active">Active</span></td><td><span class="status-badge st-hold">Compliance Hold</span></td><td>NIPR License Expired — FL</td><td><span style="font-size:11px;color:#2e7d32"><i class="fas fa-robot"></i> NIPR Alert</span></td><td>05/24/2026 02:00 AM</td><td><button class="btn-ol btn-sm" onclick="document.getElementById('detailModal').style.display='flex'">Detail</button></td></tr>
+            <tr><td>Sarah Kim</td><td>7712099</td><td><span class="status-badge st-hold">Compliance Hold</span></td><td><span class="status-badge st-active">Active</span></td><td>Compliance review & clearance</td><td><span style="font-size:11px;color:#147966"><i class="fas fa-user"></i> Sandra Adams</span></td><td>05/23/2026 03:22 PM</td><td><button class="btn-ol btn-sm" onclick="document.getElementById('detailModal').style.display='flex'">Detail</button></td></tr>
+            <tr><td>David Martinez</td><td>5509871</td><td><span class="status-badge st-inactive">Inactive</span></td><td><span class="status-badge st-terminated">Terminated</span></td><td>12-month inactivity auto-termination</td><td><span style="font-size:11px;color:#2e7d32"><i class="fas fa-robot"></i> Rule Engine</span></td><td>05/22/2026 02:00 AM</td><td><button class="btn-ol btn-sm" onclick="document.getElementById('detailModal').style.display='flex'">Detail</button></td></tr>
+            <tr><td>Maria Rodriguez</td><td>9934122</td><td><span class="status-badge st-active">Active</span></td><td><span class="status-badge st-suspended">Suspended</span></td><td>Admin disciplinary action</td><td><span style="font-size:11px;color:#147966"><i class="fas fa-user"></i> Sandra Adams</span></td><td>05/21/2026 11:45 AM</td><td><button class="btn-ol btn-sm" onclick="document.getElementById('detailModal').style.display='flex'">Detail</button></td></tr>
+            <tr><td>Kevin Park</td><td>4478923</td><td><span class="status-badge st-active">Active</span></td><td><span class="status-badge st-hold">Compliance Hold</span></td><td>AHIP certification non-renewal</td><td><span style="font-size:11px;color:#2e7d32"><i class="fas fa-robot"></i> System</span></td><td>05/20/2026 02:00 AM</td><td><button class="btn-ol btn-sm" onclick="document.getElementById('detailModal').style.display='flex'">Detail</button></td></tr>
           </tbody>
         </table>
       </div>
@@ -273,7 +273,7 @@
     <!-- Audit Log -->
     <div class="card mb16" id="auditLogSection">
       <div class="card-hdr" style="flex-wrap:wrap;gap:8px">
-        <h5><i class="fas fa-history" style="margin-right:6px;color:#1a237e"></i>Transition Audit Log</h5>
+        <h5><i class="fas fa-history" style="margin-right:6px;color:#002624"></i>Transition Audit Log</h5>
         <div style="display:flex;align-items:center;gap:8px;margin-left:auto;flex-wrap:wrap">
           <label style="font-size:11px;color:#5f6368;font-weight:600">From</label>
           <input type="date" class="form-control" style="width:140px;font-size:12px" value="2026-05-01">
@@ -327,7 +327,7 @@
               <td style="color:#9e9e9e;font-size:11px;padding:0 4px"><i class="fas fa-arrow-right"></i></td>
               <td><span class="lc-status ls-active" style="font-size:10px">Active</span></td>
               <td style="font-size:11px">NIPR reinstatement confirmed</td>
-              <td><span style="background:#e3f2fd;color:#0d47a1;padding:2px 7px;border-radius:6px;font-size:10px;font-weight:600">Manual</span></td>
+              <td><span style="background:#e8f5f2;color:#0f6a62;padding:2px 7px;border-radius:6px;font-size:10px;font-weight:600">Manual</span></td>
               <td style="font-size:11px">Sandra Adams</td>
               <td style="font-size:10px;color:#5f6368">Agent, Upline</td>
             </tr>
@@ -349,7 +349,7 @@
               <td style="color:#9e9e9e;font-size:11px;padding:0 4px"><i class="fas fa-arrow-right"></i></td>
               <td><span class="lc-status ls-suspended" style="font-size:10px">Suspended</span></td>
               <td style="font-size:11px">SOA compliance investigation pending</td>
-              <td><span style="background:#e3f2fd;color:#0d47a1;padding:2px 7px;border-radius:6px;font-size:10px;font-weight:600">Manual</span></td>
+              <td><span style="background:#e8f5f2;color:#0f6a62;padding:2px 7px;border-radius:6px;font-size:10px;font-weight:600">Manual</span></td>
               <td style="font-size:11px">Sandra Adams</td>
               <td style="font-size:10px;color:#5f6368">Agent, Compliance</td>
             </tr>
@@ -375,7 +375,7 @@
 <div class="overlay-bg" id="overBg" onclick="closeSlide()"></div>
 <div class="slide-over" id="historySlide">
   <div class="so-hdr">
-    <div><div style="font-size:15px;font-weight:700;color:#1a237e" id="historyTitle"></div><div style="font-size:11px;color:#9e9e9e;margin-top:2px" id="historySub"></div></div>
+    <div><div style="font-size:15px;font-weight:700;color:#002624" id="historyTitle"></div><div style="font-size:11px;color:#9e9e9e;margin-top:2px" id="historySub"></div></div>
     <button onclick="closeSlide()" style="background:none;border:none;font-size:22px;cursor:pointer;color:#9e9e9e">&times;</button>
   </div>
   <div style="padding:22px" id="historyBody"></div>
@@ -481,7 +481,7 @@
         <tr><td style="padding:6px 8px;border-bottom:1px solid #f0f0f0;color:#757575">To Status</td><td style="padding:6px 8px;border-bottom:1px solid #f0f0f0"><span class="status-badge st-hold">Compliance Hold</span></td></tr>
         <tr><td style="padding:6px 8px;border-bottom:1px solid #f0f0f0;color:#757575">Trigger</td><td style="padding:6px 8px;border-bottom:1px solid #f0f0f0">NIPR License Expired — State: FL</td></tr>
         <tr><td style="padding:6px 8px;border-bottom:1px solid #f0f0f0;color:#757575">Trigger Source</td><td style="padding:6px 8px;border-bottom:1px solid #f0f0f0"><i class="fas fa-robot" style="color:#2e7d32"></i> NIPR Alert Webhook (Alert ID: NIPR-2026-04821)</td></tr>
-        <tr><td style="padding:6px 8px;border-bottom:1px solid #f0f0f0;color:#757575">Date/Time</td><td style="padding:6px 8px;border-bottom:1px solid #f0f0f0">05 24,2026, 02:00:14 AM ET</td></tr>
+        <tr><td style="padding:6px 8px;border-bottom:1px solid #f0f0f0;color:#757575">Date/Time</td><td style="padding:6px 8px;border-bottom:1px solid #f0f0f0">05/24/2026, 02:00:14 AM ET</td></tr>
         <tr><td style="padding:6px 8px;border-bottom:1px solid #f0f0f0;color:#757575">Notifications Sent</td><td style="padding:6px 8px;border-bottom:1px solid #f0f0f0">Agent (email), Compliance Team (portal), Upline (email)</td></tr>
         <tr><td style="padding:6px 8px;border-bottom:1px solid #f0f0f0;color:#757575">Access Restrictions Applied</td><td style="padding:6px 8px;border-bottom:1px solid #f0f0f0">Enrollment submission blocked, lead assignment paused</td></tr>
         <tr><td style="padding:6px 8px;color:#757575">OEC Feed Impact</td><td style="padding:6px 8px">Agent marked as "Not Ready to Sell" in next daily feed</td></tr>
@@ -491,12 +491,12 @@
   </div>
 </div>
 <!-- Footer -->
-<footer style="background:#1a237e;color:#fff;text-align:center;padding:16px 24px;font-size:12px;margin-top:32px">
-  <div style="font-weight:700;margin-bottom:4px">Gold Kidney Health Plan, Inc.&reg;</div>
-  <div style="opacity:.85;margin-bottom:4px">Enrollment in Gold Kidney Health Plan depends on contract renewal.</div>
-  <div style="opacity:.7">Last Updated: 03 31,2026 &nbsp;|&nbsp; Copyright &copy; 2026 Gold Kidney Health Plan</div>
+<footer style="background:#002624;color:#fff;text-align:center;padding:16px 24px;font-size:12px;margin-top:32px">
+  <div style="font-weight:700;margin-bottom:4px">EnrollAxis, Inc.&reg;</div>
+  <div style="opacity:.85;margin-bottom:4px">Enrollment in EnrollAxis depends on contract renewal.</div>
+  <div style="opacity:.7">Last Updated: 03/31/2026 &nbsp;|&nbsp; Copyright &copy; 2026 EnrollAxis</div>
 </footer>
-<script src="../assets/nfp-actions.js"></script>
+<script src="../assets/nfp-actions.js?v=nfp-switcher-bg-1"></script>
 <script>
 var TRANSITIONS={Pending:['Active'],Active:['Inactive','Compliance Hold','Suspended','Terminated'],Inactive:['Active','Suspended','Terminated'],'Compliance Hold':['Active','Suspended','Terminated'],Suspended:['Active','Terminated'],Terminated:[]};
 var STATUS_CLS={Pending:'ls-pending',Active:'ls-active',Inactive:'ls-inactive','Compliance Hold':'ls-hold',Suspended:'ls-suspended',Terminated:'ls-terminated'};
@@ -538,7 +538,7 @@ function viewHistory(id,name,npn,status){
     var fromC=STATUS_CLS[h.from]||'ls-pending';
     var toC=STATUS_CLS[h.to]||'ls-pending';
     var last=i===rev.length-1;
-    html+='<div style="display:flex;gap:12px;margin-bottom:10px"><div style="display:flex;flex-direction:column;align-items:center"><div style="width:10px;height:10px;border-radius:50%;background:'+(i===0?'#1b5e20':'#1a237e')+';flex-shrink:0;margin-top:5px"></div>'+(last?'':'<div style="width:2px;background:#e8eaed;margin-left:4px;flex:1;min-height:18px"></div>')+'</div><div style="flex:1;background:#f8f9fa;border-radius:8px;padding:10px"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px"><span class="lc-status '+fromC+'" style="font-size:10px">'+h.from+'</span><i class="fas fa-arrow-right" style="color:#9e9e9e;font-size:10px"></i><span class="lc-status '+toC+'" style="font-size:10px">'+h.to+'</span></div><div style="font-size:11px;color:#5f6368;margin-bottom:3px">'+h.ts+' UTC &bull; '+h.by+'</div><div style="font-size:11px;color:#3c4043">'+h.reason+'</div><div style="font-size:10px;color:#9e9e9e;margin-top:2px">Ref: <code>'+h.ref+'</code></div></div></div>';
+    html+='<div style="display:flex;gap:12px;margin-bottom:10px"><div style="display:flex;flex-direction:column;align-items:center"><div style="width:10px;height:10px;border-radius:50%;background:'+(i===0?'#1b5e20':'#002624')+';flex-shrink:0;margin-top:5px"></div>'+(last?'':'<div style="width:2px;background:#e8eaed;margin-left:4px;flex:1;min-height:18px"></div>')+'</div><div style="flex:1;background:#f8f9fa;border-radius:8px;padding:10px"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px"><span class="lc-status '+fromC+'" style="font-size:10px">'+h.from+'</span><i class="fas fa-arrow-right" style="color:#9e9e9e;font-size:10px"></i><span class="lc-status '+toC+'" style="font-size:10px">'+h.to+'</span></div><div style="font-size:11px;color:#5f6368;margin-bottom:3px">'+h.ts+' UTC &bull; '+h.by+'</div><div style="font-size:11px;color:#3c4043">'+h.reason+'</div><div style="font-size:10px;color:#9e9e9e;margin-top:2px">Ref: <code>'+h.ref+'</code></div></div></div>';
   });
   if(status==='Terminated') html+='<div style="background:#f1f3f4;border-radius:8px;padding:10px 14px;font-size:12px;color:#616161;margin-top:12px"><i class="fas fa-info-circle" style="margin-right:6px"></i>Agent is Terminated. Re-entry requires a new full onboarding cycle.</div>';
   if(status==='Active'&&id==='thomas-wright') html+='<div style="background:#fff8e1;border:1px solid #ffe082;border-radius:8px;padding:10px 14px;font-size:12px;color:#e65100;margin-top:12px"><i class="fas fa-exclamation-triangle" style="margin-right:6px"></i><strong>11-Month Warning Active.</strong> Auto-Inactive transition on 2026-06-01 if no new enrollment submitted.</div>';

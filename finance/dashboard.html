@@ -2,15 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Finance Admin Dashboard | Gold Kidney</title>
+<title>Finance Admin Dashboard | EnrollAxis</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-<link rel="stylesheet" href="../assets/nfp.css">
-<style>:root{--sb:#2e7d32}</style>
+<link rel="stylesheet" href="../assets/nfp.css?v=nfp-switcher-bg-1">
 </head>
 <body>
 <nav class="sidebar">
-  <div class="sb-brand"><div class="carrier">Gold Kidney Health Plan</div><div class="portal"><i class="fas fa-dollar-sign" style="margin-right:8px;opacity:.8"></i>Finance Portal</div></div>
+  <div class="sb-brand"><div class="carrier">AaNeel Ensure</div><div class="portal"><i class="fas fa-dollar-sign" style="margin-right:8px;opacity:.8"></i>Finance Portal</div></div>
   <div class="sb-nav">
     <a href="dashboard.html" class="active"><i class="fas fa-tachometer-alt"></i>Dashboard</a>
     <div class="sb-section">Commission Processing</div>
@@ -42,7 +41,7 @@
 
 <div class="main">
   <div class="topbar">
-    <div class="topbar-left"><div class="brand-top-left" style="font-size:11px;font-weight:700;color:#1a237e;letter-spacing:.5px;margin-bottom:2px"><i class="fas fa-heartbeat" style="margin-right:4px;color:#c62828"></i>GOLD KIDNEY</div><h4>Finance Admin Dashboard</h4></div>
+    <div class="topbar-left"><div class="brand-top-left" style="font-size:11px;font-weight:700;color:#002624;letter-spacing:.5px;margin-bottom:2px"><img src="../assets/brand/enrollaxis-icon.png" alt="" width="13" height="13" style="margin-right:5px;vertical-align:-2px">ENROLLAXIS</div><h4>Finance Admin Dashboard</h4></div>
     <div class="dflex g8">
       <button class="btn-ol btn-sm" onclick="nfpExport('Data')"><i class="fas fa-download"></i>Export Report</button>
       <button class="btn-pr btn-sm"><i class="fas fa-play"></i>Run Batch</button>
@@ -55,7 +54,7 @@
     <div class="row-grid" style="margin-bottom:12px">
       <div class="col-1"><a href="batch-review.html" style="text-decoration:none;color:inherit"><div class="stat-card"><div class="stat-icon" style="background:#e8f5e9;color:#2e7d32"><i class="fas fa-money-bill-wave"></i></div><div><div class="stat-label">Total Paid (CY2026)</div><div class="stat-val">$438,216</div></div></div></div>
       <div class="col-1"><a href="manual-adjustments.html" style="text-decoration:none;color:inherit"><div class="stat-card"><div class="stat-icon" style="background:#e8f5e9;color:#2e7d32"><i class="fas fa-calendar-check"></i></div><div><div class="stat-label">Last Batch Paid</div><div class="stat-val">$87,432</div><div class="stat-sub text-muted">BATCH-2026-05 — May 17</div></div></a></div></div>
-      <div class="col-1"><a href="chargebacks.html" style="text-decoration:none;color:inherit"><div class="stat-card"><div class="stat-icon" style="background:#e3f2fd;color:#0d47a1"><i class="fas fa-calendar-alt"></i></div><div><div class="stat-label">Total Payable This Month</div><div class="stat-val">$91,200</div><div class="stat-sub text-muted">Estimated (Jun 2026)</div></div></div></div>
+      <div class="col-1"><a href="chargebacks.html" style="text-decoration:none;color:inherit"><div class="stat-card"><div class="stat-icon" style="background:#e8f5f2;color:#0f6a62"><i class="fas fa-calendar-alt"></i></div><div><div class="stat-label">Total Payable This Month</div><div class="stat-val">$91,200</div><div class="stat-sub text-muted">Estimated (Jun 2026)</div></div></div></div>
       <div class="col-1"><a href="hra-review.html" style="text-decoration:none;color:inherit"><div class="stat-card"><div class="stat-icon" style="background:#fff8e1;color:#e65100"><i class="fas fa-hourglass-half"></i></div><div><div class="stat-label">HRA Incentives Pending</div><div class="stat-val">14</div><div class="stat-sub text-muted">Awaiting Finance approval</div></div></a></div></div>
     </div>
     <!-- Stats Row 2 -->
@@ -63,7 +62,7 @@
       <div class="col-1"><a href="chargebacks.html" style="text-decoration:none;color:inherit"><div class="stat-card"><div class="stat-icon" style="background:#ffebee;color:#c62828"><i class="fas fa-bolt"></i></div><div><div class="stat-label">Chargebacks (MTD)</div><div class="stat-val">$0</div><div class="stat-sub" style="color:#2e7d32">No chargebacks this month</div></div></a></div></div>
       <div class="col-1"><div class="stat-card"><div class="stat-icon" style="background:#fff3e0;color:#e65100"><i class="fas fa-undo"></i></div><div><div class="stat-label">Pending Chargebacks</div><div class="stat-val">2</div><div class="stat-sub text-muted">Awaiting confirmation</div></div></a></div></div>
       <div class="col-1"><div class="stat-card"><div class="stat-icon" style="background:#ffebee;color:#c62828"><i class="fas fa-gavel"></i></div><div><div class="stat-label">Disputes Open</div><div class="stat-val">3</div><div class="stat-sub text-muted">Avg age: 4.2 days</div></div></a></div></div>
-      <div class="col-1"><div class="stat-card" id="liabilityTile" style="border-left:3px solid #2e7d32"><div class="stat-icon" style="background:#e8f5e9;color:#2e7d32"><i class="fas fa-file-invoice-dollar"></i></div><div style="flex:1"><div class="stat-label">Commission Liability <span id="liabilityBadge" class="bdg b-green" style="font-size:10px;margin-left:4px;vertical-align:middle">Live</span></div><div class="stat-val" id="liabilityVal">$112,843.00</div><div class="stat-sub text-muted" id="liabilityMeta">Accrued + Calculated (Jun cycle)</div><div style="margin-top:4px;display:flex;align-items:center;gap:6px"><span class="text-muted" id="liabilityRefreshTs" style="font-size:10px">Refreshed: 05 29,2026 10:47 AM</span><button onclick="refreshLiability()" style="font-size:10px;padding:1px 8px;border:1px solid #2e7d32;background:#fff;border-radius:4px;color:#2e7d32;cursor:pointer"><i class="fas fa-sync-alt"></i></button></div></div></div></div>
+      <div class="col-1"><div class="stat-card" id="liabilityTile" style="border-left:3px solid #2e7d32"><div class="stat-icon" style="background:#e8f5e9;color:#2e7d32"><i class="fas fa-file-invoice-dollar"></i></div><div style="flex:1"><div class="stat-label">Commission Liability <span id="liabilityBadge" class="bdg b-green" style="font-size:10px;margin-left:4px;vertical-align:middle">Live</span></div><div class="stat-val" id="liabilityVal">$112,843.00</div><div class="stat-sub text-muted" id="liabilityMeta">Accrued + Calculated (Jun cycle)</div><div style="margin-top:4px;display:flex;align-items:center;gap:6px"><span class="text-muted" id="liabilityRefreshTs" style="font-size:10px">Refreshed: 05/29/2026 10:47 AM</span><button onclick="refreshLiability()" style="font-size:10px;padding:1px 8px;border:1px solid #2e7d32;background:#fff;border-radius:4px;color:#2e7d32;cursor:pointer"><i class="fas fa-sync-alt"></i></button></div></div></div></div>
     </div>
 
     <!-- CM-18: Near Real-Time Processing SLA -->
@@ -205,7 +204,7 @@
     <div class="row-grid" style="margin-top:16px;margin-bottom:40px">
       <div class="col-2">
         <div class="card">
-          <div class="card-hdr"><h5><i class="fas fa-chart-bar" style="color:#1a237e;margin-right:6px"></i>Monthly Payout Summary</h5></div>
+          <div class="card-hdr"><h5><i class="fas fa-chart-bar" style="color:#002624;margin-right:6px"></i>Monthly Payout Summary</h5></div>
           <div class="card-body" style="padding:16px"><canvas id="payoutChart" height="200"></canvas></div>
         </div>
       </div>
@@ -230,7 +229,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
-<script src="../assets/nfp-actions.js"></script>
+<script src="../assets/nfp-actions.js?v=nfp-switcher-bg-1"></script>
 <script>
 // US-6.18 Near-Real-Time Commission Liability
 const ACCRUED_BASE=112843.00;
@@ -266,7 +265,7 @@ new Chart(document.getElementById('payoutChart'), {
     datasets: [{
       label: 'Total Paid ($K)',
       data: [72, 78, 75, 82, 87, 91],
-      backgroundColor: '#1a237e',
+      backgroundColor: '#002624',
       borderRadius: 4
     }]
   },
@@ -280,7 +279,7 @@ new Chart(document.getElementById('commTypeChart'), {
     labels: ['Initial','Renewal','HRA Incentive','Healthy Visit','Override'],
     datasets: [{
       data: [42, 28, 8, 12, 10],
-      backgroundColor: ['#1565c0','#2e7d32','#7b1fa2','#e65100','#00838f']
+      backgroundColor: ['#147966','#2e7d32','#7b1fa2','#e65100','#00838f']
     }]
   },
   options: { responsive: true, plugins: { legend: { position: 'right' } } }
@@ -405,10 +404,10 @@ function recalcOverrides() {
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:12px;margin-bottom:10px">
           <div><span style="font-weight:600;color:#5f6368;font-size:10px;display:block">Event</span>HRA Completion</div>
           <div><span style="font-weight:600;color:#5f6368;font-size:10px;display:block">Member</span>Dorothy Harris (MBI ***-**-3356)</div>
-          <div><span style="font-weight:600;color:#5f6368;font-size:10px;display:block">Date</span>06 03,2026</div>
+          <div><span style="font-weight:600;color:#5f6368;font-size:10px;display:block">Date</span>06/03/2026</div>
           <div><span style="font-weight:600;color:#5f6368;font-size:10px;display:block">Amount Withheld</span><strong style="color:#c62828">$25.00</strong></div>
         </div>
-        <div style="font-size:11px;padding:8px 10px;background:#f8f9fa;border-radius:4px"><strong>Reason:</strong> Agent status = Inactive (effective 05 28,2026). Incentive trigger blocked.</div>
+        <div style="font-size:11px;padding:8px 10px;background:#f8f9fa;border-radius:4px"><strong>Reason:</strong> Agent status = Inactive (effective 05/28/2026). Incentive trigger blocked.</div>
         <div style="margin-top:10px;display:flex;gap:8px">
           <button class="btn-pr btn-sm" style="font-size:10px" onclick="resolveException('Sarah Kim','5501887','reassign')"><i class="fas fa-user-plus" style="margin-right:4px"></i>Reassign to Active AOR</button>
           <button class="btn-ol btn-sm" style="font-size:10px" onclick="resolveException('Sarah Kim','5501887','reinstate')"><i class="fas fa-undo" style="margin-right:4px"></i>Reinstate & Pay</button>
@@ -428,7 +427,7 @@ function recalcOverrides() {
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:12px;margin-bottom:10px">
           <div><span style="font-weight:600;color:#5f6368;font-size:10px;display:block">Event</span>Healthy Visit — ESRD (DUO-confirmed)</div>
           <div><span style="font-weight:600;color:#5f6368;font-size:10px;display:block">Member</span>Patient record (redacted)</div>
-          <div><span style="font-weight:600;color:#5f6368;font-size:10px;display:block">Date</span>06 05,2026</div>
+          <div><span style="font-weight:600;color:#5f6368;font-size:10px;display:block">Date</span>06/05/2026</div>
           <div><span style="font-weight:600;color:#5f6368;font-size:10px;display:block">Amount Withheld</span><strong style="color:#c62828">$375.00</strong></div>
         </div>
         <div style="font-size:11px;padding:8px 10px;background:#f8f9fa;border-radius:4px"><strong>Reason:</strong> Agent status = Suspended (compliance hold). Incentive trigger blocked.</div>
@@ -460,10 +459,10 @@ function resolveException(name, npn, action) {
 </script>
 
 <!-- Footer -->
-<footer style="background:#1a237e;color:#fff;text-align:center;padding:16px 24px;font-size:12px;margin-top:32px">
-  <div style="font-weight:700;margin-bottom:4px">Gold Kidney Health Plan, Inc.&reg;</div>
-  <div style="opacity:.85;margin-bottom:4px">Enrollment in Gold Kidney Health Plan depends on contract renewal.</div>
-  <div style="opacity:.7">Last Updated: 06 08,2026 &nbsp;|&nbsp; Copyright &copy; 2026 Gold Kidney Health Plan</div>
+<footer style="background:#002624;color:#fff;text-align:center;padding:16px 24px;font-size:12px;margin-top:32px">
+  <div style="font-weight:700;margin-bottom:4px">EnrollAxis, Inc.&reg;</div>
+  <div style="opacity:.85;margin-bottom:4px">Enrollment in EnrollAxis depends on contract renewal.</div>
+  <div style="opacity:.7">Last Updated: 06/08/2026 &nbsp;|&nbsp; Copyright &copy; 2026 EnrollAxis</div>
 </footer>
 </body>
 </html>

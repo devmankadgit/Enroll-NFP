@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>State Reporting | Gold Kidney Finance</title>
+<title>State Reporting | EnrollAxis Finance</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-<link rel="stylesheet" href="../assets/nfp.css">
+<link rel="stylesheet" href="../assets/nfp.css?v=nfp-switcher-bg-1">
 <style>
-:root{--sb:#2e7d32}
+
 .tab-btns{display:flex;gap:0;border-bottom:2px solid #e8eaed;margin-bottom:16px}
 .tab-btn{padding:8px 18px;font-size:13px;font-weight:500;color:#5f6368;cursor:pointer;border:none;background:none;border-bottom:2px solid transparent;margin-bottom:-2px}
 .tab-btn.active{color:#004d40;border-bottom-color:#004d40;font-weight:600}
@@ -23,7 +23,7 @@ input:checked+.toggle-slider:before{transform:translateX(20px)}
 </head>
 <body>
 <nav class="sidebar">
-  <div class="sb-brand"><div class="carrier">Gold Kidney Health Plan</div><div class="portal"><i class="fas fa-dollar-sign" style="margin-right:8px;opacity:.8"></i>Finance Portal</div></div>
+  <div class="sb-brand"><div class="carrier">AaNeel Ensure</div><div class="portal"><i class="fas fa-dollar-sign" style="margin-right:8px;opacity:.8"></i>Finance Portal</div></div>
   <div class="sb-nav">
     <a href="dashboard.html"><i class="fas fa-tachometer-alt"></i>Dashboard</a>
     <div class="sb-section">Commission Processing</div>
@@ -56,7 +56,7 @@ input:checked+.toggle-slider:before{transform:translateX(20px)}
 <div class="main">
   <div class="topbar">
     <div class="topbar-left">
-      <div class="brand-top-left" style="font-size:11px;font-weight:700;color:#1a237e;letter-spacing:.5px;margin-bottom:2px"><i class="fas fa-heartbeat" style="margin-right:4px;color:#c62828"></i>GOLD KIDNEY</div>
+      <div class="brand-top-left" style="font-size:11px;font-weight:700;color:#002624;letter-spacing:.5px;margin-bottom:2px"><img src="../assets/brand/enrollaxis-icon.png" alt="" width="13" height="13" style="margin-right:5px;vertical-align:-2px">ENROLLAXIS</div>
       <h4>Multi-State Payment Management &amp; State Reporting</h4>
       <ol class="breadcrumb-bar"><li><a href="dashboard.html">Finance Portal</a></li><li>State Reporting</li></ol>
     </div>
@@ -153,6 +153,7 @@ input:checked+.toggle-slider:before{transform:translateX(20px)}
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/nfp-dates.js"></script>
 <script>
 const stateConfigs = [
   {code:'FL',name:'Florida',reportingEnabled:true,withholdingRate:0,note:'Primary operating state. All commission types reportable.',status:'Active',modifiedBy:'System',modifiedAt:'2026-01-01'},
@@ -182,17 +183,17 @@ function renderStateConfig(){
     <td><input style="width:100%;font-size:12.5px;border:1px solid #e0e0e0;border-radius:6px;padding:4px 8px" id="snote_${i}" value="${s.note}"></td>
     <td><span class="bdg ${s.status==='Active'?'b-green':'b-grey'}" style="font-size:11px">${s.status}</span></td>
     <td style="font-size:12px">${s.modifiedBy}</td>
-    <td style="font-size:12px">${s.modifiedAt}</td>
+    <td style="font-size:12px">${formatDisplayDate(s.modifiedAt)}</td>
   </tr>`).join('');
 }
-function toggleStateReport(i,cb){stateConfigs[i].reportingEnabled=cb.checked; stateAudit.unshift({ts:'05 29,2026 '+new Date().toTimeString().slice(0,5),state:stateConfigs[i].code,field:'Reporting Enabled',old:(!cb.checked).toString(),newVal:cb.checked.toString(),by:'David Park'}); renderStateAudit();}
+function toggleStateReport(i,cb){stateConfigs[i].reportingEnabled=cb.checked; stateAudit.unshift({ts:'05/29/2026 '+new Date().toTimeString().slice(0,5),state:stateConfigs[i].code,field:'Reporting Enabled',old:(!cb.checked).toString(),newVal:cb.checked.toString(),by:'David Park'}); renderStateAudit();}
 function validateWithholding(i,input){const v=parseFloat(input.value);if(isNaN(v)||v<0||v>100){input.style.borderColor='#c62828';showToast('Withholding rate must be between 0 and 100.','warn');return;}input.style.borderColor='#e0e0e0';}
 function saveStateConfig(){
   stateConfigs.forEach((s,i)=>{
     const newRate=parseFloat(document.getElementById('swrate_'+i).value)||0;
     const newNote=document.getElementById('snote_'+i).value;
-    if(newRate!==s.withholdingRate){stateAudit.unshift({ts:'05 29,2026 '+new Date().toTimeString().slice(0,5),state:s.code,field:'Withholding Rate',old:s.withholdingRate+'%',newVal:newRate+'%',by:'David Park'}); s.withholdingRate=newRate;}
-    if(newNote!==s.note){stateAudit.unshift({ts:'05 29,2026 '+new Date().toTimeString().slice(0,5),state:s.code,field:'Reporting Note',old:s.note,newVal:newNote,by:'David Park'}); s.note=newNote;}
+    if(newRate!==s.withholdingRate){stateAudit.unshift({ts:'05/29/2026 '+new Date().toTimeString().slice(0,5),state:s.code,field:'Withholding Rate',old:s.withholdingRate+'%',newVal:newRate+'%',by:'David Park'}); s.withholdingRate=newRate;}
+    if(newNote!==s.note){stateAudit.unshift({ts:'05/29/2026 '+new Date().toTimeString().slice(0,5),state:s.code,field:'Reporting Note',old:s.note,newVal:newNote,by:'David Park'}); s.note=newNote;}
     s.modifiedBy='David Park'; s.modifiedAt='2026-05-29';
   });
   renderStateAudit(); showToast('State configuration changes saved and audit-logged.','success');
@@ -242,15 +243,15 @@ function exportStateCSV(){
 }
 
 function switchTab(btn,paneId){btn.parentElement.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');btn.closest('.page').querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));document.getElementById(paneId).classList.add('active');}
-function showToast(msg,type='info'){const t=document.getElementById('toast');const c={'success':'#1b5e20','warn':'#e65100','info':'#0d47a1','error':'#c62828'};t.innerHTML=`<div style="background:#fff;border-left:4px solid ${c[type]};border-radius:8px;padding:12px 16px;box-shadow:0 4px 20px rgba(0,0,0,.18);font-size:13.5px">${msg}</div>`;t.style.display='block';setTimeout(()=>t.style.display='none',5000);}
+function showToast(msg,type='info'){const t=document.getElementById('toast');const c={'success':'#1b5e20','warn':'#e65100','info':'#0f6a62','error':'#c62828'};t.innerHTML=`<div style="background:#fff;border-left:4px solid ${c[type]};border-radius:8px;padding:12px 16px;box-shadow:0 4px 20px rgba(0,0,0,.18);font-size:13.5px">${msg}</div>`;t.style.display='block';setTimeout(()=>t.style.display='none',5000);}
 
 renderStateConfig(); renderStateAudit();
 </script>
-<footer style="background:#1a237e;color:#fff;text-align:center;padding:16px 24px;font-size:12px;margin-top:32px">
-  <div style="font-weight:700;margin-bottom:4px">Gold Kidney Health Plan, Inc.&reg;</div>
-  <div style="opacity:.85;margin-bottom:4px">Enrollment in Gold Kidney Health Plan depends on contract renewal.</div>
-  <div style="opacity:.7">Last Updated: 06 08,2026 &nbsp;|&nbsp; Copyright &copy; 2026 Gold Kidney Health Plan</div>
+<footer style="background:#002624;color:#fff;text-align:center;padding:16px 24px;font-size:12px;margin-top:32px">
+  <div style="font-weight:700;margin-bottom:4px">EnrollAxis, Inc.&reg;</div>
+  <div style="opacity:.85;margin-bottom:4px">Enrollment in EnrollAxis depends on contract renewal.</div>
+  <div style="opacity:.7">Last Updated: 06/08/2026 &nbsp;|&nbsp; Copyright &copy; 2026 EnrollAxis</div>
 </footer>
-<script src="../assets/nfp-actions.js"></script>
+<script src="../assets/nfp-actions.js?v=nfp-switcher-bg-1"></script>
 </body>
 </html>
