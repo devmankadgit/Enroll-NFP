@@ -1304,3 +1304,165 @@ span.p-nav-item:hover [data-icon] {
   .p-carrier-name { font-size: 0.9375rem; }
   .p-header-product-logo { height: 24px; max-width: min(120px, 32vw); }
 }
+
+/* 404 - immersive off-map recovery */
+/* 404 - agent / broker portal (brand teal theme) */
+.p-404 {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.25rem;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 55% 45% at 12% 18%, rgba(137, 199, 101, 0.22), transparent 62%),
+    radial-gradient(ellipse 48% 40% at 90% 82%, rgba(69, 152, 141, 0.28), transparent 60%),
+    linear-gradient(160deg, #0d0e0e 0%, #0E4C44 42%, #12655a 68%, #177e71 100%);
+  color: var(--p-text);
+}
+.p-404-glow {
+  position: absolute;
+  width: min(34rem, 80vw);
+  height: min(34rem, 80vw);
+  top: 50%;
+  left: 50%;
+  translate: -50% -52%;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(137, 199, 101, 0.28) 0%, transparent 68%);
+  z-index: 0;
+  pointer-events: none;
+}
+.p-404-bg-path {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.9;
+}
+.p-404-panel {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 30rem);
+  min-height: min(34rem, calc(100vh - 4rem));
+  padding: 2.15rem 1.5rem 1.9rem;
+  border-radius: 1rem;
+  background:
+    linear-gradient(180deg, #F7FBFA 0%, #FFFFFF 42%);
+  border: 1px solid rgba(232, 242, 241, 0.55);
+  box-shadow: 0 22px 48px rgba(2, 13, 11, 0.32);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  animation: p-404-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.p-404-logo {
+  height: 30px;
+  width: auto;
+  margin: 0 auto;
+}
+.p-404-stage {
+  margin: 1.35rem auto 0;
+  width: min(100%, 24rem);
+  padding: 0.85rem 0.2rem 0.45rem;
+  border-radius: 1rem;
+  background:
+    radial-gradient(circle at 50% 40%, rgba(137, 199, 101, 0.16) 0%, transparent 58%),
+    linear-gradient(180deg, #E8F2F1 0%, #F7FBFA 100%);
+  box-shadow: inset 0 0 0 1px rgba(23, 126, 113, 0.1);
+}
+.p-404-art {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.p-404-route-line {
+  animation: p-404-dash 10s linear infinite;
+}
+.p-404-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: p-404-pulse 2.2s ease-out infinite;
+}
+.p-404-float-a {
+  animation: p-404-float 5.2s ease-in-out infinite;
+}
+.p-404-float-b {
+  animation: p-404-float 6.1s ease-in-out infinite reverse;
+}
+.p-404-panel h1 {
+  margin: 1.15rem 0 0;
+  font-family: var(--p-font-heading);
+  font-size: clamp(1.3rem, 3vw, 1.55rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: var(--p-text);
+  text-wrap: balance;
+}
+.p-404-copy {
+  margin: 0.55rem auto 0;
+  max-width: 36ch;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--p-muted);
+  text-wrap: pretty;
+}
+.p-404-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-top: 1.55rem;
+}
+.p-404-actions .p-btn {
+  min-width: 9.25rem;
+}
+
+@keyframes p-404-rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes p-404-dash {
+  to { stroke-dashoffset: -190; }
+}
+@keyframes p-404-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+@keyframes p-404-pulse {
+  0% { opacity: 1; }
+  70%, 100% { opacity: 0.35; }
+}
+
+@media (max-width: 640px) {
+  .p-404 { padding: 1.35rem 0.9rem 1.75rem; }
+  .p-404-panel {
+    min-height: min(30rem, calc(100vh - 2.75rem));
+    padding: 1.65rem 1.1rem 1.5rem;
+    border-radius: 0.9rem;
+  }
+  .p-404-stage { width: min(100%, 100%); margin-top: 1rem; padding: 0.65rem 0.15rem 0.3rem; }
+  .p-404-actions { flex-direction: column; align-items: stretch; }
+  .p-404-actions .p-btn { width: 100%; }
+  .p-404-copy { max-width: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .p-404-panel,
+  .p-404-route-line,
+  .p-404-pulse,
+  .p-404-float-a,
+  .p-404-float-b {
+    animation: none;
+  }
+}
+
+::selection {
+  background: rgba(23, 126, 113, 0.22);
+  color: #051917;
+}
