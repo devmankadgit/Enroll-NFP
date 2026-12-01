@@ -9,7 +9,7 @@ Use this file to continue work in a new Cursor chat. Paste or `@` this file at t
 | Branch | `NFP-Design` |
 | Remote | `origin` → `https://github.com/devmankadgit/Enroll-NFP.git` |
 | Tracking | `origin/NFP-Design` |
-| Latest commit | `6544b8d` - Landing polish, Gold Kidney rename, Portal Switcher across onboarding/member |
+| Latest commit | `6544b8d` - Landing polish, carrier rename, Portal Switcher across onboarding/member |
 | Repo root | `E:\Projects\EnrollAxis-onboarding-design` |
 | Local preview | `http://127.0.0.1:8787/` |
 
@@ -28,7 +28,7 @@ Static HTML NFP prototype for EnrollAxis portals. Recent focus: SSO entry flow, 
 ## Entry flow (start here)
 
 1. `portal/sso-login.html` - SSO Log In (from landing-dashboard design)
-2. `portal/select-carrier.html` - Choose carrier (`AaNeel Ensure Health Plan`, `Gold Kidney Health Plan`)
+2. `portal/select-carrier.html` - Choose carrier (`AaNeel Ensure Health Plan`, `Sunrise Agency Health Plan`)
 3. `portal/landing.html` - **Landing Dashboard** (shared portal switcher)
 
 Root `index.html` redirects to `portal/sso-login.html`.
@@ -84,7 +84,7 @@ Styles also live in `assets/nfp.css` and JS can inject fallback switcher CSS whe
 ## Commits since prior handoff themes
 
 1. `609ea09` - SSO login, carrier selection, shared portal switcher landing
-2. (this commit) - Landing UX polish, Gold Kidney rename, portal list cleanup, switcher in onboarding/member/agency-onboarding
+2. (this commit) - Landing UX polish, carrier rename, portal list cleanup, switcher in onboarding/member/agency-onboarding
 
 ## Key files to open first
 
@@ -124,12 +124,12 @@ Confirm git status, then help with: <YOUR NEXT TASK>.
 
 ## Do not re-do
 
-- Do not restore Gold Valley naming (carrier is **Gold Kidney Health Plan**)
+- Do not restore legacy carrier naming (selectable carrier is **Sunrise Agency Health Plan**)
 - Do not put Agency Onboarding back under Payer Admin on landing
 - Do not add Member Dashboard back on landing
 - Do not put a Register button CTA on the Member landing card (use normal route to `member/dtc-enrollment.html`)
 - Do not put Portal Switcher on outer `auth-member/login.html` unless asked (keep it inside member portal chrome)
-- Do not restore Gold Kidney branding on product cobrand (AaNeel Ensure stays cobrand; Gold Kidney is only a selectable carrier option)
+- Do not restore alternate carrier branding on product cobrand (AaNeel Ensure stays cobrand; Sunrise Agency Health Plan is only a selectable carrier option)
 - Do not re-add Checklist / State Appointments into the quick Case Detail modal on agency onboarding-cases
 - Do not flatten agency/agent hierarchy trees back to indented card lists
 
