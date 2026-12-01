@@ -32,9 +32,9 @@
   function formatDisplay(iso) {
     var d = parseISO(iso);
     if (!d) return '';
-    // Word joiners keep MM/DD/YYYY from wrapping on narrow layouts
-    var wj = '\u2060';
-    return pad(d.getMonth() + 1) + '/' + wj + pad(d.getDate()) + '/' + wj + d.getFullYear();
+    // Plain MM/DD/YYYY - avoid U+2060 word joiners that break exports and search.
+    // Nowrap is handled by .date-nowrap / applyNfpDateNowrap.
+    return pad(d.getMonth() + 1) + '/' + pad(d.getDate()) + '/' + d.getFullYear();
   }
 
   function sameDay(a, b) {

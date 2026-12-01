@@ -9,17 +9,19 @@
 // ═══════════════════════════════════════════════════════
 function formatDisplayDate(value) {
   if (value == null || value === '') return value == null ? '' : value;
-  var s = String(value).trim();
-  if (s === '-' || s === '—' || s === '&mdash;' || /^n\/?a$/i.test(s)) return s === '—' || s === '&mdash;' ? '-' : s;
-  // Word joiners after "/" keep MM/DD/YYYY from wrapping across lines on narrow grids.
-  var wj = '\u2060';
+  var s = String(value).trim().replace(/\u2060/g, '');
+  if (s === '-' || s === '\u2014' || s === '&mdash;' || /^n\/?a$/i.test(s)) {
+    return s === '\u2014' || s === '&mdash;' ? '-' : s;
+  }
+  // Do not insert U+2060 word joiners - they break CSV exports and typed grid search.
+  // Nowrap is handled by applyNfpDateNowrap CSS instead.
   if (/^\d{1,2}\/\d{1,2}\/\d{4}/.test(s)) {
     var slash = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(.*)$/);
     if (!slash) return s;
-    return ('0' + slash[1]).slice(-2) + '/' + wj + ('0' + slash[2]).slice(-2) + '/' + wj + slash[3] + slash[4];
+    return ('0' + slash[1]).slice(-2) + '/' + ('0' + slash[2]).slice(-2) + '/' + slash[3] + slash[4];
   }
   var iso = s.match(/^(\d{4})-(\d{2})-(\d{2})(.*)$/);
-  if (iso) return iso[2] + '/' + wj + iso[3] + '/' + wj + iso[1] + iso[4];
+  if (iso) return iso[2] + '/' + iso[3] + '/' + iso[1] + iso[4];
   return s;
 }
 
@@ -27,11 +29,18 @@ function formatDisplayDate(value) {
 // TOAST NOTIFICATION SYSTEM
 // ═══════════════════════════════════════════════════════
 (function() {
-  // Create toast container
-  var container = document.createElement('div');
-  container.id = 'nfp-toast-container';
-  container.style.cssText = 'position:fixed;top:20px;right:20px;z-index:99999;display:flex;flex-direction:column;gap:8px;pointer-events:none';
-  document.body.appendChild(container);
+  function mountToastContainer() {
+    if (document.getElementById('nfp-toast-container')) return;
+    if (!document.body) {
+      document.addEventListener('DOMContentLoaded', mountToastContainer);
+      return;
+    }
+    var container = document.createElement('div');
+    container.id = 'nfp-toast-container';
+    container.style.cssText = 'position:fixed;top:20px;right:20px;z-index:99999;display:flex;flex-direction:column;gap:8px;pointer-events:none';
+    document.body.appendChild(container);
+  }
+  mountToastContainer();
 })();
 
 function showToast(message, type) {
@@ -439,13 +448,25 @@ function exportTableToExcel(tableId, filename) {
   if (!table) { showToast('Table not found.', 'error'); return; }
   var rows = table.querySelectorAll('tr');
   var csv = [];
+  function isActionColumn(col) {
+    if (!col) return false;
+    if (col.classList && col.classList.contains('col-actions')) return true;
+    if (col.getAttribute && col.getAttribute('data-col') === 'actions') return true;
+    if (col.querySelector && col.querySelector('button, .action-btns, .nfp-action-menu')) return true;
+    var label = String(col.textContent || '').replace(/\u2060/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+    return label === 'actions' || label === 'action';
+  }
   rows.forEach(function(row) {
     var cols = row.querySelectorAll('th, td');
     var rowData = [];
     cols.forEach(function(col) {
-      // Skip action columns (last column with buttons)
-      if (col.querySelector('button') && col.cellIndex === cols.length - 1) return;
-      var text = col.innerText.replace(/"/g, '""').replace(/\n/g, ' ').trim();
+      // Skip action columns whether they are first, last, or marked explicitly.
+      if (isActionColumn(col)) return;
+      var text = col.innerText
+        .replace(/\u2060/g, '')
+        .replace(/"/g, '""')
+        .replace(/\n/g, ' ')
+        .trim();
       rowData.push('"' + text + '"');
     });
     csv.push(rowData.join(','));
@@ -629,14 +650,27 @@ function exportTableToExcel(tableId, filename) {
     }
 
     var foot = sidebar.querySelector('.sb-foot');
+    var profileHref = '';
     if (foot) {
       var nameEl = foot.querySelector('.sb-u-name');
       var roleEl = foot.querySelector('.sb-u-role');
       var avaEl = foot.querySelector('.sb-ava');
+      var profileLink = foot.querySelector('a.sb-profile-link');
       if (nameEl) userName = (nameEl.textContent || '').trim();
       if (roleEl) userRole = (roleEl.textContent || '').trim();
       if (avaEl) userInitials = (avaEl.textContent || '').trim();
+      if (profileLink) profileHref = (profileLink.getAttribute('href') || '').trim();
       foot.innerHTML = '';
+      if (profileHref) {
+        var profileNav = document.createElement('a');
+        profileNav.href = profileHref;
+        profileNav.className = 'sb-profile-link nfp-sb-profile-link';
+        profileNav.innerHTML =
+          '<i class="fas fa-user-circle" style="font-size:18px;opacity:.9" aria-hidden="true"></i>' +
+          '<span style="font-size:12px;font-weight:600">My Profile</span>' +
+          '<i class="fas fa-chevron-right" style="margin-left:auto;font-size:10px;opacity:.6" aria-hidden="true"></i>';
+        foot.appendChild(profileNav);
+      }
       var powered = document.createElement('div');
       powered.className = 'nfp-powered-by';
       powered.innerHTML =
@@ -671,8 +705,12 @@ function exportTableToExcel(tableId, filename) {
     var end = document.createElement('div');
     end.className = 'nfp-topbar-end';
 
-    var user = document.createElement('div');
+    var user = document.createElement(profileHref ? 'a' : 'div');
     user.className = 'nfp-topbar-user';
+    if (profileHref) {
+      user.href = profileHref;
+      user.setAttribute('title', 'My Profile');
+    }
     user.innerHTML =
       '<span class="nfp-topbar-user-ava" aria-hidden="true">' + (userInitials || 'U') + '</span>' +
       '<span class="nfp-topbar-user-meta">' +

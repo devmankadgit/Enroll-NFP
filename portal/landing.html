@@ -12,7 +12,8 @@
   <div class="pl-page">
     <header class="pl-header">
       <div class="pl-header-inner">
-        <img class="pl-header-carrier" src="../assets/brand/aaneel-ensure.png?v=2" alt="AaNeel Ensure">
+        <img class="pl-header-carrier" id="plCarrierLogo" src="../assets/brand/aaneel-ensure.png?v=2" alt="AaNeel Ensure Health Plan">
+        <div class="pl-header-carrier-name" id="plCarrierName" hidden>Gold Kidney Health Plan</div>
         <h1 class="pl-header-title">Landing Dashboard</h1>
         <div class="pl-header-product">
           <img src="../assets/brand/enrollaxis-logo.png?v=2" alt="EnrollAxis">
@@ -168,12 +169,47 @@
 
   <script>
     (function () {
+      var DEFAULT_CARRIER = "AaNeel Ensure Health Plan";
+      var DEFAULT_LOGO = "../assets/brand/aaneel-ensure.png?v=2";
+      var carrier = DEFAULT_CARRIER;
+      var logo = DEFAULT_LOGO;
       try {
-        var carrier = sessionStorage.getItem("eaCarrier");
-        if (carrier === "Gold Valley Health Plan") {
-          sessionStorage.setItem("eaCarrier", "Gold Kidney Health Plan");
+        var saved = sessionStorage.getItem("eaCarrier") || "";
+        var savedLogo = sessionStorage.getItem("eaCarrierLogo");
+        // Migrate old Gold Valley label to Gold Kidney.
+        if (saved === "Gold Valley Health Plan") {
+          saved = "Gold Kidney Health Plan";
+          savedLogo = "";
+          sessionStorage.setItem("eaCarrier", saved);
+          sessionStorage.setItem("eaCarrierLogo", savedLogo);
         }
+        if (saved === "Summit Advantage Health Plan") {
+          saved = "Gold Kidney Health Plan";
+          savedLogo = "";
+          sessionStorage.setItem("eaCarrier", saved);
+          sessionStorage.setItem("eaCarrierLogo", savedLogo);
+        }
+        if (saved) carrier = saved;
+        if (savedLogo != null) logo = savedLogo;
       } catch (ex) {}
+
+      var logoEl = document.getElementById("plCarrierLogo");
+      var nameEl = document.getElementById("plCarrierName");
+      if (logo) {
+        if (logoEl) {
+          logoEl.hidden = false;
+          logoEl.src = logo;
+          logoEl.alt = carrier;
+        }
+        if (nameEl) nameEl.hidden = true;
+      } else {
+        if (logoEl) logoEl.hidden = true;
+        if (nameEl) {
+          nameEl.hidden = false;
+          nameEl.textContent = carrier;
+        }
+      }
+      document.title = "Landing Dashboard | " + carrier + " | EnrollAxis";
     })();
   </script>
 </body>

@@ -5064,6 +5064,47 @@ function showConsolidatedResult() {
 }
 
 resetExamStateOnRefresh();
+
+// Allowlisted Figma capture helpers (used by tools-figma-capture/serve.py ?run=preset('...'))
+window.__nfpCapturePresets = {
+  'OB-05.A-PASS': function () {
+    document.title = 'OB-05.A-PASS';
+    if (typeof obGoTo === 'function') obGoTo(4);
+    window.__prefillTraining = true;
+    if (typeof openSegmentScreen === 'function') openSegmentScreen(0);
+    [0, 1, 2, 3, 4].forEach(function (qi) {
+      var ans = examSegData[0].questions[qi].ans;
+      var list = document.getElementsByName('seg0q' + qi);
+      if (list[ans]) list[ans].checked = true;
+    });
+    if (typeof doSubmitSegment === 'function') doSubmitSegment(0);
+  },
+  'OB-05.A-PASS-DASH': function () {
+    document.title = 'OB-05.A-PASS';
+    if (typeof obGoTo === 'function') obGoTo(4);
+    if (typeof closeSegmentScreen === 'function') closeSegmentScreen();
+    modsDone = 1;
+    segScores[0] = 60;
+    modComplete[0] = true;
+    modTimes[0] = 8000;
+    var dashPctA = document.getElementById('dashPctA');
+    if (dashPctA) { dashPctA.textContent = '60%'; dashPctA.style.color = 'var(--primary)'; }
+    var dashTimeA = document.getElementById('dashTimeA');
+    if (dashTimeA) dashTimeA.textContent = '8s';
+    var dashStatusA = document.getElementById('dashStatusA');
+    if (dashStatusA) { dashStatusA.textContent = 'Segment A - Video Completed'; dashStatusA.style.color = 'var(--primary)'; }
+    var dashSegTab0 = document.getElementById('dashSegTab0');
+    if (dashSegTab0) dashSegTab0.classList.add('done');
+    var overallProgBar = document.getElementById('overallProgBar');
+    if (overallProgBar) overallProgBar.style.width = '15%';
+    var overallProgLabel = document.getElementById('overallProgLabel');
+    if (overallProgLabel) overallProgLabel.textContent = '1 of 4 segments completed';
+    var dashPctTotal = document.getElementById('dashPctTotal');
+    if (dashPctTotal) dashPctTotal.textContent = '15%';
+    var dashTimeTotal = document.getElementById('dashTimeTotal');
+    if (dashTimeTotal) dashTimeTotal.textContent = '8s';
+  }
+};
 </script>
 </body>
 </html>
