@@ -13,7 +13,7 @@
     <header class="pl-header">
       <div class="pl-header-inner">
         <img class="pl-header-carrier" id="plCarrierLogo" src="../assets/brand/aaneel-ensure.png?v=2" alt="AaNeel Ensure Health Plan">
-        <div class="pl-header-carrier-name" id="plCarrierName" hidden>Gold Kidney Health Plan</div>
+        <div class="pl-header-carrier-name" id="plCarrierName" hidden>Sunrise Agency Health Plan</div>
         <h1 class="pl-header-title">Landing Dashboard</h1>
         <div class="pl-header-product">
           <img src="../assets/brand/enrollaxis-logo.png?v=2" alt="EnrollAxis">
@@ -176,15 +176,9 @@
       try {
         var saved = sessionStorage.getItem("eaCarrier") || "";
         var savedLogo = sessionStorage.getItem("eaCarrierLogo");
-        // Migrate old Gold Valley label to Gold Kidney.
-        if (saved === "Gold Valley Health Plan") {
-          saved = "Gold Kidney Health Plan";
-          savedLogo = "";
-          sessionStorage.setItem("eaCarrier", saved);
-          sessionStorage.setItem("eaCarrierLogo", savedLogo);
-        }
-        if (saved === "Summit Advantage Health Plan") {
-          saved = "Gold Kidney Health Plan";
+        // Migrate any legacy secondary carrier label to Sunrise Agency Health Plan.
+        if (saved && saved !== DEFAULT_CARRIER && saved !== "Sunrise Agency Health Plan") {
+          saved = "Sunrise Agency Health Plan";
           savedLogo = "";
           sessionStorage.setItem("eaCarrier", saved);
           sessionStorage.setItem("eaCarrierLogo", savedLogo);
