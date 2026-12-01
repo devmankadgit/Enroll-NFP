@@ -176,8 +176,13 @@
       try {
         var saved = sessionStorage.getItem("eaCarrier") || "";
         var savedLogo = sessionStorage.getItem("eaCarrierLogo");
-        // Migrate any legacy secondary carrier label to Sunrise Agency Health Plan.
-        if (saved && saved !== DEFAULT_CARRIER && saved !== "Sunrise Agency Health Plan") {
+        // Migrate only known legacy labels; leave any other saved carrier untouched.
+        var LEGACY_TO_SUNRISE = {
+          "Gold Valley Health Plan": true,
+          "Gold Kidney Health Plan": true,
+          "Summit Advantage Health Plan": true
+        };
+        if (LEGACY_TO_SUNRISE[saved]) {
           saved = "Sunrise Agency Health Plan";
           savedLogo = "";
           sessionStorage.setItem("eaCarrier", saved);
