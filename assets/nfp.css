@@ -102,7 +102,7 @@ body{font-family:'Poppins','Segoe UI',system-ui,-apple-system,sans-serif;backgro
 .brand-top-left{display:none !important}
 .nfp-topbar-end{
   display:inline-flex;align-items:center;gap:12px;
-  margin-left:4px;flex-shrink:0;align-self:center;height:36px;
+  margin-left:auto;flex-shrink:0;align-self:center;height:36px;
 }
 .nfp-topbar-end .nfp-topbar-logout,
 .nfp-topbar-end .tb-btn.nfp-topbar-logout{
@@ -247,13 +247,29 @@ a.nfp-topbar-user:focus-visible{outline:2px solid var(--primary-500);outline-off
 .sidebar .sb-profile-link i{opacity:.9;color:var(--primary-600)}
 
 /* ---- Layout ---- */
-.main{margin-left:260px;min-height:100vh;display:flex;flex-direction:column}
-.main > .content,.main > .page-content,.main > .container-fluid{flex:1 0 auto}
+html,body{overflow-x:hidden;max-width:100%}
+.main{
+  margin-left:260px;
+  width:calc(100% - 260px);
+  max-width:calc(100% - 260px);
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  box-sizing:border-box;
+  overflow-x:hidden;
+}
+.main > .content,.main > .page-content,.main > .container-fluid,.main > .page{
+  flex:1 0 auto;min-width:0;max-width:100%;width:100%;
+}
 
-/* Page footer - matches agent onboarding ui-page-footer (light, not green bar) */
-.ui-page-footer,.nfp-page-footer{
-  margin-top:auto;
-  padding:0.875rem 1.75rem;
+/* Page footer - clear gap from content, full main width.
+   .page flex-grows so the footer sits at the bottom on short pages;
+   margin-top keeps a visible gap when content is long. */
+.ui-page-footer,.nfp-page-footer,
+.main > footer,
+body > footer{
+  margin-top:28px;
+  padding:1rem 1.75rem;
   border-top:1px solid var(--neutral-200);
   background:#fff;
   color:var(--neutral-500);
@@ -262,13 +278,32 @@ a.nfp-topbar-user:focus-visible{outline:2px solid var(--primary-500);outline-off
   letter-spacing:0.01em;
   width:100%;
   box-sizing:border-box;
+  flex-shrink:0;
 }
-.ui-page-footer a,.nfp-page-footer a{color:var(--primary-600);text-decoration:none}
-.ui-page-footer a:hover,.nfp-page-footer a:hover{text-decoration:underline}
-.topbar{background:#fff;min-height:64px;height:64px;display:flex;align-items:center;padding:0 24px;box-shadow:0 1px 3px rgba(0,0,0,.09);position:sticky;top:0;z-index:100;gap:14px;box-sizing:border-box;overflow:visible}
-.topbar > *{align-self:center}
-.topbar-left{flex:1}
-.topbar-left h4{font-size:16px;font-weight:600;color:var(--neutral-900);margin:0}
+/* Legacy dark inline footers left outside .main still align with content */
+body > footer{
+  margin-left:260px;
+  width:calc(100% - 260px);
+  max-width:calc(100% - 260px);
+}
+.ui-page-footer a,.nfp-page-footer a,.main > footer a,body > footer a{color:var(--primary-600);text-decoration:none}
+.ui-page-footer a:hover,.nfp-page-footer a:hover,.main > footer a:hover,body > footer a:hover{text-decoration:underline}
+/* Override dark inline footer styles to the shared light bar */
+.main > footer[style],
+body > footer[style]{
+  background:#fff !important;
+  color:var(--neutral-500) !important;
+  text-align:center !important;
+  padding:1rem 1.75rem !important;
+  font-size:0.75rem !important;
+  margin-top:28px !important;
+  border-top:1px solid var(--neutral-200);
+}
+.topbar{background:#fff;min-height:64px;height:auto;display:flex;align-items:center;padding:10px 28px;box-shadow:0 1px 3px rgba(0,0,0,.09);position:sticky;top:0;z-index:100;gap:14px;box-sizing:border-box;overflow-x:auto;overflow-y:visible;width:100%;max-width:100%}
+.topbar > *{align-self:center;flex-shrink:0}
+.topbar .nfp-topbar-end{margin-left:auto}
+.topbar-left{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.topbar-left h4{font-size:16px;font-weight:600;color:var(--neutral-900);margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .breadcrumb-bar{font-size:12px;color:var(--neutral-500);display:flex;align-items:center;gap:6px;margin:0;list-style:none;padding:0;font-weight:400}
 .breadcrumb-bar a{color:var(--neutral-500);text-decoration:none}
 .breadcrumb-bar a:hover{color:var(--primary-600)}
@@ -277,36 +312,111 @@ a.nfp-topbar-user:focus-visible{outline:2px solid var(--primary-500);outline-off
 .tb-btn{width:36px;height:36px;border-radius:50%;background:var(--neutral-50);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--neutral-600);font-size:14px;text-decoration:none;position:relative}
 .tb-btn:hover{background:var(--neutral-200)}
 .n-dot{position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--danger-500);border:2px solid #fff}
-.page{padding:24px}
+.page{padding:24px 28px 32px;width:100%;max-width:100%;box-sizing:border-box;overflow-x:auto}
 .page-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:10px}
 .page-hdr h3{font-size:20px;font-weight:600;color:var(--neutral-900)}
+/* Full-bleed content: Bootstrap containers must not shrink the shell */
+.page > .container,
+.page > .container-fluid,
+.main .container{
+  width:100% !important;
+  max-width:100% !important;
+  padding-left:0 !important;
+  padding-right:0 !important;
+}
+/* Stretch loose flex rows of stat cards across the page */
+.page > div[style*="display:flex"] > .stat-card,
+.page > div[style*="display: flex"] > .stat-card{
+  flex:1 1 0;
+  min-width:min(100%,160px);
+}
 
 /* ---- Grid ---- */
-.row-grid{display:flex;flex-wrap:wrap;align-items:stretch;gap:16px;margin-bottom:16px}
-.col-1{flex:1;min-width:160px}
-.col-2{flex:2;min-width:200px}
-.col-3{flex:3;min-width:280px}
-.col-4{flex:4;min-width:300px}
-.col-full{flex:0 0 100%;width:100%}
+.row-grid{display:flex;flex-wrap:wrap;align-items:stretch;gap:16px;margin-bottom:16px;width:100%;max-width:100%;box-sizing:border-box}
+/* Keep NFP columns independent of Bootstrap .col-* width rules */
+.row-grid > [class^="col-"],
+.row-grid > [class*=" col-"]{
+  position:relative;
+  z-index:1;
+  width:auto !important;
+  max-width:100%;
+  padding-left:0 !important;
+  padding-right:0 !important;
+  box-sizing:border-box;
+  min-width:0;
+}
+/* Scope NFP flex cols to .row-grid so Bootstrap .col-1..12 stay intact */
+.row-grid > .col-1{flex:1 1 220px;min-width:min(100%,200px)}
+.row-grid > .col-2{flex:2 1 320px;min-width:min(100%,260px)}
+.row-grid > .col-3{flex:3 1 380px;min-width:min(100%,300px)}
+.row-grid > .col-4{flex:4 1 420px;min-width:min(100%,320px)}
+.row-grid > .col-full{flex:0 0 100%;width:100% !important;max-width:100%}
+/* Equal stat rows: ~4-up basis so wrapped rows share width (no full-bleed orphan) */
+.row-grid:not(:has(> .col-2)):not(:has(> .col-3)):not(:has(> .col-4)):not(:has(> .col-full)) > .col-1{
+  flex:1 1 calc(25% - 12px);
+  min-width:min(100%,200px);
+  max-width:100%;
+}
+/* Bootstrap two-column bands inside pages: keep tight, full-width, no side drift */
+.page > .row,
+.page .row.g-3,
+.page .row.g-4{
+  width:100%;
+  max-width:100%;
+  margin-left:0;
+  margin-right:0;
+  --bs-gutter-x:1rem;
+  --bs-gutter-y:1rem;
+}
+.page > .row > [class*="col-"],
+.page .row.g-3 > [class*="col-"],
+.page .row.g-4 > [class*="col-"]{
+  min-width:0;
+}
 
 /* ---- Stat Cards ---- */
-.stat-card{background:#fff;border-radius:var(--radius-lg);padding:18px 20px;border:1.5px solid #cdebe4;box-shadow:0 2px 8px rgba(0,38,36,.08),0 1px 3px rgba(0,0,0,.06);display:flex;align-items:flex-start;gap:14px;height:100%;transition:border-color .15s,box-shadow .2s,background .15s}
+.stat-card{background:#fff;border-radius:var(--radius-lg);padding:16px 18px;border:1.5px solid #cdebe4;box-shadow:0 2px 8px rgba(0,38,36,.08),0 1px 3px rgba(0,0,0,.06);display:flex;align-items:flex-start;gap:12px;height:100%;min-width:0;overflow:hidden;box-sizing:border-box;transition:border-color .15s,box-shadow .2s,background .15s}
 .stat-card:hover{border-color:var(--primary-500);box-shadow:0 4px 14px rgba(23,126,113,.14),0 2px 6px rgba(0,0,0,.08);background:#f6fbfa}
-.stat-icon{width:46px;height:46px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
-.stat-label{font-size:12px;color:var(--neutral-600);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;font-weight:500}
-.stat-val{font-size:26px;font-weight:700;color:var(--neutral-900);line-height:1}
-.stat-sub{font-size:12px;margin-top:3px;color:var(--neutral-500);font-weight:400}
+.stat-icon{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.stat-card > div:not(.stat-icon){min-width:0;flex:1;display:flex;flex-direction:column}
+.stat-label{font-size:11px;color:var(--neutral-600);text-transform:uppercase;letter-spacing:.4px;margin-bottom:6px;font-weight:500;line-height:1.35;overflow-wrap:anywhere;word-break:break-word}
+.stat-val{font-size:22px;font-weight:700;color:var(--neutral-900);line-height:1.2;overflow-wrap:anywhere}
+.stat-sub{font-size:11px;margin-top:auto;padding-top:6px;color:var(--neutral-500);font-weight:400;line-height:1.35;overflow-wrap:anywhere}
 .stat-up{color:var(--success-700)}.stat-dn{color:var(--danger-700)}
 
 /* ---- Cards ---- */
-.card{background:#fff;border-radius:var(--radius-lg);box-shadow:var(--shadow-1);border:1px solid var(--neutral-200);overflow:hidden;margin-bottom:0}
-.card-hdr{padding:14px 18px;border-bottom:1px solid var(--neutral-100);display:flex;align-items:center;justify-content:space-between}
+.card{background:#fff;border-radius:var(--radius-lg);box-shadow:var(--shadow-1);border:1px solid var(--neutral-200);overflow:hidden;margin-bottom:0;position:relative;z-index:1;background-color:#fff}
+/* Only stretch a card when it is the sole child of its column.
+   height:100% on every card in a stacked column overflows into the next section
+   (e.g. Commission Batch table showing through chart gutters). */
+.row-grid > [class^="col-"] > .card:only-child,
+.row-grid > [class*=" col-"] > .card:only-child{height:100%;display:flex;flex-direction:column;min-width:0}
+.row-grid > [class^="col-"] > .card:only-child > .card-body,
+.row-grid > [class*=" col-"] > .card:only-child > .card-body{flex:1;min-height:0}
+.row-grid > [class^="col-"] > .card,
+.row-grid > [class*=" col-"] > .card{min-width:0;max-width:100%}
+.card-hdr{padding:14px 18px;border-bottom:1px solid var(--neutral-100);display:flex;align-items:center;justify-content:space-between;gap:10px}
 .card-hdr h5{font-size:14px;font-weight:600;color:var(--neutral-900);margin:0}
 .card-hdr h6{font-size:14px;font-weight:600;color:var(--neutral-900);margin:0}
-.card-body{padding:18px}
+.card-body{padding:18px;box-sizing:border-box}
+.card-body:has(> .chart-frame),
+.card-body:has(> canvas){padding:16px 18px 20px;overflow:visible}
+.chart-frame{position:relative;width:100%;height:280px;min-height:260px;box-sizing:border-box}
+.chart-frame.chart-frame-sm{height:200px;min-height:180px}
+.chart-frame.chart-frame-xs{height:140px;min-height:120px}
+.chart-frame > canvas{display:block;max-width:100%}
+/* Keep paired chart cards equal in a row */
+.row-grid > [class^="col-"] > .card .chart-frame{flex:1 1 auto}
 
 /* ---- Tables ---- */
-.table-wrap,.table-responsive{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.table-wrap,.table-responsive{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+.table-wrap .tbl,.table-responsive .tbl{min-width:640px}
+.page .row-grid{max-width:100%}
+.page .card{max-width:100%}
+/* Action / tab button clusters: keep icons and badges from clipping */
+.page button.inv-tab,
+.page .inv-tab{box-sizing:border-box}
+.page .btn-pr,.page .btn-ol,.page .btn-danger{white-space:nowrap}
 table.tbl{width:100%;border-collapse:collapse}
 table.tbl thead th{background:var(--neutral-50);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--neutral-600);padding:9px 14px;border-bottom:1px solid var(--neutral-200);white-space:nowrap}
 table.tbl tbody td{padding:11px 14px;font-size:14px;border-bottom:1px solid var(--neutral-100);vertical-align:middle;font-weight:400}
@@ -445,6 +555,28 @@ table.table td.date-nowrap,
 .al-info{background:var(--info-50);border:1px solid var(--info-200);border-radius:8px;padding:10px 14px;font-size:14px;color:var(--info-800);display:flex;align-items:flex-start;gap:8px;font-weight:400}
 .al-warn{background:var(--warning-50);border:1px solid var(--warning-200);border-radius:8px;padding:10px 14px;font-size:14px;color:var(--warning-800);display:flex;align-items:flex-start;gap:8px;font-weight:400}
 .al-danger{background:var(--danger-50);border:1px solid var(--danger-200);border-radius:8px;padding:10px 14px;font-size:14px;color:var(--danger-700);display:flex;align-items:flex-start;gap:8px;font-weight:400}
+/* Stacked alerts / cards: keep clear gutters (mb8 was referenced but missing) */
+.mb8{margin-bottom:var(--sp-3)}
+.page > .card{margin-bottom:16px}
+.page > .card:last-child{margin-bottom:0}
+.card-body:has(> .al-info, > .al-warn, > .al-danger, > .al-success){
+  display:flex;flex-direction:column;gap:10px;
+}
+.card-body:has(> .al-info, > .al-warn, > .al-danger, > .al-success) > .al-info,
+.card-body:has(> .al-info, > .al-warn, > .al-danger, > .al-success) > .al-warn,
+.card-body:has(> .al-info, > .al-warn, > .al-danger, > .al-success) > .al-danger,
+.card-body:has(> .al-info, > .al-warn, > .al-danger, > .al-success) > .al-success{
+  margin-bottom:0;
+}
+/* Rule / config panels must be white on grey page chrome */
+.rule-card{
+  background:#fff;
+  border:1px solid var(--neutral-200);
+  border-radius:var(--radius-lg);
+  padding:18px;
+  margin-bottom:16px;
+  box-shadow:var(--shadow-1);
+}
 .al-success{background:var(--success-50);border:1px solid var(--success-200);border-radius:8px;padding:10px 14px;font-size:14px;color:var(--success-700);display:flex;align-items:flex-start;gap:8px;font-weight:400}
 
 /* ---- Timeline ---- */
@@ -496,25 +628,34 @@ table.table td.date-nowrap,
 /* --- iPad Landscape & Small Desktop (769px–1024px) --- */
 @media (max-width:1024px){
   .sidebar{width:220px}
-  .main{margin-left:220px}
-  .page{padding:18px 16px}
-  .topbar{padding:0 16px}
+  .main{margin-left:220px;width:calc(100% - 220px);max-width:calc(100% - 220px)}
+  .page{padding:18px 20px}
+  .topbar{padding:0 20px}
   .tb-search{width:160px}
-  .stat-val{font-size:22px}
-  .stat-card{padding:14px 16px}
+  .stat-val{font-size:20px}
+  .stat-card{padding:14px 14px;gap:10px}
+  .row-grid > .col-1{flex-basis:180px;min-width:min(100%,160px)}
+  .row-grid > .col-2{flex-basis:240px;min-width:min(100%,200px)}
+  .row-grid:not(:has(> .col-2)):not(:has(> .col-3)):not(:has(> .col-4)):not(:has(> .col-full)) > .col-1{
+    flex-basis:calc(33.333% - 10px);
+  }
 }
 
 /* --- Tablet / iPad Portrait (577px–768px) --- */
 @media (max-width:768px){
   .sidebar{position:fixed;left:-280px;width:260px;transition:left .3s ease;box-shadow:4px 0 20px rgba(0,0,0,.25)}
   .sidebar.open{left:0}
-  .main{margin-left:0}
-  .topbar{min-height:64px;height:64px;padding:0 12px;gap:8px}
+  .main{margin-left:0;width:100%;max-width:100%}
+  body > footer{margin-left:0;width:100%;max-width:100%}
+  .topbar{min-height:64px;height:auto;padding:10px 12px;gap:8px}
   .topbar-left h4{font-size:14px}
   .tb-search{width:140px;font-size:12px;padding:5px 10px}
   .page{padding:14px 12px}
   .row-grid{gap:10px}
-  .col-1,.col-2,.col-3,.col-4{min-width:calc(50% - 8px)}
+  .row-grid > .col-1,.row-grid > .col-2,.row-grid > .col-3,.row-grid > .col-4{min-width:calc(50% - 8px)}
+  .row-grid:not(:has(> .col-2)):not(:has(> .col-3)):not(:has(> .col-4)):not(:has(> .col-full)) > .col-1{
+    flex-basis:calc(50% - 8px);
+  }
   .stat-card{padding:12px 14px;gap:10px}
   .stat-icon{width:38px;height:38px;font-size:16px}
   .stat-val{font-size:20px}
@@ -537,16 +678,20 @@ table.table td.date-nowrap,
   .sidebar{left:-280px;width:260px}
   .sidebar.open{left:0}
   .main{margin-left:0}
-  .topbar{min-height:60px;height:60px;padding:0 10px;gap:6px;flex-wrap:nowrap}
-  .topbar-left{min-width:0}
+  .topbar{min-height:60px;height:auto;padding:8px 10px;gap:8px;flex-wrap:wrap;overflow:visible;row-gap:8px}
+  .topbar > *{max-width:100%}
+  .topbar-left{min-width:0;flex:1 1 140px}
   .topbar-left h4{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .topbar > .dflex{flex-wrap:wrap;gap:6px;min-width:0}
+  .nfp-topbar-end{margin-left:auto;flex-wrap:wrap;height:auto;max-width:100%}
+  .nfp-topbar-user{max-width:140px}
   .breadcrumb-bar{display:none}
   .brand-top-left{display:none}
   .tb-search{width:100px;font-size:11px;padding:4px 8px}
   .tb-btn{width:32px;height:32px;font-size:12px}
   .page{padding:10px 8px;padding-bottom:60px}
-  .row-grid{flex-direction:column;gap:8px}
-  .col-1,.col-2,.col-3,.col-4{min-width:100%;flex:none}
+  .row-grid{display:flex;flex-direction:column;gap:8px}
+  .row-grid > .col-1,.row-grid > .col-2,.row-grid > .col-3,.row-grid > .col-4{min-width:100%;flex:none}
   .stat-card{padding:10px 12px;gap:8px;border-radius:8px}
   .stat-icon{width:34px;height:34px;font-size:14px;border-radius:8px}
   .stat-val{font-size:18px}

@@ -651,6 +651,7 @@ function exportTableToExcel(tableId, filename) {
 
     var foot = sidebar.querySelector('.sb-foot');
     var profileHref = '';
+    var hadSidebarProfileLink = false;
     if (foot) {
       var nameEl = foot.querySelector('.sb-u-name');
       var roleEl = foot.querySelector('.sb-u-role');
@@ -659,9 +660,13 @@ function exportTableToExcel(tableId, filename) {
       if (nameEl) userName = (nameEl.textContent || '').trim();
       if (roleEl) userRole = (roleEl.textContent || '').trim();
       if (avaEl) userInitials = (avaEl.textContent || '').trim();
-      if (profileLink) profileHref = (profileLink.getAttribute('href') || '').trim();
+      if (profileLink) {
+        profileHref = (profileLink.getAttribute('href') || '').trim();
+        hadSidebarProfileLink = !!profileHref;
+      }
       foot.innerHTML = '';
-      if (profileHref) {
+      // Only keep a sidebar My Profile link when the page already had one.
+      if (hadSidebarProfileLink && profileHref) {
         var profileNav = document.createElement('a');
         profileNav.href = profileHref;
         profileNav.className = 'sb-profile-link nfp-sb-profile-link';
@@ -677,6 +682,15 @@ function exportTableToExcel(tableId, filename) {
         '<span class="nfp-powered-by-label">Powered by</span>' +
         '<img class="nfp-powered-by-logo" src="' + aaneelLogo + '" alt="AaNeel">';
       foot.appendChild(powered);
+    }
+
+    // Agent portal pages still open My Profile from the top-bar chip
+    // even when the sidebar tab is intentionally omitted.
+    if (!profileHref) {
+      var pathName = (location.pathname || '').replace(/\\/g, '/');
+      if (/\/agent\//i.test(pathName)) {
+        profileHref = 'profile.html';
+      }
     }
 
     if (!userName && portalLabel) userName = portalLabel;
