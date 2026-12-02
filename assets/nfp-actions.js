@@ -375,10 +375,27 @@ function nfpSwitchTab(tabGroupId, activeIdx) {
 (function() {
   var ROWS_PER_PAGE = 10;
 
-  function getVisibleRows(tbody) {
+  function getMatchRows(tbody) {
     return Array.prototype.slice.call(tbody.querySelectorAll('tr')).filter(function(row) {
-      // Keep rows that are not permanently hidden by filters using data-pg-hide
+      // Filter-excluded rows stay out of paging (data-pg-hide="1")
       return row.getAttribute('data-pg-hide') !== '1';
+    });
+  }
+
+  function hideFilteredRows(tbody) {
+    Array.prototype.slice.call(tbody.querySelectorAll('tr')).forEach(function(row) {
+      if (row.getAttribute('data-pg-hide') === '1') {
+        row.style.display = 'none';
+        row.removeAttribute('data-pg-paged');
+      }
+    });
+  }
+
+  function resetPagedRows(tbody) {
+    // Only clear display that THIS paginator previously set
+    Array.prototype.slice.call(tbody.querySelectorAll('tr[data-pg-paged="1"]')).forEach(function(row) {
+      row.style.display = '';
+      row.removeAttribute('data-pg-paged');
     });
   }
 
@@ -432,11 +449,18 @@ function nfpSwitchTab(tabGroupId, activeIdx) {
     }
     clearPager(table);
 
-    var rows = getVisibleRows(tbody);
-    // Reset display before deciding
-    rows.forEach(function(row) { row.style.display = ''; });
+    // Preserve page-owned display (empty-state / URL filters). Only undo our prior paging.
+    resetPagedRows(tbody);
+    hideFilteredRows(tbody);
+
+    var rows = getMatchRows(tbody);
 
     if (rows.length <= ROWS_PER_PAGE) {
+      // Matching rows stay visible; filtered rows stay hidden via hideFilteredRows
+      rows.forEach(function(row) {
+        row.style.display = '';
+        row.removeAttribute('data-pg-paged');
+      });
       table._nfpPagerBound = null;
       table._nfpPagerEl = null;
       return;
@@ -469,8 +493,15 @@ function nfpSwitchTab(tabGroupId, activeIdx) {
       var start = (page - 1) * ROWS_PER_PAGE;
       var end = start + ROWS_PER_PAGE;
       rows.forEach(function(row, idx) {
-        row.style.display = (idx >= start && idx < end) ? '' : 'none';
+        if (idx >= start && idx < end) {
+          row.style.display = '';
+          row.removeAttribute('data-pg-paged');
+        } else {
+          row.style.display = 'none';
+          row.setAttribute('data-pg-paged', '1');
+        }
       });
+      hideFilteredRows(tbody);
       renderPagination();
     }
 
