@@ -214,7 +214,7 @@
 
 <div id="toast" style="position:fixed;bottom:24px;right:24px;z-index:99999;min-width:320px;display:none"></div>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-<script src="../assets/nfp-actions.js?v=nfp-qodo-fix-1"></script>
+<script src="../assets/nfp-actions.js?v=nfp-paginate-dyn-2"></script>
 <script>
 var LEADS = [
   {name:'Frank Johnson',phone:'(305) 555-0142',state:'FL',source:'Digital',campaign:'Spring OEP Digital',status:'New',agent:'Unassigned',agency:'�',date:'08/01/2026'},
@@ -233,6 +233,42 @@ var LEADS = [
   {name:'Linda Garcia',phone:'(714) 555-0891',state:'CA',source:'Digital',campaign:'Spring OEP Digital',status:'App Started',agent:'Angela Torres',agency:'National Benefits',date:'07/24/2026'},
   {name:'Richard Taylor',phone:'(813) 555-0948',state:'FL',source:'TFN',campaign:'Medicare TFN Campaign',status:'Contacted',agent:'Patricia Lee',agency:'Premier Insurance',date:'07/23/2026'}
 ];
+
+(function expandLeadsDummyData(){
+  var first = ['Helen','Earl','Grace','Harold','Irene','Victor','Lois','Norman','Pearl','Ralph','Thelma','Vernon','Edith','Floyd','Gladys','Harvey','Jean','Lester','Mildred','Otto','Ruth','Stanley','Vera','Walter','Yvonne','Arthur','Beatrice','Calvin','Diane','Ernest','Frances','Gordon','Hazel','Ivan','Janice','Keith','Louise','Murray','Nina','Oscar'];
+  var last = ['Baker','Cruz','Dixon','Ellis','Ford','Gibson','Hayes','Ingram','Jordan','Klein','Lopez','Murphy','Nolan','Owens','Porter','Quinn','Reed','Stone','Turner','Underwood','Vargas','Walsh','Xu','Young','Zimmerman'];
+  var states = ['FL','TX','GA','CA','AZ'];
+  var sources = ['Digital','TFN','Referral','Event','Vendor'];
+  var campaigns = ['Spring OEP Digital','Medicare TFN Campaign','Referral Partner Program','Community Events','Third-Party Vendor Leads'];
+  var statuses = ['New','Contacted','App Started','Enrolled','Lost'];
+  var agents = [
+    {agent:'Unassigned',agency:'-'},
+    {agent:'James Martinez',agency:'Premier Insurance'},
+    {agent:'Sarah Chen',agency:'National Benefits'},
+    {agent:'Kevin Nguyen',agency:'Alliance Health'},
+    {agent:'Mark Brown',agency:'Southwest Medicare'},
+    {agent:'Angela Torres',agency:'National Benefits'},
+    {agent:'Patricia Lee',agency:'Premier Insurance'}
+  ];
+  var start = LEADS.length;
+  for (var i = start; i < 50; i++) {
+    var a = agents[i % agents.length];
+    var st = statuses[i % statuses.length];
+    if (a.agent === 'Unassigned') st = 'New';
+    var day = String((i % 28) + 1).padStart(2, '0');
+    LEADS.push({
+      name: first[i % first.length] + ' ' + last[i % last.length],
+      phone: '(555) 01' + String(100 + i).slice(-2) + '-' + String(2000 + i).slice(-4),
+      state: states[i % states.length],
+      source: sources[i % sources.length],
+      campaign: campaigns[i % campaigns.length],
+      status: st,
+      agent: a.agent,
+      agency: a.agency,
+      date: '07/' + day + '/2026'
+    });
+  }
+})();
 
 function renderLeads(){
   var html='';
@@ -257,6 +293,10 @@ function renderLeads(){
       +'</div></td></tr>';
   });
   document.getElementById('leadsTbody').innerHTML=html;
+  var countEl = document.getElementById('leadCount');
+  if (countEl) countEl.textContent = '(showing ' + LEADS.length + ' of ' + LEADS.length + ')';
+  var table = document.getElementById('leadsTbody').closest('table');
+  if (table && typeof window.nfpPaginateTable === 'function') window.nfpPaginateTable(table);
 }
 
 function filterLeads(){
@@ -279,10 +319,16 @@ function filterLeads(){
     else if(agency && agency!=='Unassigned' && rAgency.indexOf(agency)<0) show=false;
     if(state && rState!==state) show=false;
     if(search && text.indexOf(search)<0) show=false;
-    r.style.display=show?'':'none';
-    if(show) shown++;
+    if (show) {
+      r.removeAttribute('data-pg-hide');
+      shown++;
+    } else {
+      r.setAttribute('data-pg-hide', '1');
+    }
   });
-  document.getElementById('leadCount').textContent='(showing '+shown+' of 5,032)';
+  document.getElementById('leadCount').textContent='(showing '+shown+' of '+LEADS.length+')';
+  var table = document.getElementById('leadsTbody').closest('table');
+  if (table && typeof window.nfpPaginateTable === 'function') window.nfpPaginateTable(table);
 }
 
 function clearFilters(){
@@ -298,12 +344,15 @@ function getSelectedCount(){
   return document.querySelectorAll('#leadsTbody input.lead-check:checked').length;
 }
 
+function isLeadFilterMatch(row){
+  return row && row.getAttribute('data-pg-hide') !== '1';
+}
 function toggleAll(el){
   document.querySelectorAll('#leadsTbody input.lead-check').forEach(function(c){
-    if(c.closest('tr').style.display!=='none') c.checked=el.checked;
+    if(isLeadFilterMatch(c.closest('tr'))) c.checked=el.checked;
   });
 }
-function selectAll(){ document.querySelectorAll('#leadsTbody input.lead-check').forEach(function(c){ if(c.closest('tr').style.display!=='none') c.checked=true; }); }
+function selectAll(){ document.querySelectorAll('#leadsTbody input.lead-check').forEach(function(c){ if(isLeadFilterMatch(c.closest('tr'))) c.checked=true; }); }
 function deselectAll(){ document.querySelectorAll('#leadsTbody input.lead-check').forEach(function(c){ c.checked=false; }); document.getElementById('checkAll').checked=false; }
 
 function openAssignModal(){
