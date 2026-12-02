@@ -187,7 +187,7 @@
   </div>
 </div>
 
-<script src="../assets/nfp-actions.js?v=nfp-qodo-fix-1"></script>
+<script src="../assets/nfp-actions.js?v=nfp-paginate-dyn-1"></script>
 <script>
 var sandboxTimer = null;
 var currentRoleData = null;
@@ -236,6 +236,8 @@ function buildPermMatrix(roleName) {
     body.appendChild(tr);
   });
 }
+// Seed matrix on load so the grid is never empty before the modal opens
+try { buildPermMatrix('Platform Admin'); } catch (e) {}
 function closeRoleModal() {
   document.getElementById('roleConfigModal').style.display = 'none';
 }

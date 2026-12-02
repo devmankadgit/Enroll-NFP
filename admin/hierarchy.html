@@ -2671,6 +2671,26 @@ document.addEventListener('DOMContentLoaded', function(){
   // Expand all tree nodes on load
   if(typeof expandAll==='function') expandAll();
 
+  // Seed bulk-import error grid with sample rows so the report table is never empty
+  (function seedBulkErrors(){
+    var tbody = document.getElementById('bulkErrorTbody');
+    var errorCard = document.getElementById('bulkErrorCard');
+    if (!tbody || !errorCard) return;
+    var sample = [
+      {row: 2, npn: '88ABC12', name: 'Alex Rivera', error: 'NPN must be 5-10 digits.'},
+      {row: 5, npn: '?', name: 'Jordan Lee', error: 'NPN is required and cannot be blank.'},
+      {row: 9, npn: '9912', name: 'Sam Patel', error: 'NPN must be 5-10 digits.'},
+      {row: 14, npn: '55218X3', name: 'Casey Brooks', error: 'NPN must be 5-10 digits.'},
+      {row: 21, npn: '?', name: 'Taylor Kim', error: 'NPN is required and cannot be blank.'}
+    ];
+    tbody.innerHTML = sample.map(function(e){
+      return '<tr><td>' + e.row + '</td><td><code style="font-size:11px">' + e.npn + '</code></td><td>' + e.name + '</td><td style="color:#b71c1c;font-size:12px">' + e.error + '</td></tr>';
+    }).join('');
+    var countEl = document.getElementById('bulkErrorCount');
+    if (countEl) countEl.textContent = sample.length + ' errors found (sample)';
+    errorCard.style.display = 'block';
+  })();
+
   // Restore last selected node from session storage
   try{
     var lastNode = sessionStorage.getItem('hier_selected_node');
@@ -2743,6 +2763,6 @@ document.addEventListener('DOMContentLoaded', function(){
     </div>
   </div>
 </div>
-<script src="../assets/nfp-actions.js?v=nfp-qodo-fix-1"></script>
+<script src="../assets/nfp-actions.js?v=nfp-paginate-dyn-1"></script>
 </body>
 </html>

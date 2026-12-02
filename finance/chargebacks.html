@@ -143,6 +143,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <script src="../assets/nfp-dates.js"></script>
+<script src="../assets/nfp-actions.js?v=nfp-paginate-dyn-1"></script>
 <script>
 const WINDOW_MONTHS = 3;
 let pendingReviewId = null, pendingRejectId = null;
@@ -208,6 +209,67 @@ const chargebacks = [
   }
 ];
 
+(function expandChargebacksDummyData(){
+  var members = ['Alice Nguyen','Brian Foster','Clara Soto','Derek Hale','Elena Park','Frank Ortiz','Gina Brooks','Henry Cho','Iris Patel','Jason Webb','Karen Diaz','Leo Grant','Mona Blake','Nick Rivera','Olivia West','Peter Shaw','Quinn Adler','Rosa Kim','Sam Torres','Tina Wells','Uma Desai','Vince Cole','Wendy Hart','Xavier Moon','Yvonne Ball','Zack Perry','Amy Cruz','Ben Walsh','Cindy Lane','Dan Meyer','Eva Stone','Fred King','Gina Paul','Hank Reid','Ivy Cruz','Jake Moon','Kara Lane','Luke Nash','Mia Cole','Ned Park'];
+  var agents = [
+    {npn:'8823441', name:'James Martinez', ga:'Acme Insurance Group', gaNpn:'GA-001'},
+    {npn:'7719022', name:'Sarah Chen', ga:'Premier Health Group', gaNpn:'GA-002'},
+    {npn:'9912345', name:'Kevin Nguyen', ga:'Sunbelt Agency', gaNpn:'GA-003'},
+    {npn:'5521833', name:'Mark Brown', ga:'Coastal Benefits', gaNpn:'GA-004'},
+    {npn:'6642188', name:'Patricia Lee', ga:'Gulf Coast Producers', gaNpn:'GA-005'}
+  ];
+  var statuses = ['Pending Finance Review','Approved','Rejected','Applied'];
+  var reasons = [
+    'Member requested disenrollment - changed mind after enrollment.',
+    'Member moved out of service area.',
+    'Duplicate enrollment - member already covered.',
+    'Plan discontinued - carrier initiated.',
+    'Rapid disenrollment within trial period.'
+  ];
+  var start = chargebacks.length;
+  for (var i = start; i < 50; i++) {
+    var ag = agents[i % agents.length];
+    var isFull = i % 3 !== 0;
+    var months = isFull ? (i % 3) + 1 : (i % 4) + 4;
+    var original = isFull ? 794.00 : 218.25 + (i % 5) * 25;
+    var ratio = isFull ? 1 : (12 - months) / 12;
+    var cbAmt = Math.round(original * ratio * 100) / 100;
+    var retained = Math.round((original - cbAmt) * 100) / 100;
+    var agentShare = Math.round(original * 0.87 * 100) / 100;
+    var gaShare = Math.round((original - agentShare) * 100) / 100;
+    var agentCb = Math.round(agentShare * ratio * 100) / 100;
+    var gaCb = Math.round(gaShare * ratio * 100) / 100;
+    var month = String((i % 12) + 1).padStart(2, '0');
+    var day = String((i % 27) + 1).padStart(2, '0');
+    chargebacks.push({
+      id: 'CB-2026-' + String(i + 1).padStart(3, '0'),
+      originalEnrollId: 'ENR-2025-' + String(800 + i),
+      enrollId: 'ENR-2026-' + String(100 + i),
+      memberId: String(1000 + i) + '-AB' + (i % 9) + '-XY' + String(10 + (i % 80)),
+      memberName: members[i % members.length],
+      agentNPN: ag.npn,
+      agentName: ag.name,
+      effDate: '2026-' + month + '-01',
+      termDate: '2026-' + month + '-' + day,
+      monthsActive: months,
+      cbType: isFull ? 'Full Rapid Disenrollment' : 'Partial Chargeback',
+      cbWindow: 3,
+      levels: [
+        {level:'Agent', name: ag.name, npn: ag.npn, original: agentShare, chargeback: agentCb, retained: Math.round((agentShare - agentCb) * 100) / 100, note:''},
+        {level:'GA', name: ag.ga, npn: ag.gaNpn, original: gaShare, chargeback: gaCb, retained: Math.round((gaShare - gaCb) * 100) / 100, note:''}
+      ],
+      originalTotal: original,
+      chargebackTotal: cbAmt,
+      retainedTotal: retained,
+      status: statuses[i % statuses.length],
+      financeNotes: '',
+      commissionPaid: true,
+      termReason: reasons[i % reasons.length],
+      auditLog: [{date:'05/' + day + '/2026 2:00 AM', user:'System', action:'Chargeback Generated', detail: isFull ? 'Full rapid disenrollment.' : 'Partial chargeback.'}]
+    });
+  }
+})();
+
 function cbTypeBadge(t){
   return t==='Full Rapid Disenrollment'
     ? '<span class="bdg b-red"><i class="fas fa-bolt" style="font-size:10px"></i> Full Rapid</span>'
@@ -224,7 +286,7 @@ function renderTable(list){
     return `<tr class="${isFull?'cb-full':cb.status!=='Pending Finance Review'?'':'cb-partial'}" style="opacity:${cb.status==='Rejected'?'.6':'1'}">
       <td><code style="font-size:12px">${cb.id}</code></td>
       <td><div style="font-weight:600;font-size:13px">${cb.memberName}</div><div style="font-size:11px;color:#80868b">${cb.memberId}</div></td>
-      <td><code style="font-size:11px">${cb.originalEnrollId||'&mdash;'}</code></td>
+      <td><code style="font-size:11px">${cb.originalEnrollId||'-'}</code></td>
       <td><div style="font-size:13px">${cb.agentName}</div><div style="font-size:11px;color:#80868b">NPN: ${cb.agentNPN}</div></td>
       <td>${formatDisplayDate(cb.effDate)}</td>
       <td><span style="color:#c62828">${formatDisplayDate(cb.termDate)}</span></td>
@@ -242,6 +304,8 @@ function renderTable(list){
       </div></td>
     </tr>`;
   }).join('');
+  var table = document.getElementById('cbTbody').closest('table');
+  if (table && typeof window.nfpPaginateTable === 'function') window.nfpPaginateTable(table);
 }
 
 function applyFilters(){
@@ -382,7 +446,5 @@ function nfpExport(label){ showToast(`${label} export started.`,'info'); }
 document.querySelectorAll('.modal-overlay').forEach(o=>o.addEventListener('click',function(e){ if(e.target===this) this.style.display='none'; }));
 renderTable(chargebacks);
 </script>
-<!-- Footer -->
-<script src="../assets/nfp-actions.js?v=nfp-qodo-fix-1"></script>
 </body>
 </html>

@@ -368,75 +368,141 @@ function nfpSwitchTab(tabGroupId, activeIdx) {
 })();
 
 // ═══════════════════════════════════════════════════════
-// AUTO-PAGINATION FOR LISTING TABLES
+// AUTO-PAGINATION FOR LISTING TABLES (10 rows per page)
+// Call window.nfpPaginateTable(tableOrSelector) after
+// dynamically filling a tbody so pagination refreshes.
 // ═══════════════════════════════════════════════════════
 (function() {
   var ROWS_PER_PAGE = 10;
 
-  document.addEventListener('DOMContentLoaded', function() {
-    var tables = document.querySelectorAll('table.tbl, table.table');
-    tables.forEach(function(table) {
-      var tbody = table.querySelector('tbody');
-      if (!tbody) return;
-      var rows = tbody.querySelectorAll('tr');
-      if (rows.length <= ROWS_PER_PAGE) return;
-      // Skip tables that already have custom pagination
-      if (table.closest('[data-no-paginate]')) return;
-      if (table.id && document.querySelector('[data-paginate-skip="' + table.id + '"]')) return;
-
-      var totalRows = rows.length;
-      var totalPages = Math.ceil(totalRows / ROWS_PER_PAGE);
-      var currentPage = 1;
-
-      // Create pagination bar
-      var pgBar = document.createElement('div');
-      pgBar.className = 'nfp-pagination';
-      // Insert after the table's closest wrapper
-      var wrapper = table.closest('.table-wrap') || table.closest('.card-body') || table.parentNode;
-      if (wrapper && wrapper !== table.parentNode) {
-        wrapper.appendChild(pgBar);
-      } else {
-        table.parentNode.insertBefore(pgBar, table.nextSibling);
-      }
-
-      function renderPagination() {
-        var start = (currentPage - 1) * ROWS_PER_PAGE + 1;
-        var end = Math.min(currentPage * ROWS_PER_PAGE, totalRows);
-        var html = '<span class="pg-info">Showing ' + start + '–' + end + ' of ' + totalRows + '</span>';
-        html += '<span class="pg-controls">';
-        html += '<span class="pg-btn' + (currentPage === 1 ? ' disabled' : '') + '" data-pg="prev"><i class="fas fa-chevron-left"></i></span>';
-        var startPage = Math.max(1, currentPage - 2);
-        var endPage = Math.min(totalPages, startPage + 4);
-        if (endPage - startPage < 4) startPage = Math.max(1, endPage - 4);
-        for (var i = startPage; i <= endPage; i++) {
-          html += '<span class="pg-btn' + (i === currentPage ? ' active' : '') + '" data-pg="' + i + '">' + i + '</span>';
-        }
-        html += '<span class="pg-btn' + (currentPage === totalPages ? ' disabled' : '') + '" data-pg="next"><i class="fas fa-chevron-right"></i></span>';
-        html += '</span>';
-        pgBar.innerHTML = html;
-      }
-
-      function showPage(page) {
-        currentPage = page;
-        var start = (page - 1) * ROWS_PER_PAGE;
-        var end = start + ROWS_PER_PAGE;
-        rows.forEach(function(row, idx) {
-          row.style.display = (idx >= start && idx < end) ? '' : 'none';
-        });
-        renderPagination();
-      }
-
-      pgBar.addEventListener('click', function(e) {
-        var btn = e.target.closest('.pg-btn');
-        if (!btn || btn.classList.contains('disabled') || btn.classList.contains('active')) return;
-        var pg = btn.getAttribute('data-pg');
-        if (pg === 'prev') showPage(currentPage - 1);
-        else if (pg === 'next') showPage(currentPage + 1);
-        else showPage(parseInt(pg));
-      });
-
-      showPage(1);
+  function getVisibleRows(tbody) {
+    return Array.prototype.slice.call(tbody.querySelectorAll('tr')).filter(function(row) {
+      // Keep rows that are not permanently hidden by filters using data-pg-hide
+      return row.getAttribute('data-pg-hide') !== '1';
     });
+  }
+
+  function ensurePager(table) {
+    var wrapper = table.closest('.table-wrap') || table.closest('.card-body') || table.parentNode;
+    var existing = null;
+    if (wrapper) {
+      existing = wrapper.querySelector(':scope > .nfp-pagination');
+    }
+    if (!existing && table.nextElementSibling && table.nextElementSibling.classList && table.nextElementSibling.classList.contains('nfp-pagination')) {
+      existing = table.nextElementSibling;
+    }
+    if (existing) return existing;
+
+    var pgBar = document.createElement('div');
+    pgBar.className = 'nfp-pagination';
+    if (wrapper && wrapper !== table.parentNode) {
+      wrapper.appendChild(pgBar);
+    } else if (table.parentNode) {
+      table.parentNode.insertBefore(pgBar, table.nextSibling);
+    }
+    return pgBar;
+  }
+
+  function clearPager(table) {
+    var wrapper = table.closest('.table-wrap') || table.closest('.card-body') || table.parentNode;
+    if (wrapper) {
+      wrapper.querySelectorAll(':scope > .nfp-pagination').forEach(function(el) { el.remove(); });
+    }
+    if (table.nextElementSibling && table.nextElementSibling.classList && table.nextElementSibling.classList.contains('nfp-pagination')) {
+      table.nextElementSibling.remove();
+    }
+  }
+
+  function nfpPaginateTable(tableOrSelector) {
+    var table = typeof tableOrSelector === 'string'
+      ? document.querySelector(tableOrSelector)
+      : tableOrSelector;
+    if (!table || !table.tagName || table.tagName.toLowerCase() !== 'table') return;
+
+    if (table.closest('[data-no-paginate]')) return;
+    if (table.id && document.querySelector('[data-paginate-skip="' + table.id + '"]')) return;
+    if (!(table.classList.contains('tbl') || table.classList.contains('table'))) return;
+
+    var tbody = table.querySelector('tbody');
+    if (!tbody) return;
+
+    // Drop prior pager so refresh after filter/render stays in sync
+    if (table._nfpPagerBound && table._nfpPagerEl) {
+      try { table._nfpPagerEl.removeEventListener('click', table._nfpPagerBound); } catch (e) {}
+    }
+    clearPager(table);
+
+    var rows = getVisibleRows(tbody);
+    // Reset display before deciding
+    rows.forEach(function(row) { row.style.display = ''; });
+
+    if (rows.length <= ROWS_PER_PAGE) {
+      table._nfpPagerBound = null;
+      table._nfpPagerEl = null;
+      return;
+    }
+
+    var totalRows = rows.length;
+    var totalPages = Math.ceil(totalRows / ROWS_PER_PAGE);
+    var currentPage = 1;
+    var pgBar = ensurePager(table);
+
+    function renderPagination() {
+      var start = (currentPage - 1) * ROWS_PER_PAGE + 1;
+      var end = Math.min(currentPage * ROWS_PER_PAGE, totalRows);
+      var html = '<span class="pg-info">Showing ' + start + '-' + end + ' of ' + totalRows + '</span>';
+      html += '<span class="pg-controls">';
+      html += '<span class="pg-btn' + (currentPage === 1 ? ' disabled' : '') + '" data-pg="prev"><i class="fas fa-chevron-left"></i></span>';
+      var startPage = Math.max(1, currentPage - 2);
+      var endPage = Math.min(totalPages, startPage + 4);
+      if (endPage - startPage < 4) startPage = Math.max(1, endPage - 4);
+      for (var i = startPage; i <= endPage; i++) {
+        html += '<span class="pg-btn' + (i === currentPage ? ' active' : '') + '" data-pg="' + i + '">' + i + '</span>';
+      }
+      html += '<span class="pg-btn' + (currentPage === totalPages ? ' disabled' : '') + '" data-pg="next"><i class="fas fa-chevron-right"></i></span>';
+      html += '</span>';
+      pgBar.innerHTML = html;
+    }
+
+    function showPage(page) {
+      currentPage = page;
+      var start = (page - 1) * ROWS_PER_PAGE;
+      var end = start + ROWS_PER_PAGE;
+      rows.forEach(function(row, idx) {
+        row.style.display = (idx >= start && idx < end) ? '' : 'none';
+      });
+      renderPagination();
+    }
+
+    function onPagerClick(e) {
+      var btn = e.target.closest('.pg-btn');
+      if (!btn || btn.classList.contains('disabled') || btn.classList.contains('active')) return;
+      var pg = btn.getAttribute('data-pg');
+      if (pg === 'prev') showPage(currentPage - 1);
+      else if (pg === 'next') showPage(currentPage + 1);
+      else showPage(parseInt(pg, 10));
+    }
+
+    pgBar.addEventListener('click', onPagerClick);
+    table._nfpPagerBound = onPagerClick;
+    table._nfpPagerEl = pgBar;
+    showPage(1);
+  }
+
+  function nfpPaginateAllTables() {
+    document.querySelectorAll('table.tbl, table.table').forEach(function(table) {
+      nfpPaginateTable(table);
+    });
+  }
+
+  window.nfpPaginateTable = nfpPaginateTable;
+  window.nfpPaginateAllTables = nfpPaginateAllTables;
+
+  document.addEventListener('DOMContentLoaded', function() {
+    nfpPaginateAllTables();
+    // Catch tables filled by page scripts shortly after load
+    setTimeout(nfpPaginateAllTables, 0);
+    setTimeout(nfpPaginateAllTables, 250);
   });
 })();
 
