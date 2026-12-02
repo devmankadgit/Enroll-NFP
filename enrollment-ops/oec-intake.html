@@ -5,7 +5,7 @@
 <title>OEC Intake Hub | Enrollment Ops</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-<link rel="stylesheet" href="../assets/nfp.css?v=nfp-switcher-bg-1">
+<link rel="stylesheet" href="../assets/nfp.css?v=nfp-ui-spacing-8">
 <style>
 .stat-card .stat-num{font-size:28px;font-weight:700;margin-bottom:2px}
 .source-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
@@ -71,23 +71,11 @@ table.intake-table tr:hover{background:#fafafa}
   <div class="page">
 
     <!-- Summary Stat Cards -->
-    <div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:24px">
-      <div class="stat-card">
-        <div class="stat-num" style="color:#147966">12</div>
-        <div class="stat-label"><i class="fas fa-inbox"></i> Total in Queue</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-num" style="color:#2e7d32">6</div>
-        <div class="stat-label"><i class="fas fa-check-circle"></i> Validated</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-num" style="color:#c62828">2</div>
-        <div class="stat-label"><i class="fas fa-exclamation-triangle"></i> Errors</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-num" style="color:#6a1b9a">3</div>
-        <div class="stat-label"><i class="fas fa-paper-plane"></i> Submitted to CMS Today</div>
-      </div>
+    <div class="row-grid" style="margin-bottom:24px">
+      <div class="col-1"><div class="stat-card"><div class="stat-icon" style="background:#e8f5f2;color:#147966"><i class="fas fa-inbox"></i></div><div><div class="stat-label">Total in Queue</div><div class="stat-val" style="color:#147966">12</div></div></div></div>
+      <div class="col-1"><div class="stat-card"><div class="stat-icon" style="background:#e8f5e9;color:#2e7d32"><i class="fas fa-check-circle"></i></div><div><div class="stat-label">Validated</div><div class="stat-val" style="color:#2e7d32">6</div></div></div></div>
+      <div class="col-1"><div class="stat-card"><div class="stat-icon" style="background:#ffebee;color:#c62828"><i class="fas fa-exclamation-triangle"></i></div><div><div class="stat-label">Errors</div><div class="stat-val" style="color:#c62828">2</div></div></div></div>
+      <div class="col-1"><div class="stat-card"><div class="stat-icon" style="background:#f3e5f5;color:#6a1b9a"><i class="fas fa-paper-plane"></i></div><div><div class="stat-label">Submitted to CMS Today</div><div class="stat-val" style="color:#6a1b9a">3</div></div></div></div>
     </div>
 
     <!-- Source Tabs -->
@@ -106,17 +94,17 @@ table.intake-table tr:hover{background:#fafafa}
       <div class="sftp-grid">
         <div class="sftp-item">
           <div class="sftp-source"><i class="fas fa-circle sftp-ok" style="font-size:8px;margin-right:6px"></i>Sunfire SFTP</div>
-          <div class="sftp-detail">Last Sync: 03/31/2026 — 08:15 AM</div>
+          <div class="sftp-detail">Last Sync: 03/31/2026 - 08:15 AM</div>
           <div class="sftp-detail">Files: <strong>4</strong> received &nbsp;|&nbsp; Errors: <span class="sftp-ok"><strong>0</strong></span></div>
         </div>
         <div class="sftp-item">
           <div class="sftp-source"><i class="fas fa-circle sftp-ok" style="font-size:8px;margin-right:6px"></i>Connecture SFTP</div>
-          <div class="sftp-detail">Last Sync: 03/31/2026 — 07:45 AM</div>
+          <div class="sftp-detail">Last Sync: 03/31/2026 - 07:45 AM</div>
           <div class="sftp-detail">Files: <strong>3</strong> received &nbsp;|&nbsp; Errors: <span class="sftp-ok"><strong>0</strong></span></div>
         </div>
         <div class="sftp-item">
           <div class="sftp-source"><i class="fas fa-circle sftp-err" style="font-size:8px;margin-right:6px"></i>GoHealth SFTP</div>
-          <div class="sftp-detail">Last Sync: 03/31/2026 — 06:30 AM</div>
+          <div class="sftp-detail">Last Sync: 03/31/2026 - 06:30 AM</div>
           <div class="sftp-detail">Files: <strong>2</strong> received &nbsp;|&nbsp; Errors: <span class="sftp-err"><strong>1</strong></span></div>
         </div>
       </div>
@@ -278,12 +266,6 @@ table.intake-table tr:hover{background:#fafafa}
       </table>
     </div>
 
-    <footer style="background:#002624;color:#fff;text-align:center;padding:16px 24px;font-size:12px;margin-top:32px">
-      <div style="font-weight:700;margin-bottom:4px">EnrollAxis, Inc.&reg;</div>
-      <div style="opacity:.85;margin-bottom:4px">Enrollment in EnrollAxis depends on contract renewal.</div>
-      <div style="opacity:.7">Last Updated: 03/31/2026 &nbsp;|&nbsp; Copyright &copy; 2026 EnrollAxis</div>
-    </footer>
-
     <!-- Enrollment Detail Modal -->
     <div id="enrollDetailModal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.45);align-items:center;justify-content:center">
       <div style="background:#fff;border-radius:12px;width:560px;max-width:94vw;max-height:88vh;overflow-y:auto;box-shadow:0 12px 40px rgba(0,0,0,.2)">
@@ -296,11 +278,16 @@ table.intake-table tr:hover{background:#fafafa}
     </div>
 
   </div>
+
+  <footer class="nfp-page-footer">
+  <div>EnrollAxis, Inc.&reg; &nbsp;|&nbsp; Last Updated: 03/31/2026 &nbsp;|&nbsp; Copyright &copy; 2026 EnrollAxis</div>
+</footer>
+
 </div>
 
 <script src="../assets/nfp-actions.js?v=nfp-switcher-bg-1"></script>
 <script>
-// Tab filtering — syncs with filter bar
+// Tab filtering - syncs with filter bar
 document.querySelectorAll('.source-tabs .tab-btn').forEach(function(btn){
   btn.addEventListener('click',function(){
     document.querySelectorAll('.source-tabs .tab-btn').forEach(function(b){b.classList.remove('active')});
@@ -410,7 +397,7 @@ function submitResolve(idx){
   var comment=document.getElementById('resolveComment').value.trim();
   if(!comment){showToast('Please enter a resolution comment.','warning');return;}
   document.getElementById('enrollDetailModal').style.display='none';
-  showToast('Enrollment resolved — '+ENROLL_DATA[idx].member+' marked as corrected.','success');
+  showToast('Enrollment resolved - '+ENROLL_DATA[idx].member+' marked as corrected.','success');
 }
 
 var commentStore = {};
